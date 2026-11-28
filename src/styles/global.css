@@ -283,6 +283,10 @@
   .nav-link[aria-current]::after {
     transform: scaleX(1);
   }
+  /* Satu penanda saja: saat pengunjung berada di section, modul tidak ikut digarisbawahi. */
+  html[data-spy] .nav-link[data-module-link]:not(:hover)::after {
+    transform: scaleX(0);
+  }
 }
 
 /* Panel modul: tanpa JS kedua modul tampil berurutan; dengan JS hanya modul aktif. */

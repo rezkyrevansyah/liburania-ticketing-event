@@ -38,6 +38,7 @@ function update() {
   });
   if (next === active) return;
   active = next;
+  document.documentElement.toggleAttribute('data-spy', next !== -1);
   links.forEach((a, i) => (i === next ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
 }
 
