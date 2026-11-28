@@ -1,11 +1,14 @@
+import type { ImageMetadata } from 'astro';
 import type { IconName } from './icons';
 
 export type ModuleId = 'ticketing' | 'event';
 
-/** Slot gambar yang belum tersedia. `code` dipakai di laporan aset untuk klien. */
+/** Slot gambar. `code` dipakai di laporan aset untuk klien; isi `src` dan `alt` bila gambarnya sudah ada. */
 export interface ImageSlot {
   code: string;
   brief: string;
+  src?: ImageMetadata;
+  alt?: string;
 }
 
 export interface Problem {

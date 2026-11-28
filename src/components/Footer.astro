@@ -14,7 +14,6 @@ const columns = [
     title: 'Liburania',
     links: [
       { label: 'Liburania Business', href: footerLinks.liburania, external: true },
-      { label: 'Liburania untuk traveler', href: footerLinks.traveler, external: true },
     ],
   },
   {
@@ -31,7 +30,15 @@ const columns = [
   <div class="shell flex flex-col gap-12">
     <div class="flex flex-col gap-12 lg:flex-row lg:justify-between lg:gap-16">
       <div class="flex max-w-[24rem] flex-col gap-4">
-        <Logo tone="white" loading="lazy" />
+        <a
+          href={footerLinks.liburania}
+          target="_blank"
+          rel="noopener"
+          aria-label="Liburania Business, buka situs liburania.com/business"
+          class="w-fit rounded-lg"
+        >
+          <Logo tone="white" loading="lazy" />
+        </a>
         <p class="text-[0.9375rem] text-line">
           Sistem ticketing dan manajemen event untuk destinasi wisata, <i>venue</i>, dan penyelenggara acara.
         </p>

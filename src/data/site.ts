@@ -62,5 +62,4 @@ export const useCases = [
 
 export const footerLinks = {
   liburania: 'https://liburania.com/business',
-  traveler: 'https://liburania.com/',
 };

@@ -3,6 +3,14 @@ import Icon from './Icon.astro';
 import ImageSlot from './ImageSlot.astro';
 import AudiencePicker from './AudiencePicker.astro';
 import { cta, demoUrlFor, price, productName } from '../data/site';
+import heroQrEntry from '../assets/images/hero-qr-entry.webp';
+
+const heroImage = {
+  code: 'HERO-01',
+  brief: 'Pengunjung memindai e-tiket QR di gerbang masuk, suasana ceria dan berwarna',
+  src: heroQrEntry,
+  alt: 'Pengunjung menunjukkan e-tiket QR di ponsel kepada petugas gerbang yang memegang pemindai',
+};
 
 const channels = [
   { name: 'Loket', width: 'w-[92%]', color: 'bg-tomato-pop' },
@@ -42,7 +50,7 @@ const channels = [
           href={demoUrlFor(productName)}
           target="_blank"
           rel="noopener"
-          class="btn btn-primary btn-lg pr-[0.875rem] pl-6"
+          class="btn btn-primary btn-lg"
           data-hero-cta
           data-demo-link
           data-track="demo_click"
@@ -71,10 +79,7 @@ const channels = [
       <div
         class="hero-unveil absolute top-[6%] left-[7%] h-[87%] w-[86%] overflow-hidden rounded-t-[43cqw] rounded-b-[32px] border-2 border-ink shadow-[8px_8px_0_var(--color-ink)]"
       >
-        <ImageSlot
-          image={{ code: 'HERO-01', brief: 'Pengunjung memindai e-tiket QR di gerbang masuk, suasana ceria dan berwarna' }}
-          class="h-full w-full content-start pt-[24%]"
-        />
+        <ImageSlot image={heroImage} priority sizes="(min-width: 1024px) 520px, 90vw" class="h-full w-full" />
       </div>
 
       <div

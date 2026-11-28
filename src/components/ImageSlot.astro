@@ -1,6 +1,7 @@
 ---
-// Penanda gambar yang belum tersedia. Ganti dengan <Picture> dari astro:assets setelah aset klien masuk;
-// kode (mis. TIK-T1) mengacu ke daftar gambar di infrastructure.md.
+// Menampilkan gambar bila `image.src` sudah diisi (dioptimalkan astro:assets), jika belum menampilkan penanda
+// gambar. Kode (mis. TIK-T1) mengacu ke daftar gambar di infrastructure.md.
+import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import { plain, rich } from '../utils/rich';
 import type { ImageSlot as Slot } from '../data/types';
@@ -11,21 +12,41 @@ interface Props {
   /** Kelas latar (warna dasar pola garis). */
   tint?: string;
   compact?: boolean;
+  /** Atribut `sizes` untuk gambar nyata. */
+  sizes?: string;
+  /** Gambar di atas lipatan (hero): dimuat segera dengan prioritas tinggi. */
+  priority?: boolean;
 }
 
-const { image: slot, class: className, tint = 'bg-cobalt-tint', compact = false } = Astro.props;
+const { image: slot, class: className, tint = 'bg-cobalt-tint', compact = false, sizes, priority = false } = Astro.props;
 ---
 
-<div
-  role="img"
-  aria-label={`Gambar menyusul: ${plain(slot.brief)}`}
-  class:list={['stripes grid place-items-center overflow-hidden', tint, className]}
->
-  <div class:list={['flex flex-col items-center gap-2 text-center', compact ? 'px-3' : 'px-8']}>
-    <span class:list={['icon-dot bg-white text-ink', compact ? 'size-9' : 'size-12']}>
-      <Icon name="image" size={compact ? 16 : 20} />
-    </span>
-    <span class="text-xs font-extrabold tracking-[0.08em] text-ink">{slot.code}</span>
-    {!compact && <span class="max-w-[30ch] text-[0.8125rem] leading-snug text-ink-soft" set:html={rich(slot.brief)} />}
-  </div>
-</div>
+{
+  slot.src ? (
+    <div class:list={['relative overflow-hidden', className]}>
+      <Image
+        src={slot.src}
+        alt={slot.alt ?? ''}
+        widths={[480, 800, 1200]}
+        sizes={sizes}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : undefined}
+        class="absolute inset-0 size-full object-cover"
+      />
+    </div>
+  ) : (
+    <div
+      role="img"
+      aria-label={`Gambar menyusul: ${plain(slot.brief)}`}
+      class:list={['stripes grid place-items-center overflow-hidden', tint, className]}
+    >
+      <div class:list={['flex flex-col items-center gap-2 text-center', compact ? 'px-3' : 'px-8']}>
+        <span class:list={['icon-dot bg-white text-ink', compact ? 'size-9' : 'size-12']}>
+          <Icon name="image" size={compact ? 16 : 20} />
+        </span>
+        <span class="text-xs font-extrabold tracking-[0.08em] text-ink">{slot.code}</span>
+        {!compact && <span class="max-w-[30ch] text-[0.8125rem] leading-snug text-ink-soft" set:html={rich(slot.brief)} />}
+      </div>
+    </div>
+  )
+}

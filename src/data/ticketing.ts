@@ -1,5 +1,6 @@
 // Sumber: Materi_Modul_Liburania_Ticketing_dan_Event.md bagian 1 (tanpa klaim di luar materi).
 import type { ModuleContent } from './types';
+import salesChannels from '../assets/images/ticketing-challenge-sales-channels.webp';
 
 export const ticketing: ModuleContent = {
   id: 'ticketing',
@@ -9,7 +10,12 @@ export const ticketing: ModuleContent = {
     {
       title: 'Data penjualan terpisah antarkanal',
       text: 'Transaksi dari loket, situs web, agen, dan kanal lain tersebar sehingga sulit dipantau bersama.',
-      image: { code: 'TIK-T1', brief: 'Struk dan layar kasir dari beberapa loket' },
+      image: {
+        code: 'TIK-T1',
+        brief: 'Struk dan layar kasir dari beberapa loket',
+        src: salesChannels,
+        alt: 'Petugas loket memegang beberapa struk, dengan layar kasir dan ponsel di mejanya',
+      },
     },
     {
       title: 'Pemeriksaan tiket bikin antrean',

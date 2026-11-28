@@ -1,0 +1,361 @@
+- generic [active] [ref=f4e1]:
+  - link "Langsung ke konten" [ref=f4e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f4e3]:
+    - generic [ref=f4e4]:
+      - link "Liburania Business, kembali ke atas" [ref=f4e5] [cursor=pointer]:
+        - /url: "#top"
+        - generic [ref=f4e6]:
+          - img "Liburania" [ref=f4e7]
+          - generic [ref=f4e8]: Business
+      - button "Buka menu" [ref=f4e10]
+  - main [ref=f4e12]:
+    - region "Tiket laris. Gerbang lancar. Acara makin seru." [ref=f4e13]:
+      - generic [ref=f4e14]:
+        - generic [ref=f4e15]:
+          - paragraph [ref=f4e16]: Sistem ticketing & manajemen event
+          - heading "Tiket laris. Gerbang lancar. Acara makin seru." [level=1] [ref=f4e23]:
+            - generic [ref=f4e24]: Tiket laris.
+            - generic [ref=f4e25]: Gerbang lancar.
+            - generic [ref=f4e26]: Acara makin seru.
+          - paragraph [ref=f4e27]: Satu platform untuk menjual tiket di banyak kanal, memindai QR di gerbang, dan memantau penjualan secara real-time. Dibuat untuk destinasi wisata, venue, dan penyelenggara acara.
+          - generic [ref=f4e28]:
+            - link "Jadwalkan Demo" [ref=f4e29] [cursor=pointer]:
+              - /url: https://wa.me/6281291235801?text=Halo%2C%20saya%20ingin%20menjadwalkan%20demo%20Liburania%20Ticketing%20%26%20Event.
+            - link "Lihat Fitur" [ref=f4e35] [cursor=pointer]:
+              - /url: "#fitur"
+          - paragraph [ref=f4e38]:
+            - generic [ref=f4e42]:
+              - text: Mulai
+              - strong [ref=f4e43]: Rp149.000
+              - text: per bulan
+        - generic [ref=f4e50]:
+          - generic [ref=f4e51]: E-tiket
+          - generic [ref=f4e52]: Tiket Masuk Harian
+          - generic [ref=f4e53]: QR valid, silakan masuk
+        - generic [ref=f4e67]:
+          - paragraph [ref=f4e68]: Mana yang paling menggambarkan Anda?
+          - list "Mana yang paling menggambarkan Anda?" [ref=f4e69]:
+            - listitem [ref=f4e70]:
+              - link "Saya mengelola destinasi atau venue Theme park, museum, wisata alam, atraksi" [ref=f4e71] [cursor=pointer]:
+                - /url: "#ticketing"
+                - generic [ref=f4e76]:
+                  - generic [ref=f4e77]: Saya mengelola destinasi atau venue
+                  - generic [ref=f4e78]: Theme park, museum, wisata alam, atraksi
+            - listitem [ref=f4e81]:
+              - link "Saya menyelenggarakan acara Konser, festival, lomba lari, pameran" [ref=f4e82] [cursor=pointer]:
+                - /url: "#event"
+                - generic [ref=f4e88]:
+                  - generic [ref=f4e89]: Saya menyelenggarakan acara
+                  - generic [ref=f4e90]: Konser, festival, lomba lari, pameran
+    - generic [ref=f4e94]:
+      - list [ref=f4e95]:
+        - listitem [ref=f4e96]:
+          - generic [ref=f4e97]: Theme park
+        - listitem [ref=f4e99]:
+          - generic [ref=f4e100]: Waterpark
+        - listitem [ref=f4e102]:
+          - generic [ref=f4e103]: Museum
+        - listitem [ref=f4e105]:
+          - generic [ref=f4e106]: Wisata budaya
+        - listitem [ref=f4e108]:
+          - generic [ref=f4e109]: Wisata alam
+        - listitem [ref=f4e111]:
+          - generic [ref=f4e112]: Atraksi
+        - listitem [ref=f4e114]:
+          - generic [ref=f4e115]: Konser
+        - listitem [ref=f4e117]:
+          - generic [ref=f4e118]: Festival
+        - listitem [ref=f4e120]:
+          - generic [ref=f4e121]: Lomba lari
+        - listitem [ref=f4e123]:
+          - generic [ref=f4e124]: Kompetisi olahraga
+        - listitem [ref=f4e126]:
+          - generic [ref=f4e127]: Pameran
+        - listitem [ref=f4e129]:
+          - generic [ref=f4e130]: Konferensi
+      - list [aria-hidden] [ref=f4e132]:
+        - listitem [ref=f4e133]:
+          - generic [ref=f4e134]: Theme park
+        - listitem [ref=f4e136]:
+          - generic [ref=f4e137]: Waterpark
+        - listitem [ref=f4e139]:
+          - generic [ref=f4e140]: Museum
+        - listitem [ref=f4e142]:
+          - generic [ref=f4e143]: Wisata budaya
+        - listitem [ref=f4e145]:
+          - generic [ref=f4e146]: Wisata alam
+        - listitem [ref=f4e148]:
+          - generic [ref=f4e149]: Atraksi
+        - listitem [ref=f4e151]:
+          - generic [ref=f4e152]: Konser
+        - listitem [ref=f4e154]:
+          - generic [ref=f4e155]: Festival
+        - listitem [ref=f4e157]:
+          - generic [ref=f4e158]: Lomba lari
+        - listitem [ref=f4e160]:
+          - generic [ref=f4e161]: Kompetisi olahraga
+        - listitem [ref=f4e163]:
+          - generic [ref=f4e164]: Pameran
+        - listitem [ref=f4e166]:
+          - generic [ref=f4e167]: Konferensi
+    - region "Tiket banyak, kanal banyak, kepala ikut pusing?" [ref=f4e169]:
+      - generic [ref=f4e170]:
+        - generic [ref=f4e171]:
+          - generic [ref=f4e172]:
+            - paragraph [ref=f4e173]: Tantangan di lapangan
+            - heading "Tiket banyak, kanal banyak, kepala ikut pusing?" [level=2] [ref=f4e174]
+            - paragraph [ref=f4e175]: Pengelolaan tiket jadi rumit ketika proses dan datanya belum terhubung. Pilih jenis usaha Anda untuk melihat tantangan yang paling dekat.
+          - tablist "Pilih modul" [ref=f4e176]:
+            - tab "Ticketing" [selected] [ref=f4e178]
+            - tab "Event" [ref=f4e180]
+        - tabpanel "Ticketing" [ref=f4e182]:
+          - list [ref=f4e183]:
+            - listitem [ref=f4e184]:
+              - img "Petugas loket memegang beberapa struk, dengan layar kasir dan ponsel di mejanya" [ref=f4e186]
+              - generic [ref=f4e187]:
+                - heading "Data penjualan terpisah antarkanal" [level=3] [ref=f4e188]
+                - paragraph [ref=f4e189]: Transaksi dari loket, situs web, agen, dan kanal lain tersebar sehingga sulit dipantau bersama.
+            - listitem [ref=f4e190]:
+              - 'img "Gambar menyusul: Antrean pengunjung di pintu masuk wisata" [ref=f4e191]':
+                - generic [ref=f4e192]: TIK-T2
+              - generic [ref=f4e199]:
+                - heading "Pemeriksaan tiket bikin antrean" [level=3] [ref=f4e200]
+                - paragraph [ref=f4e201]: Akses pengunjung butuh pemeriksaan yang cepat sekaligus akurat, terutama saat ramai.
+            - listitem [ref=f4e202]:
+              - 'img "Gambar menyusul: Papan harga tiket dengan banyak kategori" [ref=f4e203]':
+                - generic [ref=f4e204]: TIK-T3
+              - generic [ref=f4e211]:
+                - heading "Jenis tiket dan harga makin beragam" [level=3] [ref=f4e212]
+                - paragraph [ref=f4e213]: Variasi tiket, paket, promosi, dan masa penjualan harus diatur tanpa saling bertabrakan.
+            - listitem [ref=f4e214]:
+              - 'img "Gambar menyusul: Pengelola membaca laporan kertas" [ref=f4e215]':
+                - generic [ref=f4e216]: TIK-T4
+              - generic [ref=f4e223]:
+                - heading "Kinerja sulit dipantau langsung" [level=3] [ref=f4e224]
+                - paragraph [ref=f4e225]: Tanpa laporan yang tersedia saat itu juga, kondisi penjualan dan operasional sulit dilihat utuh.
+        - link "Kabar baiknya, semua bisa diatur dari satu sistem" [ref=f4e227] [cursor=pointer]:
+          - /url: "#fitur"
+    - region "Fitur" [ref=f4e236]:
+      - generic [ref=f4e238]:
+        - generic [ref=f4e239]:
+          - generic [ref=f4e240]:
+            - paragraph [ref=f4e241]: Fitur Liburania Ticketing
+            - heading "Delapan fitur, satu alur kerja yang rapi." [level=2] [ref=f4e242]
+          - paragraph [ref=f4e243]: Dari katalog tiket sampai laporan gerbang, semuanya terhubung. Tim Anda cukup bekerja dari satu tempat.
+        - list [ref=f4e244]:
+          - listitem [ref=f4e245]:
+            - generic [ref=f4e246]:
+              - 'img "Gambar menyusul: Petugas memindai QR di ponsel pengunjung dengan pemindai genggam" [ref=f4e247]':
+                - generic [ref=f4e248]:
+                  - generic [ref=f4e254]: TIK-F3
+                  - generic [ref=f4e255]: Petugas memindai QR di ponsel pengunjung dengan pemindai genggam
+              - generic [ref=f4e257]:
+                - generic [ref=f4e258]: Sekali
+                - generic [ref=f4e259]: pindai
+            - generic [ref=f4e269]:
+              - heading "Validasi Tiket QR" [level=3] [ref=f4e270]
+              - paragraph [ref=f4e271]: Pindai QR untuk pemeriksaan yang cepat dan akurat, sekaligus mengendalikan siapa saja yang masuk.
+          - listitem [ref=f4e272]:
+            - generic [ref=f4e279]:
+              - heading "Katalog Produk Tiket" [level=3] [ref=f4e280]
+              - paragraph [ref=f4e281]: Atur kategori, tipe tiket, harga, dan konfigurasi produk tiket.
+          - listitem [ref=f4e282]:
+            - generic [ref=f4e288]:
+              - heading "Penjualan Multikanal" [level=3] [ref=f4e289]
+              - paragraph [ref=f4e290]: Pantau penjualan dari POS, situs web, agen perjalanan, dan reseller dalam satu sistem.
+          - listitem [ref=f4e291]:
+            - generic [ref=f4e296]:
+              - heading "Gerbang & Akses" [level=3] [ref=f4e297]
+              - paragraph [ref=f4e298]: Kelola gerbang, turnstile, dan petugas akses, lalu pantau aktivitasnya secara real-time.
+          - listitem [ref=f4e299]:
+            - generic [ref=f4e305]:
+              - heading "Promo & Bundling" [level=3] [ref=f4e306]
+              - paragraph [ref=f4e307]: Buat promosi, kupon, potongan harga, dan paket gabungan tiket.
+          - listitem [ref=f4e308]:
+            - generic [ref=f4e312]:
+              - heading "Venue, Jadwal & Kursi" [level=3] [ref=f4e313]
+              - paragraph [ref=f4e314]: Atur lokasi, jadwal, kuota, dan pemetaan kursi untuk acara atau pertunjukan.
+          - listitem [ref=f4e315]:
+            - generic [ref=f4e319]:
+              - heading "Transaksi & Kontrol Kasir" [level=3] [ref=f4e320]
+              - paragraph [ref=f4e321]: Kelola transaksi, pembayaran, pengembalian dana, dan aktivitas kasir dengan lebih teratur.
+          - listitem [ref=f4e322]:
+            - generic [ref=f4e323]:
+              - heading "Analitik & Deteksi Anomali" [level=3] [ref=f4e326]
+              - paragraph [ref=f4e327]: Pantau penjualan, pemakaian tiket, kinerja kanal, dan laporan gerbang. Transaksi yang perlu diperiksa ikut ditandai.
+            - 'img "Gambar menyusul: Tangkapan layar laporan analitik dari aplikasi asli" [ref=f4e328]':
+              - generic [ref=f4e329]: TIK-F8
+    - region "Semua angka penting, cukup satu layar." [ref=f4e336]:
+      - generic [ref=f4e337]:
+        - generic [ref=f4e338]:
+          - paragraph [ref=f4e339]: Dasbor & analitik
+          - heading "Semua angka penting, cukup satu layar." [level=2] [ref=f4e340]
+          - paragraph [ref=f4e341]: Pantau penjualan, penggunaan tiket, kinerja tiap kanal, aktivitas gerbang, dan laporan operasional secara real-time.
+          - list [ref=f4e342]:
+            - listitem [ref=f4e343]: Ringkasan pendapatan dan pesanan
+            - listitem [ref=f4e347]: Grafik penjualan per kanal
+            - listitem [ref=f4e351]: Tiket terjual dan terpakai
+            - listitem [ref=f4e355]: Produk tiket terlaris
+            - listitem [ref=f4e359]: Statistik pemindaian gerbang
+            - listitem [ref=f4e363]: Indikasi anomali transaksi
+          - link "Hubungi Kami" [ref=f4e367] [cursor=pointer]:
+            - /url: https://wa.me/6281291235801?text=Halo%2C%20saya%20ingin%20konsultasi%20tentang%20Liburania%20Ticketing%20%26%20Event.
+        - generic [ref=f4e370]:
+          - 'img "Gambar menyusul: Tangkapan layar dasbor asli: pendapatan, grafik per kanal, tiket terjual dan terpakai" [ref=f4e377]':
+            - generic [ref=f4e378]:
+              - generic [ref=f4e384]: TIK-D1
+              - generic [ref=f4e385]: "Tangkapan layar dasbor asli: pendapatan, grafik per kanal, tiket terjual dan terpakai"
+          - paragraph [ref=f4e386]: Data diperbarui langsung
+    - region "Validasi dan akses gerbang" [ref=f4e390]:
+      - generic [ref=f4e391]:
+        - generic [aria-hidden] [ref=f4e392]:
+          - img [ref=f4e395]:
+            - generic [ref=f4e396]:
+              - generic [ref=f4e402]: TIK-D2
+              - generic [ref=f4e403]: Gerbang turnstile dengan pemindai QR, pengunjung masuk satu per satu
+          - generic [ref=f4e404]:
+            - generic [ref=f4e405]: Gerbang Utama
+            - generic [ref=f4e406]: Aktif dan terpantau
+        - generic [ref=f4e408]:
+          - paragraph [ref=f4e409]: Validasi & operasional gerbang
+          - heading "Antrean masuk jadi lebih tertib." [level=2] [ref=f4e410]
+          - paragraph [ref=f4e411]: Tiket digital tersambung langsung dengan proses masuk. QR Code mempercepat pemeriksaan, sementara gerbang dan turnstile diatur serta dipantau dari sistem yang sama.
+          - list [ref=f4e412]:
+            - listitem [ref=f4e413]:
+              - generic [ref=f4e420]: Pemindaian QR yang cepat dan akurat
+            - listitem [ref=f4e421]:
+              - generic [ref=f4e426]: Mendukung gerbang masuk dan turnstile
+            - listitem [ref=f4e427]:
+              - generic [ref=f4e431]: Pemantauan antrean dan aktivitas gerbang
+            - listitem [ref=f4e432]:
+              - generic [ref=f4e437]: Laporan penggunaan tiket per gerbang
+          - link "Diskusikan kebutuhan gerbang Anda lewat WhatsApp (Liburania Ticketing)" [ref=f4e438] [cursor=pointer]:
+            - /url: https://wa.me/6281291235801?text=Halo%2C%20saya%20ingin%20konsultasi%20tentang%20Liburania%20Ticketing%20%26%20Event.
+            - text: Diskusikan kebutuhan gerbang Anda
+    - region "Untuk siapa" [ref=f4e441]:
+      - generic [ref=f4e442]:
+        - generic [ref=f4e443]:
+          - generic [ref=f4e444]:
+            - paragraph [ref=f4e445]: Untuk siapa
+            - heading "Pas untuk destinasi apa pun yang Anda kelola." [level=2] [ref=f4e446]
+          - paragraph [ref=f4e447]: Liburania Ticketing dapat dikonfigurasi mengikuti kebutuhan operasional destinasi maupun venue Anda.
+        - list [ref=f4e449]:
+          - listitem [ref=f4e450]:
+            - 'img "Gambar menyusul: Wahana theme park atau kolam waterpark yang ramai" [ref=f4e451]':
+              - generic [ref=f4e452]: TIK-S1
+            - generic [ref=f4e460]:
+              - heading "Theme park & waterpark" [level=3] [ref=f4e461]
+              - paragraph [ref=f4e462]: Tiket harian, paket bundling, dan promosi untuk mendorong kunjungan.
+          - listitem [ref=f4e463]:
+            - 'img "Gambar menyusul: Pengunjung di ruang pamer museum" [ref=f4e464]':
+              - generic [ref=f4e465]: TIK-S2
+            - generic [ref=f4e473]:
+              - heading "Museum & wisata budaya" [level=3] [ref=f4e474]
+              - paragraph [ref=f4e475]: Tiket kunjungan, jadwal, dan pameran khusus.
+          - listitem [ref=f4e476]:
+            - 'img "Gambar menyusul: Gerbang kawasan wisata alam" [ref=f4e477]':
+              - generic [ref=f4e478]: TIK-S3
+            - generic [ref=f4e486]:
+              - heading "Wisata alam" [level=3] [ref=f4e487]
+              - paragraph [ref=f4e488]: Kuota pengunjung, periode kunjungan, dan akses masuk.
+          - listitem [ref=f4e489]:
+            - 'img "Gambar menyusul: Penonton memasuki venue dengan kursi bernomor" [ref=f4e490]':
+              - generic [ref=f4e491]: TIK-S4
+            - generic [ref=f4e499]:
+              - heading "Event & venue" [level=3] [ref=f4e500]
+              - paragraph [ref=f4e501]: Penjualan tiket acara, denah kursi, dan akses pengunjung.
+          - listitem [ref=f4e502]:
+            - 'img "Gambar menyusul: Keluarga mencoba atraksi rekreasi" [ref=f4e503]':
+              - generic [ref=f4e504]: TIK-S5
+            - generic [ref=f4e512]:
+              - heading "Rekreasi & atraksi" [level=3] [ref=f4e513]
+              - paragraph [ref=f4e514]: Tiket beragam atraksi dan kegiatan wisata dalam satu sistem.
+        - generic [ref=f4e516]:
+          - paragraph [ref=f4e517]:
+            - strong [ref=f4e518]: Menyelenggarakan konser, festival, atau lomba lari?
+            - text: Modul Liburania Event dibuat khusus untuk penyelenggara acara.
+          - link "Lihat modul Event" [ref=f4e519] [cursor=pointer]:
+            - /url: "#event"
+    - region "Harga Liburania Ticketing & Event" [ref=f4e522]:
+      - generic [ref=f4e523]:
+        - generic [ref=f4e524]:
+          - heading "Harga Liburania Ticketing & Event" [level=2] [ref=f4e525]
+          - list "Motto" [ref=f4e526]:
+            - listitem [ref=f4e527]: Jelas harganya
+            - listitem [ref=f4e528]: Jelas fiturnya
+            - listitem [ref=f4e529]: Jelas manfaatnya
+        - generic [ref=f4e530]:
+          - paragraph [ref=f4e531]: Mulai dari
+          - paragraph [ref=f4e532]:
+            - generic [ref=f4e533]: Rp
+            - generic [ref=f4e534]: "149.000"
+            - generic [ref=f4e535]: per bulan
+        - generic [ref=f4e536]:
+          - paragraph [ref=f4e537]: Kelola kebutuhan tiket dan acara Anda secara profesional. Paket disesuaikan dengan kebutuhan destinasi atau acara Anda.
+          - link "Konsultasikan Paket" [ref=f4e538] [cursor=pointer]:
+            - /url: https://wa.me/6281291235801?text=Halo%2C%20saya%20ingin%20konsultasi%20paket%20Liburania%20Ticketing%20%26%20Event%20yang%20sesuai%20kebutuhan%20saya.
+    - region "Siap bikin gerbang Anda lebih lancar?" [ref=f4e544]:
+      - generic [ref=f4e546]:
+        - generic [ref=f4e547]:
+          - paragraph [ref=f4e548]: Satu pesan WhatsApp saja
+          - heading "Siap bikin gerbang Anda lebih lancar?" [level=2] [ref=f4e549]
+          - paragraph [ref=f4e550]: Ceritakan kebutuhan destinasi atau acara Anda. Tim kami akan menunjukkan cara Liburania Ticketing & Event bekerja untuk operasional Anda.
+          - generic [ref=f4e551]:
+            - link "Jadwalkan Demo" [ref=f4e552] [cursor=pointer]:
+              - /url: https://wa.me/6281291235801?text=Halo%2C%20saya%20ingin%20menjadwalkan%20demo%20Liburania%20Ticketing%20%26%20Event.
+            - link "Konsultasi Dulu" [ref=f4e558] [cursor=pointer]:
+              - /url: https://wa.me/6281291235801?text=Halo%2C%20saya%20ingin%20konsultasi%20tentang%20Liburania%20Ticketing%20%26%20Event.
+          - paragraph [ref=f4e561]: Pesan WhatsApp sudah terisi otomatis, Anda tinggal menekan kirim.
+        - 'img "Gambar menyusul: Pengunjung atau penonton tersenyum sambil menunjukkan e-tiket di ponsel" [ref=f4e564]':
+          - generic [ref=f4e565]:
+            - generic [ref=f4e571]: CTA-01
+            - generic [ref=f4e572]: Pengunjung atau penonton tersenyum sambil menunjukkan e-tiket di ponsel
+  - contentinfo [ref=f4e573]:
+    - generic [ref=f4e574]:
+      - generic [ref=f4e575]:
+        - generic [ref=f4e576]:
+          - link "Liburania Business, buka situs liburania.com/business" [ref=f4e577] [cursor=pointer]:
+            - /url: https://liburania.com/business
+            - generic [ref=f4e578]:
+              - img "Liburania" [ref=f4e579]
+              - generic [ref=f4e580]: Business
+          - paragraph [ref=f4e581]: Sistem ticketing dan manajemen event untuk destinasi wisata, venue, dan penyelenggara acara.
+        - generic [ref=f4e582]:
+          - generic [ref=f4e583]:
+            - paragraph [ref=f4e584]: Modul
+            - list [ref=f4e585]:
+              - listitem [ref=f4e586]:
+                - link "Liburania Ticketing" [ref=f4e587] [cursor=pointer]:
+                  - /url: "#ticketing"
+              - listitem [ref=f4e588]:
+                - link "Liburania Event" [ref=f4e589] [cursor=pointer]:
+                  - /url: "#event"
+          - generic [ref=f4e590]:
+            - paragraph [ref=f4e591]: Liburania
+            - list [ref=f4e592]:
+              - listitem [ref=f4e593]:
+                - link "Liburania Business" [ref=f4e594] [cursor=pointer]:
+                  - /url: https://liburania.com/business
+          - generic [ref=f4e595]:
+            - paragraph [ref=f4e596]: Kontak
+            - list [ref=f4e597]:
+              - listitem [ref=f4e598]:
+                - link "WhatsApp +62 812-9123-5801" [ref=f4e599] [cursor=pointer]:
+                  - /url: https://wa.me/6281291235801?text=Halo%2C%20saya%20ingin%20konsultasi%20tentang%20Liburania%20Ticketing%20%26%20Event.
+              - listitem [ref=f4e600]:
+                - link "Jadwalkan Demo" [ref=f4e601] [cursor=pointer]:
+                  - /url: https://wa.me/6281291235801?text=Halo%2C%20saya%20ingin%20menjadwalkan%20demo%20Liburania%20Ticketing%20%26%20Event.
+      - paragraph [ref=f4e603]: © 2026 Liburania Business
+  - generic [aria-hidden] [ref=f4e604]:
+    - paragraph [ref=f4e605]:
+      - generic [ref=f4e606]: Mulai dari
+      - generic [ref=f4e607]: Rp149.000/bln
+    - link [ref=f4e608] [cursor=pointer]:
+      - /url: https://wa.me/6281291235801?text=Halo%2C%20saya%20ingin%20menjadwalkan%20demo%20Liburania%20Ticketing%20%26%20Event.
+      - text: Jadwalkan Demo
+  - generic [ref=f4e613]:
+    - button "Menu" [ref=f4e614]
+    - button "Inspect" [ref=f4e620]
+    - button "Audit" [ref=f4e624]
+    - button "Settings" [ref=f4e632]
