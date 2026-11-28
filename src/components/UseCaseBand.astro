@@ -1,0 +1,23 @@
+---
+import { useCases } from '../data/site';
+
+// Daftar ditulis dua kali agar pita berjalan tanpa jeda; salinan kedua disembunyikan dari pembaca layar.
+const loops = [false, true];
+---
+
+<div class="marquee overflow-hidden border-y-2 border-ink bg-sun">
+  <div class="marquee-track flex w-max">
+    {
+      loops.map((hidden) => (
+        <ul class="flex shrink-0 items-center gap-7 py-4 pr-7 lg:py-5" aria-hidden={hidden ? 'true' : undefined}>
+          {useCases.map((label) => (
+            <li class="flex items-center gap-7">
+              <span class="font-display text-xl font-bold whitespace-nowrap lg:text-[1.625rem]">{label}</span>
+              <span class="size-3 rotate-45 rounded-[3px] border-2 border-ink bg-tomato" aria-hidden="true" />
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+</div>

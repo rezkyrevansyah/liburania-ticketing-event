@@ -1,0 +1,67 @@
+---
+import Icon from './Icon.astro';
+import ImageSlot from './ImageSlot.astro';
+import { consultUrl, cta, demoUrlFor, productName } from '../data/site';
+---
+
+<section id="kontak" aria-labelledby="kontak-title" class="py-16 lg:py-28" data-final-cta>
+  <div class="shell">
+    <div
+      data-reveal
+      class="on-dark relative flex flex-col overflow-hidden rounded-[28px] border-2 border-ink bg-tomato text-white shadow-[8px_8px_0_var(--color-ink)] lg:flex-row lg:rounded-[36px] lg:shadow-[10px_10px_0_var(--color-ink)]"
+    >
+      <div class="dots pointer-events-none absolute inset-0 opacity-20 [--dot:white]" aria-hidden="true"></div>
+
+      <div class="relative flex flex-1 flex-col gap-6 p-6 sm:p-10 lg:py-16 lg:pr-12 lg:pl-16">
+        <p class="w-fit rounded-full border-2 border-ink bg-sun px-3.5 py-1.5 text-xs font-bold tracking-[0.08em] text-ink uppercase sm:text-[0.8125rem]">
+          Satu pesan WhatsApp saja
+        </p>
+        <h2 id="kontak-title" class="max-w-[16ch] text-[clamp(2.25rem,1.4rem+3vw,3.75rem)] tracking-[-0.03em]">
+          Siap bikin gerbang Anda lebih lancar?
+        </h2>
+        <p class="max-w-[35rem] sm:text-lg">
+          Ceritakan kebutuhan destinasi atau acara Anda. Tim kami akan menunjukkan cara {productName} bekerja untuk operasional
+          Anda.
+        </p>
+        <div class="flex flex-col gap-3 sm:flex-row sm:gap-4">
+          <a
+            href={demoUrlFor(productName)}
+            target="_blank"
+            rel="noopener"
+            class="btn btn-light btn-lg pr-[0.875rem] pl-6"
+            data-demo-link
+            data-track="demo_click"
+            data-section="penutup"
+          >
+            <Icon name="whatsapp" size={20} class="text-tomato" />
+            {cta.demo}
+            <span class="btn-dot bg-ink text-white"><Icon name="arrow-right" size={18} /></span>
+          </a>
+          <a
+            href={consultUrl}
+            target="_blank"
+            rel="noopener"
+            class="btn btn-ghost-light btn-lg"
+            data-track="sales_click"
+            data-section="penutup"
+          >
+            <Icon name="message" size={18} />
+            {cta.consult}
+          </a>
+        </div>
+        <p class="text-sm">Pesan WhatsApp sudah terisi otomatis, Anda tinggal menekan kirim.</p>
+      </div>
+
+      <div class="relative mx-6 h-0.5 bg-[repeating-linear-gradient(90deg,white_0_10px,transparent_10px_20px)] lg:mx-0 lg:my-7 lg:h-auto lg:w-0.5 lg:bg-[repeating-linear-gradient(180deg,white_0_10px,transparent_10px_20px)]" aria-hidden="true">
+      </div>
+
+      <div class="relative p-6 sm:p-10 lg:w-[420px] lg:shrink-0 lg:p-9">
+        <ImageSlot
+          image={{ code: 'CTA-01', brief: 'Pengunjung atau penonton tersenyum sambil menunjukkan e-tiket di ponsel' }}
+          tint="bg-sun"
+          class="h-[220px] rotate-2 rounded-[22px] border-2 border-ink transition-transform duration-500 hover:rotate-0 lg:h-full lg:min-h-[340px]"
+        />
+      </div>
+    </div>
+  </div>
+</section>

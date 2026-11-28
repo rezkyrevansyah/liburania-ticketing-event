@@ -1,0 +1,59 @@
+---
+import '../styles/global.css';
+import { seo, price, productName, whatsappDisplay } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = seo.title, description = seo.description } = Astro.props;
+// Canonical dan og:url aktif setelah `site` diisi di astro.config.mjs.
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+
+const structuredData = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: productName,
+  applicationCategory: 'BusinessApplication',
+  description,
+  inLanguage: 'id',
+  offers: {
+    '@type': 'Offer',
+    price: price.amount.replace('.', ''),
+    priceCurrency: 'IDR',
+    description: `Mulai ${price.full} ${price.period}`,
+  },
+  provider: { '@type': 'Organization', name: 'Liburania Business', telephone: whatsappDisplay },
+});
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#1a1433" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content="Liburania Business" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline src="/js-enabled.js"></script>
+    <script type="application/ld+json" is:inline set:html={structuredData} />
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="sr-only z-[60] rounded-full bg-ink px-5 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      >Langsung ke konten</a
+    >
+    <slot />
+  </body>
+</html>

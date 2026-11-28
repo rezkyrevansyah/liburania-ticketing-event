@@ -1,0 +1,80 @@
+---
+import Icon from './Icon.astro';
+import ImageSlot from './ImageSlot.astro';
+import { consultUrl, cta } from '../data/site';
+import { dashboardPoints, modules } from '../data/modules';
+import { rich } from '../utils/rich';
+---
+
+<section id="dasbor" aria-labelledby="dasbor-title" class="on-dark relative overflow-hidden bg-ink py-20 text-white lg:py-28">
+  <div
+    class="pointer-events-none absolute inset-0 bg-[linear-gradient(rgb(255_255_255/0.07)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.07)_1px,transparent_1px)] bg-[size:48px_48px]"
+    aria-hidden="true"
+  >
+  </div>
+  <div class="shell relative grid items-center gap-12 lg:grid-cols-[minmax(0,440px)_minmax(0,1fr)] lg:gap-16">
+    <div data-reveal class="flex flex-col gap-6">
+      <p class="eyebrow text-sun">Dasbor &amp; analitik</p>
+      <h2 id="dasbor-title" class="text-[clamp(2.1rem,1.3rem+2.6vw,3.25rem)]">Semua angka penting, cukup satu layar.</h2>
+      {
+        modules.map((m, i) => (
+          <p
+            data-module-panel={m.id}
+            data-inactive={i === 0 ? undefined : ''}
+            class="text-line sm:text-lg"
+            set:html={rich(m.dashboard.intro)}
+          />
+        ))
+      }
+      <ul class="grid gap-3.5 sm:grid-cols-2 sm:gap-x-5">
+        {
+          dashboardPoints.map((point) => (
+            <li class="flex items-start gap-2.5 text-[0.9375rem] font-medium">
+              <span class="mt-0.5 grid size-[22px] shrink-0 place-items-center rounded-full bg-sun text-ink">
+                <Icon name="check" size={13} />
+              </span>
+              {point}
+            </li>
+          ))
+        }
+      </ul>
+      <a
+        href={consultUrl}
+        target="_blank"
+        rel="noopener"
+        class="btn btn-sun mt-2 w-full sm:w-fit"
+        data-track="sales_click"
+        data-section="dasbor"
+      >
+        <Icon name="whatsapp" size={18} />
+        {cta.contact}
+      </a>
+    </div>
+
+    <div data-reveal class="relative">
+      <div class="overflow-hidden rounded-[24px] border-2 border-white bg-white shadow-[10px_10px_0_var(--color-tomato-pop)]">
+        <div class="flex h-11 items-center gap-2 border-b-2 border-ink px-4" aria-hidden="true">
+          <span class="size-3 rounded-full border-[1.5px] border-ink bg-tomato-pop"></span>
+          <span class="size-3 rounded-full border-[1.5px] border-ink bg-sun"></span>
+          <span class="size-3 rounded-full border-[1.5px] border-ink bg-cobalt"></span>
+        </div>
+        {
+          modules.map((m, i) => (
+            <div data-module-panel={m.id} data-inactive={i === 0 ? undefined : ''}>
+              <ImageSlot image={m.dashboard.image} class="aspect-[16/10] w-full" />
+            </div>
+          ))
+        }
+      </div>
+      <p
+        class="float absolute -bottom-5 -left-2 inline-flex -rotate-6 items-center gap-2 rounded-full border-2 border-white bg-fuchsia px-4 py-2.5 text-[0.9375rem] font-bold sm:-left-7"
+      >
+        <span class="relative flex size-2.5">
+          <span class="absolute inline-flex size-full animate-ping rounded-full bg-white opacity-70 motion-reduce:hidden"></span>
+          <span class="relative inline-flex size-2.5 rounded-full bg-white"></span>
+        </span>
+        Data diperbarui langsung
+      </p>
+    </div>
+  </div>
+</section>

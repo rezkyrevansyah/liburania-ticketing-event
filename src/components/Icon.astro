@@ -1,0 +1,36 @@
+---
+import { strokeIcons, whatsappPath, type IconName } from '../data/icons';
+
+interface Props {
+  name: IconName;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 20, class: className } = Astro.props;
+---
+
+{
+  name === 'whatsapp' ? (
+    <svg aria-hidden="true" viewBox="0 0 24 24" width={size} height={size} fill="currentColor" class={className}>
+      <path d={whatsappPath} />
+    </svg>
+  ) : (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class={className}
+    >
+      {strokeIcons[name].map((d) => (
+        <path d={d} />
+      ))}
+    </svg>
+  )
+}

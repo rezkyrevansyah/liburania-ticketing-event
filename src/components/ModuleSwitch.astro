@@ -1,0 +1,35 @@
+---
+// Tab modul. Mengatur semua panel [data-module-panel] di halaman (lihat src/scripts/modules.ts).
+import { modules } from '../data/modules';
+import { rich } from '../utils/rich';
+---
+
+<div
+  role="tablist"
+  aria-label="Pilih modul"
+  data-switch
+  data-active="ticketing"
+  class="group relative grid w-full shrink-0 grid-cols-2 rounded-full border-2 border-ink bg-paper p-1.5 shadow-[4px_4px_0_var(--color-ink)] sm:w-[22rem]"
+>
+  <span
+    class="absolute inset-y-1.5 left-1.5 w-[calc(50%-6px)] rounded-full bg-cobalt transition-[translate,background-color] duration-500 ease-[var(--ease-spring)] group-data-[active=event]:translate-x-full group-data-[active=event]:bg-fuchsia"
+    aria-hidden="true"></span>
+  {
+    modules.map((m, i) => (
+      <button
+        type="button"
+        role="tab"
+        id={`tab-${m.id}`}
+        aria-selected={i === 0 ? 'true' : 'false'}
+        aria-controls={m.id}
+        tabindex={i === 0 ? 0 : -1}
+        data-tab={m.id}
+        data-product={m.product}
+        class="relative z-10 flex min-h-[52px] flex-col items-center justify-center rounded-full px-4 text-ink transition-colors duration-300 aria-selected:text-white"
+      >
+        <span class="text-base leading-tight font-bold">{m.tab.label}</span>
+        <span class="hidden text-xs leading-tight opacity-85 sm:block" set:html={rich(m.tab.hint)} />
+      </button>
+    ))
+  }
+</div>

@@ -1,0 +1,71 @@
+---
+import Logo from './Logo.astro';
+import { consultUrl, cta, demoUrlFor, footerLinks, productName, whatsappDisplay } from '../data/site';
+
+const columns = [
+  {
+    title: 'Modul',
+    links: [
+      { label: 'Liburania Ticketing', href: '#ticketing', module: 'ticketing' },
+      { label: 'Liburania Event', href: '#event', module: 'event' },
+    ],
+  },
+  {
+    title: 'Liburania',
+    links: [
+      { label: 'Liburania Business', href: footerLinks.liburania, external: true },
+      { label: 'Liburania untuk traveler', href: footerLinks.traveler, external: true },
+    ],
+  },
+  {
+    title: 'Kontak',
+    links: [
+      { label: `WhatsApp ${whatsappDisplay}`, href: consultUrl, external: true, track: 'sales_click' },
+      { label: cta.demo, href: demoUrlFor(productName), external: true, track: 'demo_click', demo: true },
+    ],
+  },
+];
+---
+
+<footer class="on-dark bg-ink pt-16 pb-28 text-white lg:pt-[4.5rem] lg:pb-10" data-footer>
+  <div class="shell flex flex-col gap-12">
+    <div class="flex flex-col gap-12 lg:flex-row lg:justify-between lg:gap-16">
+      <div class="flex max-w-[24rem] flex-col gap-4">
+        <Logo tone="white" loading="lazy" />
+        <p class="text-[0.9375rem] text-line">
+          Sistem ticketing dan manajemen event untuk destinasi wisata, <i>venue</i>, dan penyelenggara acara.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 sm:gap-16">
+        {
+          columns.map((col) => (
+            <div class="flex flex-col gap-3.5">
+              <p class="eyebrow text-sun">{col.title}</p>
+              <ul class="flex flex-col gap-3 text-[0.9375rem]">
+                {col.links.map((link) => (
+                  <li>
+                    <a
+                      href={link.href}
+                      class="underline-offset-4 transition-colors hover:text-sun hover:underline"
+                      target={'external' in link ? '_blank' : undefined}
+                      rel={'external' in link ? 'noopener' : undefined}
+                      data-module-link={'module' in link ? link.module : undefined}
+                      data-source="footer"
+                      data-track={'track' in link ? link.track : undefined}
+                      data-demo-link={'demo' in link ? '' : undefined}
+                      data-section="footer"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <div class="h-0.5 bg-[repeating-linear-gradient(90deg,var(--color-ink-soft)_0_8px,transparent_8px_16px)]" aria-hidden="true"></div>
+    <p class="text-sm text-line">&copy; 2026 Liburania Business</p>
+  </div>
+</footer>

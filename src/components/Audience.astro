@@ -1,0 +1,66 @@
+---
+import Icon from './Icon.astro';
+import ImageSlot from './ImageSlot.astro';
+import { modules, tone } from '../data/modules';
+import { rich } from '../utils/rich';
+
+const tints = ['bg-cobalt-tint', 'bg-fuchsia-tint'];
+const tilts = ['-1.5deg', '1deg', '-1deg', '1.5deg', '-1deg'];
+---
+
+<section id="untuk-siapa" aria-label="Untuk siapa" class="pt-6 pb-20 lg:pt-10 lg:pb-28">
+  {
+    modules.map((m, i) => (
+      <div data-module-panel={m.id} data-inactive={i === 0 ? undefined : ''} class="flex flex-col gap-10 lg:gap-14">
+        <div data-reveal class="shell flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+          <div class="flex max-w-[42rem] flex-col gap-4">
+            <p class="eyebrow">Untuk siapa</p>
+            <h2 class="text-[clamp(2.1rem,1.3rem+2.6vw,3.25rem)]">{m.audience.title}</h2>
+          </div>
+          <p class="max-w-[26rem] text-ink-soft sm:text-lg" set:html={rich(m.audience.intro)} />
+        </div>
+
+        <div class="shell max-sm:px-0">
+          <ul
+            data-reveal="stagger"
+            class="flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pt-1 pb-4 [scrollbar-width:none] sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-5 lg:gap-5"
+          >
+            {m.audience.items.map((a, idx) => (
+              <li
+                data-reveal-item="ticket"
+                style={`--i:${idx};--tilt:${tilts[idx]}`}
+                class="lift sticker flex w-[78%] shrink-0 snap-center flex-col overflow-hidden rounded-[22px] sm:w-auto"
+              >
+                <ImageSlot image={a.image} tint={tints[idx % 2]} compact class="h-[180px] rounded-t-[20px] lg:h-[220px]" />
+                <div class="perforation [--notch-size:26px]" />
+                <div class="flex flex-col gap-2 px-5 pt-5 pb-6">
+                  <h3 class="text-lg leading-tight font-bold lg:text-xl" set:html={rich(a.title)} />
+                  <p class="text-sm text-ink-soft" set:html={rich(a.text)} />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div data-reveal class="shell">
+          <div class="flex flex-col gap-4 rounded-[20px] border-2 border-dashed border-ink p-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+            <p class="text-[0.9375rem] sm:text-[1.0625rem]">
+              <strong set:html={rich(m.audience.crossSell.lead)} />
+              {' '}
+              {m.audience.crossSell.text}
+            </p>
+            <a
+              href={`#${m.audience.crossSell.target}`}
+              data-module-link={m.audience.crossSell.target}
+              data-source="cross_sell"
+              class:list={['btn btn-outline min-h-[48px] w-fit shrink-0 px-5 text-[0.9375rem]', tone[m.audience.crossSell.target].tint]}
+            >
+              {m.audience.crossSell.button}
+              <Icon name="arrow-right" size={18} class="btn-arrow" />
+            </a>
+          </div>
+        </div>
+      </div>
+    ))
+  }
+</section>
