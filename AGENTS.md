@@ -1,6 +1,6 @@
 # AGENTS.md — Aturan untuk agent dan kontributor
 
-Landing page Liburania Business: Ticketing & Event. Stack dan struktur proyek ada di `infrastructure.md`; konten sumber ada di `Materi_Modul_Liburania_Ticketing_dan_Event.md`.
+Landing page Liburania Ticketing System (Liburania Business). Stack dan struktur proyek ada di `infrastructure.md`; konten sumber ada di `Materi_Modul_Liburania_Ticketing_dan_Event.md`.
 
 ## 1. Commit dan push
 
@@ -45,5 +45,13 @@ Memecah berkas tidak otomatis mempercepat halaman, karena bundler tetap menggabu
 ## 3. Aturan konten
 
 - Konsep landing page wajib (instruksi klien): **problem, solusi, ditujukan ke siapa, CTA ke WhatsApp**, dan tombol **Jadwalkan Demo** harus selalu ada. Semua CTA ke `wa.me` lewat helper di `src/data/site.ts`, bukan ke formulir kontak.
+- Sumber konten: `Materi_Modul_Liburania_Ticketing_dan_Event.md` dan master prompt klien yang dirangkum di `Rencana_Revisi_Ticketing_System.md` (produk: Liburania Ticketing System, harga mulai Rp299.000/bulan). Kemampuan yang butuh perangkat atau konfigurasi wajib diberi catatan.
 - Jangan mengarang harga, statistik, testimoni, atau fitur di luar materi. Kemampuan yang belum dijelaskan materi (misalnya race timing, nomor BIB, mode offline) tidak boleh diklaim.
 - Setiap perubahan diverifikasi dengan `npm run check` dan `npm run build` sebelum dinyatakan selesai.
+
+## 4. Testing: tanggung jawab agent vs manusia
+
+- **Agent dilarang menjalankan Playwright** (atau tool browser-automation lain) di proyek ini — jangan buka browser, jangan screenshot, jangan navigasi halaman. Testing visual/manual adalah tanggung jawab penuh pengguna.
+- Fokus agent: menulis kode yang benar sejak awal — tipe lengkap, logika sesuai spesifikasi materi/infrastruktur, tanpa asumsi liar — supaya kebutuhan revisi setelah testing manual seminimal mungkin.
+- Verifikasi otomatis yang tetap wajib dan cukup: `npm run check` (type-check Astro/TS) dan `npm run build`. Setelah dua ini lolos, serahkan ke pengguna untuk uji coba manual; jangan klaim fitur "sudah teruji" di browser.
+- Bila ragu soal perilaku visual/interaktif (animasi, responsive, hover state), jelaskan asumsi yang diambil di jawaban, biar pengguna cepat koreksi saat testing manual, bukan coba verifikasi sendiri lewat browser.

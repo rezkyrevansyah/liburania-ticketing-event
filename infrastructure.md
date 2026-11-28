@@ -9,7 +9,7 @@ Dokumen ini menetapkan stack untuk satu landing page promosi modul **Ticketing**
 | Framework | Astro dengan output `static` |
 | Bahasa | TypeScript (`astro/tsconfigs/strict`) |
 | Styling | Tailwind CSS v4 lewat `@tailwindcss/vite`; CSS tambahan hanya untuk kebutuhan desain khusus |
-| Interaksi | TypeScript ringan tanpa framework: tab modul, navigasi mobile, animasi muncul saat scroll |
+| Interaksi | TypeScript ringan tanpa framework: tab (fitur, destinasi, event), navigasi mobile, animasi muncul saat scroll |
 | Animasi | CSS transition dan Intersection Observer; hormati `prefers-reduced-motion` |
 | Gambar | Aset lokal, dioptimalkan lewat `astro:assets` (lihat bagian Gambar) |
 | Font | Judul: Bricolage Grotesque (`@fontsource-variable/bricolage-grotesque`); isi: Plus Jakarta Sans (`@fontsource-variable/plus-jakarta-sans`). Keduanya self-hosted |
@@ -21,23 +21,21 @@ Versi mengikuti proyek POS agar kompatibel: Astro `^7.4.13`, Tailwind & `@tailwi
 
 ## Konsep halaman (instruksi klien, wajib)
 
-Landing page **wajib** memuat lima hal berikut, sama seperti landing page F&B/Retail/Jasa:
+Revisi 28 Nov 2026: produk menjadi **Liburania Ticketing System** (*Integrated Ticketing & Destination Management Platform*), satu produk. Sistem dua modul bertab (Ticketing/Event) dihapus; event menjadi salah satu kemampuan. Desain visual "karcis festival" dipertahankan, isi dielaborasi dari master prompt klien (`Rencana_Revisi_Ticketing_System.md`).
 
 | Wajib | Diwujudkan lewat |
 | --- | --- |
-| **Problem** | Section tantangan: 4 masalah per modul (materi 1.3 dan 2.3) |
-| **Solusi** | Section fitur (8 per modul), dashboard, dan validasi/akses gerbang |
-| **Ditujukan ke siapa** | Pilihan jenis pengguna di hero dan section jenis destinasi/event (materi 1.7 dan 2.7) |
-| **CTA ke WhatsApp** | Semua CTA memakai tautan `wa.me` dengan pesan terisi (lihat bagian Kontak) |
-| **Jadwalkan Demo** | Tombol utama, selalu ada di header, hero, dan CTA penutup serta bar CTA mobile |
+| **Problem** | Section "Jangan sampai salah memilih sistem": kasir biasa vs Liburania |
+| **Solusi** | 8 fitur (penjelajah tab), pendalaman QR & Gate, Visitor, Tenant, Integrasi |
+| **Ditujukan ke siapa** | Pintasan di hero, 4 kategori destinasi, 4 skala event |
+| **CTA ke WhatsApp** | Semua CTA `wa.me` lewat `src/data/site.ts`; pesan menyebut konteks (kategori, fitur, section) |
+| **Jadwalkan Demo** | Hero, menu ponsel, CTA penutup, bar ponsel, footer. Header memakai "Konsultasi Gratis" (permintaan klien) |
 
-Satu halaman (`index.astro`) dengan dua modul setara, **Liburania Ticketing** dan **Liburania Event** (nama payung: **Liburania Ticketing & Event**), dipilih lewat tab. Nama Poztix tidak dipakai di tampilan (keputusan klien).
-
-- Isi kedua modul **selalu ada di HTML**; JavaScript hanya mengatur tab mana yang tampil. Halaman tetap terbaca bila JS gagal.
-- Tab mendukung hash `#ticketing` dan `#event` agar link iklan atau WhatsApp bisa langsung membuka modul yang tepat.
-- Urutan section: hero (+ ditujukan ke siapa), pita jenis usaha, problem (+ tab modul), fitur, dasbor, akses gerbang, untuk siapa, harga, CTA penutup.
-- Harga dari klien: **mulai Rp149.000 per bulan** untuk kedua modul, dengan motto "Jelas harganya. Jelas fiturnya. Jelas manfaatnya." Rincian paket, biaya transaksi, dan FAQ tetap tidak boleh dikarang.
-- Desain sumber ada di file Wonder "Jerboa" (artboard desktop dan mobile).
+- Urutan section: hero, pita jenis wisata, mengapa sistem khusus, fitur, QR & gate, visitor, tenant, solusi destinasi, event, integrasi, harga + pesan merek, FAQ, CTA penutup.
+- Navigasi 9 item (label lengkap di menu ponsel, label pendek di header desktop mulai `xl`).
+- Harga dari klien: **mulai Rp299.000 per bulan**. Pesan merek: "Murah boleh, tapi jangan murahan. Mahal percuma kalau fiturnya tidak terpakai." Motto "Jelas harganya. Jelas fiturnya. Jelas manfaatnya."
+- Tab (fitur, destinasi, event) memakai `src/scripts/tabs.ts`; semua panel ada di HTML dan tampil berurutan bila JS mati. Tautan `#solusi-alam`, `#event-besar`, `#fitur-tenant`, dst. membuka tab terkait.
+- Dilarang menu/konten F&B, Retail, Hotel, Villa, Jasa. Tenant/POS tenant hanya sebagai bagian ekosistem destinasi.
 
 ## Struktur proyek
 
@@ -48,12 +46,13 @@ src/
   components/              # satu komponen = satu section / satu tanggung jawab
   data/
     site.ts                # URL, label CTA, builder tautan kontak
-    ticketing.ts           # konten modul Ticketing
-    event.ts               # konten modul Event
-  scripts/                 # satu file per perilaku (tabs, reveal, nav, analytics)
+    hero.ts, comparison.ts, features.ts, spotlights.ts,
+    destinations.ts, events.ts, integrations.ts, faq.ts  # konten per section
+  scripts/                 # satu file per perilaku (tabs, reveal, nav, mobile-cta, analytics)
   styles/                  # global.css + berkas per area bila membesar
-  assets/images/           # gambar untuk dioptimalkan astro:assets
-public/                    # logo, favicon (disajikan apa adanya)
+  assets/images/           # SEMUA gambar (WebP), dioptimalkan astro:assets
+    brand/                 # logo (lossless WebP) + master logo
+public/                    # hanya favicon dan js-enabled.js (URL harus tetap)
 ```
 
 Konten (teks, daftar fitur, tabel tantangan) disimpan di `src/data/`, bukan ditulis langsung di komponen. Komponen hanya menampilkan; menambah/mengubah fitur cukup mengedit data.
@@ -64,11 +63,11 @@ Konten (teks, daftar fitur, tabel tantangan) disimpan di `src/data/`, bukan ditu
 
 | CTA | Tujuan |
 | --- | --- |
-| **Jadwalkan Demo** (modul aktif) | `https://wa.me/6281291235801?text=` + pesan, mis. "Halo, saya ingin menjadwalkan demo Liburania Ticketing." / "...Liburania Event." Sebelum pengunjung memilih modul, pesan menyebut "Liburania Ticketing & Event" |
+| **Jadwalkan Demo** | `https://wa.me/6281291235801?text=` + "Halo, saya ingin menjadwalkan demo Liburania Ticketing System." |
 | Konsultasi / Hubungi Kami | `wa.me` dengan pesan konsultasi umum |
 
 - Nomor `+62 812-9123-5801` sama dengan landing page POS (satu payung perusahaan; sudah dikonfirmasi).
-- Simpan nomor dan builder tautan di satu tempat (`src/data/site.ts`: `whatsappUrl(text)`, `demoUrlFor(product)`), jangan menulis URL di tiap komponen.
+- Simpan nomor dan builder tautan di satu tempat (`src/data/site.ts`: `whatsappUrl(text)`, `consultUrlFor(context)`, `demoUrl`, `pricingUrl`), jangan menulis URL di tiap komponen.
 - Tombol **Jadwalkan Demo** tidak boleh dihapus; pesan WhatsApp-nya menyebut modul yang sedang aktif.
 - Landing page tidak memerlukan form lead atau kalender booking baru.
 
@@ -78,11 +77,11 @@ Sudah disalin dari proyek POS dan siap dipakai:
 
 | Berkas | Fungsi |
 | --- | --- |
-| `public/logo-liburania.png` | Logo versi berwarna (header) |
-| `public/logo-liburania-white.png` | Logo versi putih (footer gelap) |
+| `src/assets/images/brand/logo-liburania.webp` | Logo versi berwarna (header) |
+| `src/assets/images/brand/logo-liburania-white.webp` | Logo versi putih (footer gelap) |
 | `public/favicon.png` | Favicon |
 | `public/js-enabled.js` | Menambahkan kelas `js` ke `<html>` agar CSS progressive enhancement tab/animasi tidak menyembunyikan konten saat JS mati (dimuat dari `public/` karena CSP `script-src 'self'`) |
-| `assets/logo/logo_liburania.png` | Master logo (tidak ikut build; boleh dihapus bila master disimpan di tempat lain) |
+| `src/assets/images/brand/logo-liburania-master.webp` | Master logo 1920×1080, lossless (tidak dirujuk halaman, jadi tidak ikut build) |
 | `src/components/Logo.astro` | Logo "Liburania | Business", prop `tone` (`color`/`white`) dan `loading` |
 
 Ikon memakai SVG inline gaya Feather lewat `src/components/Icon.astro` (path di `src/data/icons.ts`), tanpa dependency ikon.
@@ -92,7 +91,7 @@ Ikon memakai SVG inline gaya Feather lewat `src/components/Icon.astro` (path di 
 Pengerjaan gambar menyusul. Hal yang sudah ditetapkan:
 
 - Referensi dari halaman sumber: 21 gambar per modul (`tik-*.jpg` dan `event-*.jpg` di `liburania.com/lb/poztix/`). Gambar tidak boleh di-hotlink, karena CSP memakai `img-src 'self' data:`; semua gambar harus berada lokal.
-- Letak berkas: `src/assets/images/` untuk gambar konten (dioptimalkan `astro:assets`), `public/` hanya untuk logo dan favicon.
+- Letak berkas: semua gambar di `src/assets/images/` dalam format WebP (foto: kualitas 86; logo: *lossless*) dan selalu ditampilkan lewat `astro:assets`. `public/` hanya untuk favicon.
 - Penamaan: huruf kecil dipisah tanda hubung, diawali modul, misalnya `ticketing-hero.jpg`, `event-feature-qr.jpg`.
 - Hero diprioritaskan (`loading="eager"`, `fetchpriority="high"`); gambar di bawah fold lazy-load; tetapkan `width`/`height` untuk mencegah layout shift.
 - Screenshot aplikasi hanya boleh berasal dari sistem asli, bukan hasil gambar generatif.
@@ -100,21 +99,24 @@ Pengerjaan gambar menyusul. Hal yang sudah ditetapkan:
 
 | Kode | Letak | Isi gambar |
 | --- | --- | --- |
-| HERO-01 | Hero | Pengunjung memindai e-tiket QR di gerbang masuk |
-| TIK-T1 s.d. T4 / EVT-T1 s.d. T4 | Kartu tantangan | Ilustrasi tiap tantangan |
-| TIK-F3 / EVT-F3 | Kartu fitur Validasi QR | Petugas memindai QR pengunjung/peserta |
-| TIK-F8 / EVT-F8 | Kartu fitur gelap | Tangkapan layar aplikasi asli (analitik / daftar transaksi) |
-| TIK-D1 / EVT-D1 | Dasbor | Tangkapan layar dasbor asli |
-| TIK-D2 / EVT-D2 | Akses gerbang | Gerbang atau _turnstile_ dengan pemindai QR |
-| TIK-S1 s.d. S5 / EVT-S1 s.d. S5 | Untuk siapa | Jenis destinasi / jenis acara |
-| CTA-01 | CTA penutup | Pengunjung tersenyum menunjukkan e-tiket di ponsel |
+| (tanpa gambar) | Hero | Peta ekosistem dibuat dengan kode (`EcosystemMap.astro`) |
+| WHY-01 | Perbandingan, kolom kasir biasa | Sudah ada: `ticketing-challenge-sales-channels.webp` |
+| GATE-01 | QR & Gate | Sudah ada: `hero-qr-entry.webp` |
+| DSB-01 | Visitor management | Terpasang: `dashboard-visitor-sales.webp` (ilustrasi konsep tanpa merek, data contoh; ganti dengan screenshot asli bila ada) |
+| DST-01 s.d. DST-04 | Solusi destinasi: alam, indoor, wisata buatan, kawasan terpadu | Terpasang: `destination-nature.webp`, `destination-indoor.webp`, `destination-waterpark.webp`, `destination-integrated.webp` |
+| EVT-01 s.d. EVT-04 | Tab skala event: kecil, menengah, besar, indoor & outdoor | Terpasang: `event-small.webp`, `event-medium.webp`, `event-large.webp`, `event-indoor-outdoor.webp` |
+| CTA-01 | CTA penutup | Terpasang: `cta-destination-ticket.webp` |
+
+Semua gambar tersimpan sebagai WebP di `src/assets/images/`.
 
 ## Keamanan dan performa
 
 - `vercel.json` disalin dari proyek POS: CSP ketat (`default-src 'self'`, tanpa script/style pihak ketiga), HSTS, `X-Content-Type-Options`, `X-Frame-Options: DENY`, Referrer-Policy, Permissions-Policy, dan COOP.
 - Cache: `/_astro/*` immutable satu tahun; aset statis di root satu minggu dengan `stale-while-revalidate`.
 - `assetsInlineLimit: 0` di Vite agar tidak ada inline script/data-URI yang melanggar CSP.
-- Bila nanti memasang analytics (GTM/GA4), CSP harus diperlonggar secara sengaja untuk domain itu saja. Event `demo_click`, `sales_click`, dan `module_select` dikirim ke `window.dataLayer` bila tersedia.
+- Bila nanti memasang analytics (GTM/GA4), CSP harus diperlonggar secara sengaja untuk domain itu saja. Event `demo_click`, `sales_click`, `pricing_click`, dan `tab_select` dikirim ke `window.dataLayer` bila tersedia.
+- Praktik performa yang sudah diterapkan: hero tanpa gambar (LCP berupa teks), font subset latin di-*preload*, semua gambar lewat `astro:assets` dengan `srcset`/`sizes` dan *lazy-load*, gambar di panel tab tersembunyi baru diunduh saat tabnya dibuka, bullet daftar memakai CSS (bukan ikon SVG per butir) agar DOM ramping, animasi tak berujung hanya memakai `transform`/`opacity`, dan JavaScript klien sekitar 5 KB.
+- Gambar baru: konversi ke WebP lalu simpan di `src/assets/images/` dengan nama huruf kecil bertanda hubung; jangan simpan PNG mentah di repo.
 - Sasaran: LCP ≤ 2,5 detik, CLS ≤ 0,1, JavaScript klien sekecil mungkin (Astro mengirim nol JS kecuali yang kita tulis di `src/scripts/`).
 
 ## Build dan deployment
@@ -131,11 +133,11 @@ Proyek disiapkan agar dapat dideploy ke Vercel; publikasi dilakukan ketika dimin
 
 ## Aturan implementasi
 
-- Layout responsif, semantic HTML, focus keyboard jelas, tab modul aksesibel (`role="tablist"`, `aria-selected`, navigasi panah).
+- Layout responsif, semantic HTML, focus keyboard jelas, tab aksesibel (`role="tablist"`, `aria-selected`, navigasi panah).
 - Jangan klaim di luar materi: harga, paket berlangganan, biaya transaksi, spesifikasi perangkat, integrasi teknis, cara kerja deteksi anomali, mode offline. Untuk Event, jangan klaim race timing, nomor BIB, sertifikat, bracket, atau hasil lomba (materi bagian 1.9 dan 2.9).
 - Teks, tombol, label, dan alur dibuat lewat kode agar tajam dan responsif.
 - Kode mengikuti `AGENTS.md`: maksimal sekitar 500 baris per berkas, prinsip SOLID, satu tanggung jawab per berkas.
-- Sebelum menyerahkan hasil: jalankan check/build, periksa tampilan ponsel/tablet/desktop, tab modul, hash `#ticketing`/`#event`, dan pastikan seluruh CTA membuka WhatsApp dengan pesan yang benar.
+- Sebelum menyerahkan hasil: jalankan check/build, periksa tampilan ponsel/tablet/desktop, tab fitur/destinasi/event, hash panel (mis. `#solusi-alam`), dan pastikan seluruh CTA membuka WhatsApp dengan pesan yang benar.
 
 ## Keputusan yang masih terbuka
 
