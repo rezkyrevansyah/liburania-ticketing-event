@@ -19,10 +19,10 @@ document.addEventListener('keydown', (e) => {
     toggle?.focus();
   }
 });
-window.matchMedia('(width >= 64rem)').addEventListener('change', () => setMenu(false));
+window.matchMedia('(width >= 80rem)').addEventListener('change', () => setMenu(false));
 
-/* Scrollspy: menu section (Fitur, Untuk Siapa, Harga) aktif saat section-nya melewati 40% tinggi layar. */
-const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]:not([data-module-link])')];
+/* Scrollspy: menu section aktif saat section-nya melewati 40% tinggi layar. */
+const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]')];
 const targets = links.map((a) => document.querySelector<HTMLElement>(a.hash));
 let active = -1;
 let ticking = false;

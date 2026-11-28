@@ -1,8 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import type { IconName } from './icons';
 
-export type ModuleId = 'ticketing' | 'event';
-
 /** Slot gambar. `code` dipakai di laporan aset untuk klien; isi `src` dan `alt` bila gambarnya sudah ada. */
 export interface ImageSlot {
   code: string;
@@ -11,54 +9,47 @@ export interface ImageSlot {
   alt?: string;
 }
 
-export interface Problem {
+/** Teks boleh memuat `_kata_` untuk istilah asing yang dicetak miring (PUEBI). */
+export interface Feature {
+  id: string;
   title: string;
-  text: string;
-  image: ImageSlot;
+  tagline: string;
+  icon: IconName;
+  items: string[];
+  benefit: string;
+  /** Catatan transparansi untuk kemampuan yang bergantung pada perangkat atau konfigurasi. */
+  note?: string;
 }
 
-export interface Feature {
+export interface ComparisonColumn {
+  title: string;
+  points: string[];
+}
+
+/** Satu kategori yang dipilih lewat tab (jenis destinasi atau skala event). */
+export interface Segment {
+  id: string;
+  label: string;
   title: string;
   text: string;
   icon: IconName;
+  examples: string[];
+  needs: string[];
+  /** Penggalan pesan WhatsApp, mis. "pengelola wisata alam". */
+  contact: string;
+  image?: ImageSlot;
 }
 
-export interface FeatureWithImage extends Feature {
-  image: ImageSlot;
-}
+export type IntegrationStatus = 'core' | 'device' | 'addon' | 'custom';
 
-export interface AudienceItem {
+export interface Integration {
   title: string;
   text: string;
-  image: ImageSlot;
+  icon: IconName;
+  status: IntegrationStatus;
 }
 
-/** Teks boleh memuat `_kata_` untuk istilah asing yang dicetak miring (PUEBI). */
-export interface ModuleContent {
-  id: ModuleId;
-  product: string;
-  tab: { label: string; hint: string };
-  problems: Problem[];
-  features: {
-    eyebrow: string;
-    title: string;
-    intro: string;
-    highlight: FeatureWithImage;
-    spotlight: FeatureWithImage;
-    items: Feature[];
-  };
-  dashboard: { intro: string; image: ImageSlot };
-  gate: {
-    eyebrow: string;
-    title: string;
-    text: string;
-    points: { text: string; icon: IconName }[];
-    image: ImageSlot;
-  };
-  audience: {
-    title: string;
-    intro: string;
-    items: AudienceItem[];
-    crossSell: { lead: string; text: string; button: string; target: ModuleId };
-  };
+export interface FaqItem {
+  question: string;
+  answer: string;
 }

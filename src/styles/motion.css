@@ -80,6 +80,27 @@
   }
 }
 
+@keyframes journey {
+  0%,
+  14% {
+    transform: translate3d(-2px, -3px, 0);
+  }
+  22%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes journey-glow {
+  0%,
+  14% {
+    opacity: 1;
+  }
+  22%,
+  100% {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   /* Hero tersusun saat halaman dibuka. */
   .hero-rise {
@@ -111,9 +132,19 @@
     animation-play-state: paused;
   }
 
-  /* Pergantian modul. */
-  [data-module-panel].is-entering {
+  /* Pergantian tab. */
+  [data-tab-panel].is-entering {
     animation: settle 360ms var(--ease-out-soft) both;
+  }
+
+  /* Peta ekosistem hero: sorotan berpindah dari node ke node mengikuti perjalanan pengunjung. */
+  .journey-node,
+  .journey-node::before {
+    animation: journey calc(var(--n) * 1.1s) ease-in-out infinite;
+    animation-delay: calc(var(--i) * 1.1s + 1.4s);
+  }
+  .journey-node::before {
+    animation-name: journey-glow;
   }
 
   /* Reveal saat scroll (dipicu src/scripts/reveal.ts). Tanpa JS, konten langsung terlihat. */

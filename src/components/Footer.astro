@@ -1,18 +1,20 @@
 ---
 import Logo from './Logo.astro';
-import { consultUrl, cta, demoUrlFor, footerLinks, productName, whatsappDisplay } from '../data/site';
+import { consultUrl, cta, demoUrl, footerLinks, nav, positioning, productName, whatsappDisplay } from '../data/site';
 
-const columns = [
+interface FooterLink {
+  label: string;
+  href: string;
+  external?: boolean;
+  track?: string;
+}
+
+const columns: { title: string; links: FooterLink[] }[] = [
+  { title: 'Produk', links: nav.slice(1, 7).map(({ label, href }) => ({ label, href })) },
   {
-    title: 'Modul',
+    title: 'Informasi',
     links: [
-      { label: 'Liburania Ticketing', href: '#ticketing', module: 'ticketing' },
-      { label: 'Liburania Event', href: '#event', module: 'event' },
-    ],
-  },
-  {
-    title: 'Liburania',
-    links: [
+      ...nav.slice(7).map(({ label, href }) => ({ label, href })),
       { label: 'Liburania Business', href: footerLinks.liburania, external: true },
     ],
   },
@@ -20,7 +22,7 @@ const columns = [
     title: 'Kontak',
     links: [
       { label: `WhatsApp ${whatsappDisplay}`, href: consultUrl, external: true, track: 'sales_click' },
-      { label: cta.demo, href: demoUrlFor(productName), external: true, track: 'demo_click', demo: true },
+      { label: cta.demo, href: demoUrl, external: true, track: 'demo_click' },
     ],
   },
 ];
@@ -40,7 +42,8 @@ const columns = [
           <Logo tone="white" loading="lazy" />
         </a>
         <p class="text-[0.9375rem] text-line">
-          Sistem ticketing dan manajemen event untuk destinasi wisata, <i>venue</i>, dan penyelenggara acara.
+          <strong class="text-white">{productName}</strong>: <i>{positioning}</i> untuk destinasi wisata dan penyelenggara
+          event.
         </p>
       </div>
       <div class="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 sm:gap-16">
@@ -54,12 +57,9 @@ const columns = [
                     <a
                       href={link.href}
                       class="underline-offset-4 transition-colors hover:text-sun hover:underline"
-                      target={'external' in link ? '_blank' : undefined}
-                      rel={'external' in link ? 'noopener' : undefined}
-                      data-module-link={'module' in link ? link.module : undefined}
-                      data-source="footer"
-                      data-track={'track' in link ? link.track : undefined}
-                      data-demo-link={'demo' in link ? '' : undefined}
+                      target={link.external ? '_blank' : undefined}
+                      rel={link.external ? 'noopener' : undefined}
+                      data-track={link.track}
                       data-section="footer"
                     >
                       {link.label}

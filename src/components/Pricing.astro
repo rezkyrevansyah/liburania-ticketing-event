@@ -1,6 +1,7 @@
 ---
+// Harga + pesan merek "Murah boleh, tapi jangan murahan". Rincian paket tidak dikarang: diarahkan ke konsultasi.
 import Icon from './Icon.astro';
-import { cta, motto, price, pricingUrlFor, productName } from '../data/site';
+import { brandMessage, cta, motto, price, pricingUrl, productName } from '../data/site';
 
 const pills = [
   { bg: 'bg-white', tilt: '-rotate-3' },
@@ -9,38 +10,25 @@ const pills = [
 ];
 ---
 
-<section
-  id="harga"
-  aria-labelledby="harga-title"
-  class="relative overflow-hidden border-y-2 border-ink bg-sun py-16 lg:py-24"
->
+<section id="harga" aria-labelledby="harga-title" class="relative overflow-hidden border-y-2 border-ink bg-sun py-16 lg:py-24">
   <div class="dots pointer-events-none absolute inset-0 opacity-25 [--dot:var(--color-ink)]" aria-hidden="true"></div>
 
-  <div data-reveal="stagger" class="shell relative flex flex-col gap-10">
-    <div class="flex flex-col items-center gap-5 lg:flex-row lg:justify-between">
-      <h2 id="harga-title" data-reveal-item class="eyebrow text-center font-sans font-bold tracking-[0.12em]">
-        Harga {productName}
-      </h2>
-      <ul class="flex flex-wrap justify-center gap-2.5 sm:gap-3" aria-label="Motto">
-        {
-          motto.map((line, i) => (
-            <li
-              data-reveal-item
-              style={`--i:${i + 1}`}
-              class:list={[
-                'rounded-full border-2 border-ink px-4 py-2 font-display text-[0.9375rem] font-bold shadow-[3px_3px_0_var(--color-ink)] transition-transform duration-300 hover:rotate-0 sm:px-[1.125rem] sm:text-lg',
-                pills[i].bg,
-                pills[i].tilt,
-              ]}
-            >
-              {line}
-            </li>
-          ))
-        }
-      </ul>
+  <div data-reveal="stagger" class="shell relative flex flex-col gap-12">
+    <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-end lg:gap-16">
+      <div class="flex flex-col gap-3">
+        <p data-reveal-item class="eyebrow">Harga {productName}</p>
+        <h2 id="harga-title" class="flex flex-col text-[clamp(2.1rem,1.2rem+3vw,3.75rem)] tracking-[-0.03em]">
+          <span data-reveal-item style="--i:1">{brandMessage.lines[0]}</span>
+          <span data-reveal-item style="--i:2" class="text-tomato-deep">{brandMessage.lines[1]}</span>
+        </h2>
+      </div>
+      <div data-reveal-item style="--i:3" class="flex flex-col gap-3 text-[0.9375rem] sm:text-lg">
+        <p>{brandMessage.text}</p>
+        <p class="font-bold">{brandMessage.closing}</p>
+      </div>
     </div>
 
-    <div data-reveal-item style="--i:2" class="flex flex-col items-center">
+    <div data-reveal-item style="--i:4" class="flex flex-col items-center gap-2 pt-2">
       <p class="font-display text-[1.375rem] font-bold sm:text-[2rem]">Mulai dari</p>
       <p class="relative flex items-start font-display font-extrabold text-ink" aria-label={`${price.full} ${price.period}`}>
         <span class="mt-[0.35em] mr-1 text-[clamp(1.75rem,0.75rem+4vw,5.25rem)] leading-none tracking-[-0.03em] sm:mr-2.5">Rp</span>
@@ -55,19 +43,29 @@ const pills = [
 
     <div
       data-reveal-item
-      style="--i:3"
+      style="--i:5"
       class="mt-6 flex flex-col gap-6 border-t-2 border-dashed border-ink pt-8 sm:mt-2 lg:flex-row lg:items-center lg:justify-between"
     >
-      <p class="max-w-[40rem] text-center text-[0.9375rem] sm:text-lg lg:text-left">
-        Kelola kebutuhan tiket dan acara Anda secara profesional. Paket disesuaikan dengan kebutuhan destinasi atau
-        acara Anda.
-      </p>
+      <ul class="flex flex-wrap justify-center gap-2.5 sm:gap-3 lg:justify-start" aria-label="Motto">
+        {
+          motto.map((line, i) => (
+            <li
+              class:list={[
+                'rounded-full border-2 border-ink px-4 py-2 font-display text-[0.9375rem] font-bold shadow-[3px_3px_0_var(--color-ink)] transition-transform duration-300 hover:rotate-0 sm:px-[1.125rem] sm:text-lg',
+                pills[i].bg,
+                pills[i].tilt,
+              ]}
+            >
+              {line}
+            </li>
+          ))
+        }
+      </ul>
       <a
-        href={pricingUrlFor(productName)}
+        href={pricingUrl}
         target="_blank"
         rel="noopener"
         class="btn btn-primary btn-lg w-full shrink-0 sm:w-fit sm:self-center"
-        data-pricing-link
         data-track="pricing_click"
         data-section="harga"
       >
@@ -76,5 +74,8 @@ const pills = [
         <span class="btn-dot"><Icon name="arrow-right" size={18} /></span>
       </a>
     </div>
+    <p data-reveal-item style="--i:6" class="-mt-6 text-center text-sm lg:text-left">
+      Paket menyesuaikan modul, perangkat, dan integrasi yang Anda pilih. Bayar untuk fitur yang benar-benar terpakai.
+    </p>
   </div>
 </section>

@@ -1,7 +1,8 @@
 ---
 import Icon from './Icon.astro';
 import ImageSlot from './ImageSlot.astro';
-import { consultUrl, cta, demoUrlFor, productName } from '../data/site';
+import { consultUrl, cta, demoUrl, productName } from '../data/site';
+import ctaImage from '../assets/images/cta-destination-ticket.webp';
 ---
 
 <section id="kontak" aria-labelledby="kontak-title" class="py-16 lg:py-28" data-final-cta>
@@ -14,22 +15,21 @@ import { consultUrl, cta, demoUrlFor, productName } from '../data/site';
 
       <div class="relative flex flex-1 flex-col gap-6 p-6 sm:p-10 lg:py-16 lg:pr-12 lg:pl-16">
         <p class="w-fit rounded-full border-2 border-ink bg-sun px-3.5 py-1.5 text-xs font-bold tracking-[0.08em] text-ink uppercase sm:text-[0.8125rem]">
-          Satu pesan WhatsApp saja
+          Konsultasi gratis, tanpa komitmen
         </p>
         <h2 id="kontak-title" class="max-w-[16ch] text-[clamp(2.25rem,1.4rem+3vw,3.75rem)] tracking-[-0.03em]">
-          Siap bikin gerbang Anda lebih lancar?
+          Dari wisata kecil hingga destinasi besar.
         </h2>
         <p class="max-w-[35rem] sm:text-lg">
-          Ceritakan kebutuhan destinasi atau acara Anda. Tim kami akan menunjukkan cara {productName} bekerja untuk operasional
-          Anda.
+          Dari event sederhana hingga festival berskala besar. Ceritakan kebutuhan Anda, tim kami bantu memilih fitur
+          {productName} yang benar-benar terpakai, bukan sekadar paling banyak.
         </p>
         <div class="flex flex-col gap-3 sm:flex-row sm:gap-4">
           <a
-            href={demoUrlFor(productName)}
+            href={demoUrl}
             target="_blank"
             rel="noopener"
             class="btn btn-light btn-lg"
-            data-demo-link
             data-track="demo_click"
             data-section="penutup"
           >
@@ -57,7 +57,14 @@ import { consultUrl, cta, demoUrlFor, productName } from '../data/site';
 
       <div class="relative p-6 sm:p-10 lg:w-[420px] lg:shrink-0 lg:p-9">
         <ImageSlot
-          image={{ code: 'CTA-01', brief: 'Pengunjung atau penonton tersenyum sambil menunjukkan e-tiket di ponsel' }}
+          image={{
+            code: 'CTA-01',
+            brief: 'Pengunjung destinasi tersenyum sambil menunjukkan e-tiket di ponsel',
+            src: ctaImage,
+            alt: 'Pengunjung tersenyum sambil menunjukkan e-tiket di ponsel dekat pintu masuk.',
+          }}
+          sizes="(min-width: 1024px) 360px, 90vw"
+          position="object-[50%_38%]"
           tint="bg-sun"
           class="h-[220px] rotate-2 rounded-[22px] border-2 border-ink transition-transform duration-500 hover:rotate-0 lg:h-full lg:min-h-[340px]"
         />

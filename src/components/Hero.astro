@@ -1,124 +1,98 @@
 ---
 import Icon from './Icon.astro';
-import ImageSlot from './ImageSlot.astro';
-import AudiencePicker from './AudiencePicker.astro';
-import { cta, demoUrlFor, price, productName } from '../data/site';
-import heroQrEntry from '../assets/images/hero-qr-entry.webp';
-
-const heroImage = {
-  code: 'HERO-01',
-  brief: 'Pengunjung memindai e-tiket QR di gerbang masuk, suasana ceria dan berwarna',
-  src: heroQrEntry,
-  alt: 'Pengunjung menunjukkan e-tiket QR di ponsel kepada petugas gerbang yang memegang pemindai',
-};
-
-const channels = [
-  { name: 'Loket', width: 'w-[92%]', color: 'bg-tomato-pop' },
-  { name: 'Situs web', width: 'w-[70%]', color: 'bg-cobalt' },
-  { name: 'Agen', width: 'w-[48%]', color: 'bg-sun' },
-  { name: 'Reseller', width: 'w-[34%]', color: 'bg-fuchsia' },
-];
+import EcosystemMap from './EcosystemMap.astro';
+import { consultUrl, cta, demoUrl, price } from '../data/site';
+import { audienceShortcuts, hero } from '../data/hero';
+import { rich } from '../utils/rich';
 ---
 
-<section id="top" aria-labelledby="hero-title" class="relative overflow-hidden">
+<section id="beranda" aria-labelledby="hero-title" class="relative overflow-hidden">
   <div class="dots absolute inset-y-0 right-0 hidden w-1/2 lg:block" aria-hidden="true"></div>
 
   <div
-    class="shell relative grid gap-x-14 gap-y-10 pt-8 pb-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] lg:grid-rows-[auto_1fr] lg:pt-16 lg:pb-24 xl:grid-cols-[minmax(0,1fr)_minmax(0,600px)]"
+    class="shell relative grid items-center gap-x-14 gap-y-14 pt-8 pb-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:pt-16 lg:pb-24 xl:grid-cols-[minmax(0,1fr)_minmax(0,560px)]"
   >
     <div class="flex flex-col gap-6 lg:gap-7">
       <p
-        class="hero-rise inline-flex w-fit items-center gap-2 rounded-full border-2 border-ink bg-sun px-3.5 py-1.5 text-[0.75rem] font-bold tracking-[0.06em] uppercase sm:text-[0.8125rem]"
+        class="hero-rise inline-flex w-fit items-center gap-2 rounded-full border-2 border-ink bg-sun px-3.5 py-1.5 text-[0.6875rem] font-bold tracking-[0.06em] uppercase sm:text-[0.8125rem]"
       >
         <Icon name="qr" size={16} />
-        Sistem ticketing &amp; manajemen event
+        {hero.eyebrow}
       </p>
 
-      <h1 id="hero-title" class="text-[clamp(2.55rem,1.4rem+4.6vw,4.75rem)] leading-[1.0] tracking-[-0.03em]">
-        <span class="hero-rise block" style="--i:1">Tiket laris.</span>
-        <span class="hero-rise block" style="--i:2">Gerbang <span class="marker">lancar.</span></span>
-        <span class="hero-rise block text-tomato" style="--i:3">Acara makin seru.</span>
+      <h1 id="hero-title" class="text-[clamp(2.3rem,1.3rem+4vw,4.25rem)] leading-[1.02] tracking-[-0.03em]">
+        <span class="hero-rise block" style="--i:1">{hero.title[0]}</span>
+        <span class="hero-rise block" style="--i:2">{hero.title[1]}</span>
+        <span class="hero-rise block text-tomato" style="--i:3"><span class="marker">{hero.title[2]}</span></span>
       </h1>
 
-      <p class="hero-rise max-w-[34rem] text-ink-soft sm:text-[1.1875rem]" style="--i:4">
-        Satu platform untuk menjual tiket di banyak kanal, memindai QR di gerbang, dan memantau penjualan
-        secara <i>real-time</i>. Dibuat untuk destinasi wisata, <i>venue</i>, dan penyelenggara acara.
-      </p>
+      <p class="hero-rise max-w-[36rem] text-ink-soft sm:text-[1.125rem]" style="--i:4" set:html={rich(hero.text)} />
 
-      <div class="hero-rise flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4" style="--i:5">
+      <div class="hero-rise flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4" style="--i:5">
         <a
-          href={demoUrlFor(productName)}
+          href={consultUrl}
           target="_blank"
           rel="noopener"
           class="btn btn-primary btn-lg"
           data-hero-cta
-          data-demo-link
-          data-track="demo_click"
+          data-track="sales_click"
           data-section="hero"
         >
           <Icon name="whatsapp" size={20} />
-          {cta.demo}
+          {cta.needs}
           <span class="btn-dot"><Icon name="arrow-right" size={18} /></span>
         </a>
-        <a href="#fitur" class="btn btn-outline btn-lg">
+        <a href="#ticketing-system" class="btn btn-outline btn-lg">
           {cta.features}
           <Icon name="arrow-down" size={18} class="btn-arrow" />
         </a>
       </div>
 
-      <p class="hero-rise flex items-center gap-2.5 text-[0.9375rem] text-ink-soft max-sm:justify-center" style="--i:6">
-        <span class="icon-dot size-7 bg-sun text-ink"><Icon name="tag" size={13} /></span>
-        <span>Mulai <strong class="text-ink">{price.full}</strong> {price.period}</span>
+      <p class="hero-rise flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.9375rem] text-ink-soft" style="--i:6">
+        <span class="flex items-center gap-2.5">
+          <span class="icon-dot size-7 bg-sun text-ink"><Icon name="tag" size={13} /></span>
+          <span>Mulai <strong class="text-ink">{price.full}</strong> {price.period}</span>
+        </span>
+        <a
+          href={demoUrl}
+          target="_blank"
+          rel="noopener"
+          class="font-bold text-tomato underline decoration-2 underline-offset-4"
+          data-track="demo_click"
+          data-section="hero"
+        >
+          {cta.demo}
+        </a>
       </p>
     </div>
 
-    <div class="@container relative mx-auto aspect-[600/620] w-full max-w-[600px] lg:row-span-2 lg:mt-2" aria-hidden="true">
-      <div class="parallax absolute -top-[3%] -right-[6%] aspect-square w-1/2" style="--depth:30px">
-        <div class="hero-grow size-full rounded-full border-2 border-ink bg-sun"></div>
-      </div>
-      <div
-        class="hero-unveil absolute top-[6%] left-[7%] h-[87%] w-[86%] overflow-hidden rounded-t-[43cqw] rounded-b-[32px] border-2 border-ink shadow-[8px_8px_0_var(--color-ink)]"
-      >
-        <ImageSlot image={heroImage} priority sizes="(min-width: 1024px) 520px, 90vw" class="h-full w-full" />
-      </div>
-
-      <div
-        class="hero-pop absolute bottom-[4%] -left-[4%] flex w-[64%] max-w-[300px] -rotate-4 overflow-hidden rounded-[18px] sticker sm:-left-[6%]"
-      >
-        <div class="flex flex-1 flex-col gap-1 p-3 sm:p-4">
-          <span class="text-[0.6875rem] font-bold tracking-[0.12em] text-ink-soft uppercase">E-tiket</span>
-          <span class="font-display text-base leading-tight font-bold sm:text-xl">Tiket Masuk Harian</span>
-          <span
-            class="mt-1 inline-flex w-fit items-center gap-1.5 rounded-full bg-cobalt px-2.5 py-1 text-xs font-bold text-white"
-          >
-            <Icon name="check" size={13} />
-            QR valid, silakan masuk
-          </span>
-        </div>
-        <div class="my-3 w-0.5 bg-[repeating-linear-gradient(180deg,var(--color-ink)_0_6px,transparent_6px_12px)]"></div>
-        <div class="grid w-[26%] place-items-center bg-sun-tint text-ink"><Icon name="qr" size={44} /></div>
-      </div>
-
-      <div
-        class="hero-pop absolute -right-[2%] bottom-[20%] hidden w-[200px] rotate-3 flex-col gap-2.5 rounded-[18px] p-3.5 sticker sm:flex"
-        style="--i:1"
-      >
-        <span class="text-xs font-bold tracking-[0.08em] uppercase">Penjualan per kanal</span>
-        {
-          channels.map((c) => (
-            <span class="flex flex-col gap-1">
-              <span class="text-xs font-semibold text-ink-soft">{c.name}</span>
-              <span class="h-2 w-full rounded-full bg-line">
-                <span class:list={['block h-2 rounded-full', c.width, c.color]} />
-              </span>
-            </span>
-          ))
-        }
-      </div>
+    <div class="hero-rise" style="--i:3">
+      <EcosystemMap />
     </div>
 
-    <div class="hero-rise lg:col-start-1" style="--i:7">
-      <AudiencePicker />
+    <div class="hero-rise flex flex-col gap-3 lg:col-span-2" style="--i:7">
+      <p class="font-display text-lg font-bold sm:text-xl">
+        {hero.support[0]} <span class="text-ink-soft">{hero.support[1]}</span>
+      </p>
+      <nav aria-label="Pilih jenis usaha Anda">
+        <ul class="flex flex-wrap gap-2.5">
+          {
+            audienceShortcuts.map((s) => (
+              <li>
+                <a
+                  href={s.href}
+                  class="group inline-flex items-center gap-2 rounded-full border-2 border-ink bg-paper py-1.5 pr-4 pl-1.5 text-[0.9375rem] font-semibold transition-[background-color,translate] duration-300 hover:-translate-y-0.5 hover:bg-sun-tint"
+                >
+                  <span class="icon-dot size-8 bg-cobalt-tint text-ink group-hover:bg-white">
+                    <Icon name={s.icon} size={15} />
+                  </span>
+                  {s.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
     </div>
   </div>
 </section>

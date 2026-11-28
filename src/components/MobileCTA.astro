@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { cta, demoUrlFor, price, productName } from '../data/site';
+import { cta, demoUrl, price } from '../data/site';
 ---
 
 <div
@@ -14,11 +14,10 @@ import { cta, demoUrlFor, price, productName } from '../data/site';
     <span class="font-display text-lg font-extrabold">{price.full}<span class="text-xs font-semibold text-ink-soft">{price.short}</span></span>
   </p>
   <a
-    href={demoUrlFor(productName)}
+    href={demoUrl}
     target="_blank"
     rel="noopener"
     class="btn btn-primary min-h-[50px] flex-1 px-4 text-[0.9375rem]"
-    data-demo-link
     data-track="demo_click"
     data-section="bar_ponsel"
   >

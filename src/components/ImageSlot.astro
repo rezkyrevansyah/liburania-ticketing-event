@@ -16,14 +16,29 @@ interface Props {
   sizes?: string;
   /** Gambar di atas lipatan (hero): dimuat segera dengan prioritas tinggi. */
   priority?: boolean;
+  /** Kelas `object-position` agar subjek tetap terlihat saat gambar dipotong (mis. "object-[50%_38%]"). */
+  position?: string;
 }
 
-const { image: slot, class: className, tint = 'bg-cobalt-tint', compact = false, sizes, priority = false } = Astro.props;
+const {
+  image: slot,
+  class: className,
+  tint = 'bg-cobalt-tint',
+  compact = false,
+  sizes,
+  priority = false,
+  position = 'object-center',
+} = Astro.props;
+
+// Gambar nyata diposisikan absolute di dalam pembungkus. Pembungkus baru diberi `relative` bila pemanggil belum
+// memberi posisi sendiri: `relative` + `absolute` sekaligus saling bentrok (yang tertulis belakangan di CSS menang)
+// dan bisa membuat tinggi pembungkus 0 sehingga gambar tidak tampil.
+const hasPosition = /(^|\s)(absolute|fixed|sticky|relative)(\s|$)/.test(className ?? '');
 ---
 
 {
   slot.src ? (
-    <div class:list={['relative overflow-hidden', className]}>
+    <div class:list={['overflow-hidden', !hasPosition && 'relative', className]}>
       <Image
         src={slot.src}
         alt={slot.alt ?? ''}
@@ -31,7 +46,7 @@ const { image: slot, class: className, tint = 'bg-cobalt-tint', compact = false,
         sizes={sizes}
         loading={priority ? 'eager' : 'lazy'}
         fetchpriority={priority ? 'high' : undefined}
-        class="absolute inset-0 size-full object-cover"
+        class:list={['absolute inset-0 size-full object-cover', position]}
       />
     </div>
   ) : (

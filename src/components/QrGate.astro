@@ -1,0 +1,93 @@
+---
+// Pendalaman validasi QR, gate & turnstile, dan kiosk mandiri, dengan catatan perangkat yang jujur.
+import Icon from './Icon.astro';
+import ImageSlot from './ImageSlot.astro';
+import { consultUrlFor } from '../data/site';
+import { featureById } from '../data/features';
+import { gateSpotlight as s } from '../data/spotlights';
+import { rich } from '../utils/rich';
+
+const items = s.featureIds.map(featureById);
+---
+
+<section id="qr-gate" aria-labelledby="qr-gate-title" class="py-20 lg:py-28">
+  <div class="shell grid items-center gap-12 lg:grid-cols-[minmax(0,500px)_minmax(0,1fr)] lg:gap-20">
+    <div data-reveal class="relative mx-auto aspect-square w-full max-w-[500px] max-lg:order-2">
+      <div
+        class="parallax absolute -bottom-[3%] -left-[4%] aspect-square w-[46%] rounded-full border-2 border-ink bg-tomato-pop"
+        style="--depth:24px"
+        aria-hidden="true"
+      >
+      </div>
+      <div
+        class="sticker absolute top-0 right-0 h-[92%] w-[90%] overflow-hidden rounded-[32px] rounded-tr-[160px] shadow-[8px_8px_0_var(--color-ink)]"
+      >
+        <ImageSlot image={s.image} tint="bg-fuchsia-tint" sizes="(min-width: 1024px) 450px, 90vw" class="h-full w-full" />
+      </div>
+      <div
+        class="float sticker absolute top-[12%] left-0 flex -rotate-5 flex-col gap-1 rounded-2xl px-4 py-3 shadow-[5px_5px_0_var(--color-ink)]"
+        aria-hidden="true"
+      >
+        <span class="text-[0.6875rem] font-bold tracking-[0.12em] text-ink-soft uppercase">Gate utama</span>
+        <span class="flex items-center gap-2 font-display text-base font-bold sm:text-lg">
+          <span class="size-2.5 rounded-full bg-cobalt"></span>
+          Aktif dan terpantau
+        </span>
+      </div>
+    </div>
+
+    <div data-reveal class="flex flex-col gap-7">
+      <div class="flex flex-col gap-4">
+        <p class="eyebrow text-fuchsia">{s.eyebrow}</p>
+        <h2 id="qr-gate-title" class="text-[clamp(2.1rem,1.3rem+2.6vw,3.25rem)]">{s.title}</h2>
+        <p class="max-w-[36rem] text-ink-soft sm:text-lg" set:html={rich(s.text)} />
+      </div>
+
+      <ol class="flex flex-wrap items-center gap-2" aria-label="Alur masuk pengunjung">
+        {
+          s.steps.map((step, i) => (
+            <li class="flex items-center gap-2">
+              <span class="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-fuchsia-tint py-1 pr-3.5 pl-1 text-sm font-bold">
+                <span class="grid size-6 place-items-center rounded-full bg-ink text-xs text-white">{i + 1}</span>
+                {step}
+              </span>
+              {i < s.steps.length - 1 && <Icon name="arrow-right" size={16} class="text-ink-soft" />}
+            </li>
+          ))
+        }
+      </ol>
+
+      <ul class="grid gap-3">
+        {
+          items.map((f) => (
+            <li class="group flex gap-4 rounded-2xl border-2 border-ink px-4 py-4 transition-[background-color,translate] duration-300 hover:translate-x-1 hover:bg-fuchsia-tint">
+              <span class="icon-dot wiggle size-11 bg-fuchsia-tint text-ink group-hover:bg-white">
+                <Icon name={f.icon} size={19} />
+              </span>
+              <span class="flex flex-col gap-1">
+                <a href={`#fitur-${f.id}`} class="font-bold underline-offset-4 hover:underline">
+                  {f.title}
+                </a>
+                <span class="text-[0.9375rem] text-ink-soft">{f.benefit}</span>
+                {f.note && <span class="text-[0.8125rem] text-ink-soft italic" set:html={`Catatan: ${rich(f.note)}`} />}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <a
+        href={consultUrlFor(s.contact)}
+        target="_blank"
+        rel="noopener"
+        class="btn btn-outline w-full sm:w-fit"
+        data-track="sales_click"
+        data-section="qr_gate"
+      >
+        <Icon name="whatsapp" size={18} />
+        {s.cta}
+        <Icon name="arrow-right" size={18} class="btn-arrow" />
+      </a>
+    </div>
+  </div>
+</section>

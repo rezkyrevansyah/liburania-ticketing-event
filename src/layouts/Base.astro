@@ -1,6 +1,10 @@
 ---
 import '../styles/global.css';
 import { seo, price, productName, whatsappDisplay } from '../data/site';
+// Subset latin dipreload agar judul dan teks tidak menunggu CSS selesai diurai sebelum font diunduh.
+// File sama dengan yang dirujuk CSS @fontsource (hash Vite identik), jadi tidak terunduh dua kali.
+import jakartaLatin from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
+import bricolageLatin from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
 
 interface Props {
   title?: string;
@@ -37,6 +41,8 @@ const structuredData = JSON.stringify({
     <meta name="description" content={description} />
     <meta name="theme-color" content="#1a1433" />
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preload" href={bricolageLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={jakartaLatin} as="font" type="font/woff2" crossorigin />
     {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="id_ID" />

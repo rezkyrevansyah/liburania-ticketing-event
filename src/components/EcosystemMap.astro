@@ -1,0 +1,68 @@
+---
+// Ilustrasi berbasis kode (bukan screenshot): delapan titik operasional mengelilingi dasbor.
+// Sorotan berjalan searah jarum jam mengikuti perjalanan pengunjung (animasi di motion.css).
+import Icon from './Icon.astro';
+import { ecosystem } from '../data/hero';
+import { plain, rich } from '../utils/rich';
+
+// Posisi grid 3×3 searah jarum jam mulai kiri atas; sel tengah untuk dasbor.
+const cells = ['1 / 1', '1 / 2', '1 / 3', '2 / 3', '3 / 3', '3 / 2', '3 / 1', '2 / 1'];
+const bars = ['h-[38%]', 'h-[62%]', 'h-[48%]', 'h-[84%]', 'h-[70%]'];
+const description = `Ilustrasi ekosistem: ${ecosystem.map((n) => plain(n.label)).join(', ')}, semuanya terhubung ke dasbor dan laporan.`;
+---
+
+<div class="relative mx-auto w-full max-w-[560px]">
+  <div
+    class="parallax absolute -top-[5%] -right-[5%] aspect-square w-[42%] rounded-full border-2 border-ink bg-sun"
+    style="--depth:26px"
+    aria-hidden="true"
+  >
+  </div>
+  <div
+    class="absolute inset-[16%] rounded-[36px] border-2 border-dashed border-ink/40"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div role="img" aria-label={description} class="relative grid aspect-square grid-cols-3 grid-rows-3 gap-2.5 sm:gap-4">
+    {
+      ecosystem.map((node, i) => (
+        <div
+          class="journey-node flex flex-col items-center justify-center gap-1.5 rounded-[18px] border-2 border-ink bg-paper p-2 text-center shadow-[3px_3px_0_var(--color-ink)] sm:gap-2.5 sm:rounded-[22px]"
+          style={`grid-area:${cells[i]};--i:${i};--n:${ecosystem.length}`}
+        >
+          <span class="icon-dot size-9 bg-cobalt-tint text-ink sm:size-12">
+            <Icon name={node.icon} size={20} />
+          </span>
+          <span class="text-[0.75rem] leading-tight font-bold sm:text-[0.9375rem]" set:html={rich(node.label)} />
+        </div>
+      ))
+    }
+
+    <div
+      class="hero-grow flex flex-col justify-between rounded-[18px] border-2 border-ink bg-ink p-3 text-white shadow-[5px_5px_0_var(--color-tomato-pop)] sm:rounded-[22px] sm:p-4"
+      style="grid-area:2 / 2"
+    >
+      <span class="flex items-center gap-1.5 text-[0.625rem] font-bold tracking-[0.1em] uppercase sm:text-[0.75rem]">
+        <span class="relative flex size-2">
+          <span class="absolute inline-flex size-full animate-ping rounded-full bg-sun opacity-70 motion-reduce:hidden"></span>
+          <span class="relative inline-flex size-2 rounded-full bg-sun"></span>
+        </span>
+        Dasbor
+      </span>
+      <span class="flex h-[42%] items-end gap-1 sm:gap-1.5" aria-hidden="true">
+        {bars.map((h, i) => <span class:list={['flex-1 rounded-t-[3px]', h, i === 3 ? 'bg-sun' : 'bg-white/35']} />)}
+      </span>
+      <span class="text-[0.6875rem] leading-tight font-semibold text-line sm:text-[0.8125rem]">Laporan operasional</span>
+    </div>
+  </div>
+
+  <div
+    class="hero-pop absolute -bottom-[7%] -left-[3%] hidden -rotate-4 items-center gap-2 rounded-full border-2 border-ink bg-paper py-1.5 pr-4 pl-1.5 text-sm font-bold shadow-[4px_4px_0_var(--color-ink)] sm:flex"
+    style="--i:9"
+    aria-hidden="true"
+  >
+    <span class="icon-dot size-8 bg-cobalt text-white"><Icon name="check" size={15} /></span>
+    QR valid, silakan masuk
+  </div>
+</div>

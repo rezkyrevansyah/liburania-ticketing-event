@@ -1,0 +1,156 @@
+// Delapan fitur utama. Sumber: master prompt klien (bagian 5) + halaman modul ticketing/event liburania.com.
+import type { Feature } from './types';
+
+export const featuresIntro = {
+  eyebrow: 'Fitur utama Ticketing System',
+  title: 'Semua kebutuhan ticketing wisata dalam satu sistem.',
+  text: 'Delapan modul yang saling terhubung, dari tiket pertama yang terjual sampai laporan pendapatan tenant. Pakai yang Anda butuhkan sekarang, tambah saat bisnis tumbuh.',
+};
+
+export const features: Feature[] = [
+  {
+    id: 'ticket',
+    title: 'Ticket Management',
+    tagline: 'Kelola berbagai jenis tiket dan skema penjualan.',
+    icon: 'grid',
+    items: [
+      'Tiket reguler dan khusus',
+      'Tiket harian',
+      'Tiket berdasarkan sesi',
+      'Tiket rombongan',
+      'Tiket wahana',
+      'Tiket event',
+      'Pengaturan harga dan periode',
+      'Paket _bundling_',
+      'Promo dan diskon',
+      'Pengelolaan kuota dan kapasitas',
+      'Tiket digital dan cetak',
+    ],
+    benefit: 'Mengelola berbagai jenis tiket dalam satu sistem tanpa pencatatan manual yang rumit.',
+  },
+  {
+    id: 'channel',
+    title: 'Multi-Channel Ticket Sales',
+    tagline: 'Kelola berbagai saluran penjualan tiket.',
+    icon: 'layers',
+    items: [
+      'Penjualan melalui loket',
+      'Penjualan _online_',
+      'Penjualan melalui situs web',
+      'Penjualan melalui _reseller_ dan agen',
+      'Distribusi multikanal',
+      'Pemantauan penjualan setiap kanal',
+    ],
+    benefit: 'Memperluas distribusi tiket dan memantau seluruh penjualan dari satu dasbor.',
+  },
+  {
+    id: 'qr',
+    title: 'QR Ticket Validation',
+    tagline: 'Pastikan setiap tiket digunakan sesuai ketentuan.',
+    icon: 'qr',
+    items: [
+      'QR _code_ pada tiket',
+      'Pindai dan validasi tiket',
+      'Pencegahan penggunaan tiket berulang',
+      'Validasi berdasarkan kategori tiket',
+      'Pemantauan status tiket',
+      'Riwayat penggunaan tiket',
+      'Pemantauan validasi',
+    ],
+    benefit: 'Mempercepat proses masuk pengunjung dan mengurangi risiko penyalahgunaan tiket.',
+  },
+  {
+    id: 'gate',
+    title: 'Gate & Turnstile Integration',
+    tagline: 'Hubungkan sistem ticketing dengan perangkat akses pengunjung.',
+    icon: 'log-in',
+    items: [
+      'Integrasi _controller gate_',
+      '_Turnstile access control_',
+      'Pemindai QR',
+      'Validasi akses otomatis',
+      'Pemantauan aktivitas _gate_',
+      'Laporan pengunjung berdasarkan _gate_',
+    ],
+    benefit: 'Mengurangi pemeriksaan manual dan mempercepat akses pengunjung.',
+    note: 'Integrasi perangkat menyesuaikan kompatibilitas perangkat dan konfigurasi implementasi.',
+  },
+  {
+    id: 'kiosk',
+    title: 'Self-Service Ticket Kiosk',
+    tagline: 'Berikan pengalaman pembelian tiket yang lebih praktis.',
+    icon: 'monitor',
+    items: [
+      'Pembelian tiket mandiri',
+      'Pemilihan kategori tiket',
+      'Pembayaran digital sesuai integrasi',
+      'Pencetakan tiket',
+      'Pembelian tanpa harus melalui loket',
+    ],
+    benefit: 'Meningkatkan efisiensi transaksi dan mengurangi kepadatan antrean.',
+    note: 'Memerlukan perangkat _kiosk_; metode pembayaran mengikuti integrasi yang dipasang.',
+  },
+  {
+    id: 'visitor',
+    title: 'Visitor Management',
+    tagline: 'Kenali dan kelola aktivitas pengunjung.',
+    icon: 'users',
+    items: [
+      'Data pengunjung dan transaksi',
+      'Pemantauan jumlah pengunjung',
+      'Riwayat kunjungan',
+      'Statistik kunjungan harian dan bulanan',
+      'Pemantauan kapasitas destinasi',
+      'Analisis waktu kunjungan',
+      'Laporan pengunjung berdasarkan kategori tiket',
+    ],
+    benefit: 'Data kunjungan yang bisa dipakai untuk evaluasi operasional dan strategi bisnis.',
+  },
+  {
+    id: 'tenant',
+    title: 'Tenant Management',
+    tagline: 'Kelola seluruh aktivitas tenant di dalam destinasi wisata.',
+    icon: 'shopping-bag',
+    items: [
+      'Registrasi tenant',
+      'Data tenant dan PIC',
+      'Pengelolaan lokasi tenant',
+      'POS tenant dan transaksi penjualan',
+      'Penjualan makanan dan minuman',
+      'Penjualan suvenir dan _merchandise_',
+      'Pemantauan transaksi tenant',
+      'Rekap penjualan harian dan bulanan',
+      'Komisi dan _revenue sharing_',
+      'Pemantauan pendapatan tenant',
+      'Laporan performa tenant',
+      'Integrasi pembayaran digital sesuai konfigurasi',
+    ],
+    benefit: 'Pemilik destinasi memantau aktivitas komersial tenant dan melihat pendapatan di luar tiket masuk.',
+  },
+  {
+    id: 'event',
+    title: 'Event Management',
+    tagline: 'Kelola event dan penjualan tiketnya secara terintegrasi.',
+    icon: 'calendar',
+    items: [
+      'Pembuatan event',
+      'Kategori tiket event',
+      'Pengaturan harga tiket',
+      'Pengaturan jadwal',
+      '_Venue management_',
+      'Pengelolaan kuota',
+      'Penjualan _online_ dan _offline_',
+      'Validasi QR',
+      'Promo dan _bundling_',
+      'Pemantauan peserta',
+      'Laporan penjualan event',
+    ],
+    benefit: 'Mengelola berbagai jenis event tanpa harus memakai sistem ticketing terpisah.',
+  },
+];
+
+export const featureById = (id: string): Feature => {
+  const found = features.find((f) => f.id === id);
+  if (!found) throw new Error(`Fitur "${id}" tidak ditemukan`);
+  return found;
+};

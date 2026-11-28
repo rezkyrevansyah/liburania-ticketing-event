@@ -1,0 +1,140 @@
+---
+// Tab kategori (jenis destinasi atau skala event). CTA tiap panel mengirim pesan WhatsApp sesuai kategori.
+// Perilaku tab di src/scripts/tabs.ts; tautan "#<prefix>-<id>" membuka panel terkait.
+import Icon from './Icon.astro';
+import ImageSlot from './ImageSlot.astro';
+import { consultUrlFor } from '../data/site';
+import type { Segment } from '../data/types';
+import { rich } from '../utils/rich';
+
+interface Props {
+  group: string;
+  prefix: string;
+  label: string;
+  segments: Segment[];
+  /** Tampilkan indikator tingkat (untuk skala event yang bertambah). */
+  scale?: boolean;
+  /** Warna latar panel/tab aktif, ditulis utuh agar terbaca Tailwind. */
+  tint: string;
+  /** Label tombol CTA per kategori. */
+  ctaLabel: (segment: Segment) => string;
+}
+
+const { group, prefix, label, segments, scale = false, tint, ctaLabel } = Astro.props;
+---
+
+<div data-tabs={group} class="flex flex-col gap-6 lg:gap-8">
+  <div
+    role="tablist"
+    aria-label={label}
+    class:list={[
+      '-mx-4 flex snap-x gap-2.5 overflow-x-auto px-4 pt-1 pb-3 [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:overflow-visible lg:px-0',
+      segments.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3',
+    ]}
+  >
+    {
+      segments.map((s, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`tab-${prefix}-${s.id}`}
+          aria-controls={`${prefix}-${s.id}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? 0 : -1}
+          data-tab={s.id}
+          class="group flex shrink-0 snap-start items-center gap-3 rounded-[18px] border-2 border-ink bg-paper p-2.5 pr-5 text-left shadow-[3px_3px_0_var(--color-ink)] transition-[background-color,translate,box-shadow] duration-300 hover:-translate-y-0.5 aria-selected:-translate-y-1 aria-selected:bg-ink aria-selected:text-white aria-selected:shadow-[5px_5px_0_var(--color-tomato-pop)]"
+        >
+          <span class:list={['icon-dot size-11 text-ink group-aria-selected:border-white', tint]}>
+            <Icon name={s.icon} size={20} />
+          </span>
+          <span class="flex flex-col">
+            {scale && <span class="text-[0.6875rem] font-bold tracking-[0.1em] uppercase opacity-70">Skala {i + 1}</span>}
+            <span class="font-display text-lg leading-tight font-bold whitespace-nowrap">{s.label}</span>
+          </span>
+        </button>
+      ))
+    }
+  </div>
+
+  {
+    segments.map((s, i) => (
+      <article
+        id={`${prefix}-${s.id}`}
+        role="tabpanel"
+        aria-labelledby={`tab-${prefix}-${s.id}`}
+        data-tab-panel
+        data-inactive={i === 0 ? undefined : ''}
+        class="sticker grid scroll-mt-28 overflow-hidden rounded-[28px] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+      >
+        <div
+          class:list={[
+            'relative flex min-h-[240px] flex-col justify-between gap-8 border-b-2 border-ink p-5 sm:p-8 lg:min-h-full lg:border-r-2 lg:border-b-0',
+            tint,
+          ]}
+        >
+          {s.image && (
+            <ImageSlot image={s.image} tint={tint} sizes="(min-width: 1024px) 40vw, 100vw" class="absolute inset-0" />
+          )}
+          <span class="icon-dot relative size-14 bg-white text-ink sm:size-16">
+            <Icon name={s.icon} size={26} />
+          </span>
+          {scale && (
+            <span
+              class="relative flex flex-col gap-2 rounded-2xl border-2 border-ink bg-paper/95 p-3 shadow-[3px_3px_0_var(--color-ink)]"
+              aria-label={`Skala ${i + 1} dari ${segments.length}`}
+            >
+              <span class="flex gap-1.5" aria-hidden="true">
+                {segments.map((_, j) => (
+                  <span class:list={['h-3 flex-1 rounded-full border-2 border-ink', j <= i ? 'bg-tomato' : 'bg-white']} />
+                ))}
+              </span>
+              <span class="text-sm font-bold" aria-hidden="true">
+                Skala {i + 1} dari {segments.length}
+              </span>
+            </span>
+          )}
+        </div>
+
+        <div class="flex flex-col gap-6 p-6 sm:p-8 lg:p-10">
+          <div class="flex flex-col gap-2">
+            <h3 class="text-[1.625rem] sm:text-[2rem]" set:html={rich(s.title)} />
+            <p class="text-ink-soft sm:text-lg" set:html={rich(s.text)} />
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <p class="eyebrow text-ink-soft">Contoh</p>
+            <ul class="flex flex-wrap gap-2">
+              {s.examples.map((ex) => (
+                <li class="rounded-full border-2 border-ink bg-paper px-3 py-1 text-sm font-semibold" set:html={rich(ex)} />
+              ))}
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <p class="eyebrow text-tomato">Kebutuhan yang kami siapkan</p>
+            <ul class="grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
+              {s.needs.map((need) => (
+                <li class="bullet-check text-[0.9375rem] font-medium" set:html={rich(need)} />
+              ))}
+            </ul>
+          </div>
+
+          <a
+            href={consultUrlFor(s.contact)}
+            target="_blank"
+            rel="noopener"
+            class="btn btn-primary mt-auto w-full sm:w-fit"
+            data-track="sales_click"
+            data-section={`${prefix}_${s.id}`}
+          >
+            <Icon name="whatsapp" size={18} />
+            {ctaLabel(s)}
+            <span class="btn-dot">
+              <Icon name="arrow-right" size={18} />
+            </span>
+          </a>
+        </div>
+      </article>
+    ))
+  }
+</div>

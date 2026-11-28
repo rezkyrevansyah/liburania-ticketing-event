@@ -1,4 +1,8 @@
 ---
+import { Image } from 'astro:assets';
+import logoColor from '../assets/images/brand/logo-liburania.webp';
+import logoWhite from '../assets/images/brand/logo-liburania-white.webp';
+
 interface Props {
   tone?: 'color' | 'white';
   class?: string;
@@ -6,11 +10,17 @@ interface Props {
   loading?: 'eager' | 'lazy';
 }
 const { tone = 'color', class: className, loading = 'eager' } = Astro.props;
-const src = tone === 'white' ? '/logo-liburania-white.png' : '/logo-liburania.png';
 ---
 
 <span class:list={['inline-flex items-center gap-2.5', className]}>
-  <img src={src} alt="Liburania" width="480" height="110" loading={loading} decoding="async" class="h-6 w-auto sm:h-7" />
+  <Image
+    src={tone === 'white' ? logoWhite : logoColor}
+    alt="Liburania"
+    height={28}
+    densities={[1, 2]}
+    loading={loading}
+    class="h-6 w-auto sm:h-7"
+  />
   <span
     class:list={[
       'border-l-[1.5px] pl-2.5 text-[0.9375rem] leading-none font-semibold tracking-[-0.01em]',

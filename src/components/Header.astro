@@ -1,30 +1,22 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { cta, demoUrlFor, nav, productName } from '../data/site';
-
-const demoHref = demoUrlFor(productName);
+import { consultUrl, cta, demoUrl, nav } from '../data/site';
 ---
 
 <header data-header class="sticky top-0 z-50 border-b-2 border-ink bg-paper">
   <div class="shell flex h-[68px] items-center justify-between gap-6 lg:h-[76px]">
-    <a href="#top" aria-label="Liburania Business, kembali ke atas" class="shrink-0 rounded-lg">
+    <a href="#beranda" aria-label="Liburania Business, kembali ke atas" class="shrink-0 rounded-lg">
       <Logo />
     </a>
 
-    <nav aria-label="Navigasi utama" class="hidden lg:block">
-      <ul class="flex items-center gap-9 text-[0.9375rem]">
+    <nav aria-label="Navigasi utama" class="hidden xl:block">
+      <ul class="flex items-center gap-5 text-[0.875rem] 2xl:gap-7 2xl:text-[0.9375rem]">
         {
           nav.map((item) => (
             <li>
-              <a
-                href={item.href}
-                class="nav-link"
-                data-nav-link
-                data-module-link={'module' in item ? item.module : undefined}
-                data-source="header"
-              >
-                {item.label}
+              <a href={item.href} class="nav-link whitespace-nowrap" data-nav-link title={item.label}>
+                {item.short}
               </a>
             </li>
           ))
@@ -34,20 +26,19 @@ const demoHref = demoUrlFor(productName);
 
     <div class="flex items-center gap-3">
       <a
-        href={demoHref}
+        href={consultUrl}
         target="_blank"
         rel="noopener"
         class="btn btn-primary hidden min-h-[46px] px-5 text-[0.9375rem] sm:inline-flex"
-        data-demo-link
-        data-track="demo_click"
+        data-track="sales_click"
         data-section="header"
       >
         <Icon name="whatsapp" size={18} />
-        {cta.demo}
+        {cta.consult}
       </a>
       <button
         type="button"
-        class="icon-dot size-11 bg-sun text-ink transition-transform active:scale-90 lg:hidden"
+        class="icon-dot size-11 bg-sun text-ink transition-transform active:scale-90 xl:hidden"
         aria-expanded="false"
         aria-controls="menu-ponsel"
         aria-label="Buka menu"
@@ -64,35 +55,45 @@ const demoHref = demoUrlFor(productName);
   <div
     id="menu-ponsel"
     data-menu-panel
-    class="absolute inset-x-0 top-full border-b-2 border-ink bg-paper shadow-[0_18px_30px_-18px_rgb(26_20_51/0.35)] lg:hidden"
+    class="absolute inset-x-0 top-full max-h-[calc(100dvh-68px)] overflow-y-auto border-b-2 border-ink bg-paper shadow-[0_18px_30px_-18px_rgb(26_20_51/0.35)] xl:hidden"
   >
-    <nav aria-label="Navigasi ponsel" class="shell flex flex-col gap-1 py-4">
+    <nav aria-label="Navigasi ponsel" class="shell grid gap-1 py-4 md:grid-cols-2 md:gap-x-6">
       {
         nav.map((item) => (
           <a
             href={item.href}
-            class="flex items-center justify-between rounded-2xl px-3 py-3.5 font-display text-xl font-bold hover:bg-sun-tint"
+            class="flex items-center justify-between rounded-2xl px-3 py-3 font-display text-lg font-bold hover:bg-sun-tint"
             data-menu-link
-            data-module-link={'module' in item ? item.module : undefined}
-            data-source="menu"
           >
             {item.label}
             <Icon name="arrow-right" size={18} />
           </a>
         ))
       }
-      <a
-        href={demoHref}
-        target="_blank"
-        rel="noopener"
-        class="btn btn-primary mt-3 w-full"
-        data-demo-link
-        data-track="demo_click"
-        data-section="menu"
-      >
-        <Icon name="whatsapp" size={18} />
-        {cta.demo}
-      </a>
+      <div class="mt-3 grid gap-3 sm:grid-cols-2 md:col-span-2">
+        <a
+          href={demoUrl}
+          target="_blank"
+          rel="noopener"
+          class="btn btn-primary w-full"
+          data-track="demo_click"
+          data-section="menu"
+        >
+          <Icon name="whatsapp" size={18} />
+          {cta.demo}
+        </a>
+        <a
+          href={consultUrl}
+          target="_blank"
+          rel="noopener"
+          class="btn btn-outline w-full"
+          data-track="sales_click"
+          data-section="menu"
+        >
+          <Icon name="message" size={18} />
+          {cta.consult}
+        </a>
+      </div>
     </nav>
   </div>
 </header>

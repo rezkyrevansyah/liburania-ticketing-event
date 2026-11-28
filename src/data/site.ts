@@ -1,63 +1,83 @@
-// Konfigurasi bersama: kontak, label CTA, SEO, navigasi, dan harga.
+// Konfigurasi bersama: kontak, label CTA, SEO, navigasi, harga, dan pesan merek.
 // Semua CTA menuju WhatsApp tim Liburania Business dengan pesan awal terisi (instruksi klien).
 const whatsappNumber = '6281291235801';
 export const whatsappDisplay = '+62 812-9123-5801';
 
-export const whatsappUrl = (text = 'Halo, saya ingin konsultasi tentang Liburania Ticketing & Event.') =>
-  `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+export const productName = 'Liburania Ticketing System';
+export const positioning = 'Integrated Ticketing & Destination Management Platform';
 
-export const consultUrl = whatsappUrl();
-export const demoUrlFor = (product: string) => whatsappUrl(`Halo, saya ingin menjadwalkan demo ${product}.`);
-export const pricingUrlFor = (product: string) =>
-  whatsappUrl(`Halo, saya ingin konsultasi paket ${product} yang sesuai kebutuhan saya.`);
+export const whatsappUrl = (text: string) => `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
 
-export const productName = 'Liburania Ticketing & Event';
+/** Pesan konsultasi. `context` (mis. "pengelola wisata alam") membuat pesan lebih personal. */
+export const consultUrlFor = (context?: string) =>
+  whatsappUrl(
+    context
+      ? `Halo, saya ${context} dan ingin konsultasi ${productName}.`
+      : `Halo, saya ingin konsultasi gratis tentang ${productName}.`,
+  );
+
+export const consultUrl = consultUrlFor();
+export const demoUrl = whatsappUrl(`Halo, saya ingin menjadwalkan demo ${productName}.`);
+export const pricingUrl = whatsappUrl(`Halo, saya ingin konsultasi paket ${productName} yang sesuai kebutuhan saya.`);
 
 export const cta = {
   demo: 'Jadwalkan Demo',
-  contact: 'Hubungi Kami',
-  consult: 'Konsultasi Dulu',
+  consult: 'Konsultasi Gratis',
+  needs: 'Konsultasikan Kebutuhan Anda',
+  features: 'Lihat Fitur Ticketing',
   pricing: 'Konsultasikan Paket',
-  features: 'Lihat Fitur',
 } as const;
 
-// Harga dari klien (bukan dari materi halaman sumber), berlaku untuk kedua modul.
+// Harga dari klien (percakapan 28 Nov 2026), menggantikan Rp149.000.
 export const price = {
-  amount: '149.000',
-  full: 'Rp149.000',
+  amount: '299.000',
+  full: 'Rp299.000',
   period: 'per bulan',
   short: '/bln',
 } as const;
 
 export const motto = ['Jelas harganya', 'Jelas fiturnya', 'Jelas manfaatnya'] as const;
 
+export const brandMessage = {
+  lines: ['Murah boleh, tapi jangan murahan.', 'Mahal percuma kalau fiturnya tidak terpakai.'],
+  text: 'Bisnis wisata membutuhkan sistem yang tepat, bukan sistem yang sekadar murah atau memiliki banyak fitur. Tidak semua destinasi membutuhkan sistem yang kompleks, dan tidak semua bisnis membutuhkan fitur yang sama.',
+  closing: 'Pilih sistem sesuai kebutuhan, skala, dan perkembangan bisnis Anda.',
+} as const;
+
 export const seo = {
-  title: 'Sistem Ticketing & Manajemen Event | Liburania Business',
+  title: 'Liburania Ticketing System | Sistem Ticketing Destinasi Wisata & Event',
   description:
-    'Jual tiket di banyak kanal, validasi QR di gerbang, dan pantau penjualan secara real-time untuk destinasi wisata, venue, dan acara. Mulai Rp149.000/bulan.',
+    'Satu sistem ticketing untuk wisata alam, indoor, wisata buatan, destinasi besar, hingga event. Penjualan tiket, validasi QR, gate, tenant, dan laporan dalam satu ekosistem. Mulai Rp299.000/bulan.',
 };
 
+/** `short` dipakai di header desktop agar sembilan menu muat; menu ponsel memakai `label` lengkap. */
 export const nav = [
-  { label: 'Ticketing', href: '#ticketing', module: 'ticketing' },
-  { label: 'Event', href: '#event', module: 'event' },
-  { label: 'Fitur', href: '#fitur' },
-  { label: 'Untuk Siapa', href: '#untuk-siapa' },
-  { label: 'Harga', href: '#harga' },
+  { label: 'Beranda', short: 'Beranda', href: '#beranda' },
+  { label: 'Ticketing System', short: 'Ticketing', href: '#ticketing-system' },
+  { label: 'QR Validation & Gate', short: 'QR & Gate', href: '#qr-gate' },
+  { label: 'Visitor Management', short: 'Visitor', href: '#visitor' },
+  { label: 'Tenant Management', short: 'Tenant', href: '#tenant' },
+  { label: 'Event Management', short: 'Event', href: '#event' },
+  { label: 'Integrasi Sistem', short: 'Integrasi', href: '#integrasi' },
+  { label: 'Harga', short: 'Harga', href: '#harga' },
+  { label: 'FAQ', short: 'FAQ', href: '#faq' },
 ] as const;
 
 export const useCases = [
-  'Theme park',
+  'Wisata alam',
+  'Indoor playground',
   'Waterpark',
   'Museum',
-  'Wisata budaya',
-  'Wisata alam',
-  'Atraksi',
+  'Theme park',
+  'Agrowisata',
+  'Kebun binatang',
+  'Camping ground',
+  'Trampoline park',
+  'Kawasan wisata terpadu',
   'Konser',
   'Festival',
-  'Lomba lari',
-  'Kompetisi olahraga',
   'Pameran',
-  'Konferensi',
+  'Seminar',
 ];
 
 export const footerLinks = {

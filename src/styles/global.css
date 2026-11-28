@@ -4,7 +4,7 @@
 @import './motion.css';
 
 /* Konsep "karcis festival": tinta gelap, merah tomat untuk aksi utama, kuning matahari untuk sorotan,
-   kobalt untuk Ticketing, fuchsia untuk Event. Nilai sama dengan token di file desain Jerboa. */
+   kobalt dan fuchsia sebagai aksen kategori. Nilai sama dengan token di file desain Jerboa. */
 @theme {
   --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Bricolage Grotesque Variable', 'Plus Jakarta Sans Variable', ui-sans-serif, sans-serif;
@@ -216,6 +216,71 @@
     border-radius: 999px;
   }
 
+  /* Butir daftar bercentang lewat CSS: satu elemen per butir, bukan span + svg (DOM tetap ramping). */
+  .bullet-check,
+  .bullet-cross {
+    --bullet-size: 1.25rem;
+    position: relative;
+    padding-left: calc(var(--bullet-size) + 0.625rem);
+  }
+  .bullet-check::before,
+  .bullet-check::after,
+  .bullet-cross::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: calc((1lh - var(--bullet-size)) / 2);
+    width: var(--bullet-size);
+    height: var(--bullet-size);
+  }
+  .bullet-check::before {
+    border-radius: 999px;
+    background: var(--bullet-bg, var(--color-cobalt));
+    box-shadow: inset 0 0 0 var(--bullet-ring, 0) var(--color-ink);
+  }
+  .bullet-check::after {
+    background: var(--bullet-fg, #fff);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+      center / 58% no-repeat;
+  }
+  .bullet-cross::after {
+    background: var(--color-tomato);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E")
+      center / 80% no-repeat;
+  }
+  .bullet-tomato {
+    --bullet-bg: var(--color-tomato);
+  }
+  .bullet-sun {
+    --bullet-size: 1.375rem;
+    --bullet-bg: var(--color-sun);
+    --bullet-fg: var(--color-ink);
+  }
+  .bullet-outline {
+    --bullet-size: 1.375rem;
+    --bullet-bg: #fff;
+    --bullet-fg: var(--color-cobalt);
+    --bullet-ring: 2px;
+  }
+
+  /* Node peta ekosistem hero. Sorotan kuning adalah lapisan ::before yang dianimasikan lewat opacity
+     (bersama transform pada node), sehingga animasi tak berujung ini berjalan di compositor tanpa repaint. */
+  .journey-node {
+    position: relative;
+    isolation: isolate;
+  }
+  .journey-node::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    border: 2px solid var(--color-ink);
+    border-radius: inherit;
+    background: var(--color-sun);
+    box-shadow: 6px 6px 0 var(--color-ink);
+    opacity: 0;
+  }
+
   .eyebrow {
     font-family: var(--font-sans);
     font-size: 0.8125rem;
@@ -287,19 +352,35 @@
   .nav-link[aria-current]::after {
     transform: scaleX(1);
   }
-  /* Satu penanda saja: saat pengunjung berada di section, modul tidak ikut digarisbawahi. */
-  html[data-spy] .nav-link[data-module-link]:not(:hover)::after {
-    transform: scaleX(0);
-  }
 }
 
-/* Panel modul: tanpa JS kedua modul tampil berurutan; dengan JS hanya modul aktif. */
-.js [data-module-panel][data-inactive] {
+/* Panel tab: tanpa JS semua panel tampil berurutan dan daftar tab disembunyikan; dengan JS hanya panel aktif. */
+.js [data-tab-panel][data-inactive] {
   display: none;
 }
-/* Label nama modul hanya perlu saat JS mati (kedua modul tampil berurutan). */
-.js .module-caption {
+html:not(.js) [data-tabs] [role='tablist'] {
   display: none;
+}
+
+/* FAQ: penanda bawaan <summary> diganti ikon plus yang berputar saat terbuka. */
+.faq summary {
+  list-style: none;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq[open] .faq-icon {
+  rotate: 45deg;
+  background: var(--color-sun);
+}
+/* Saat animasi menutup berjalan, <details> masih [open]; tampilan tertutup diterapkan lebih awal. */
+.faq[data-closing] {
+  background: var(--color-paper);
+  box-shadow: none;
+}
+.faq[data-closing] .faq-icon {
+  rotate: 0deg;
+  background: var(--color-paper);
 }
 
 /* Bar CTA ponsel tampil setelah hero terlewati. */

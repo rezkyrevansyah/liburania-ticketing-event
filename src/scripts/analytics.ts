@@ -9,7 +9,6 @@ document.addEventListener('click', (e) => {
   if (!el?.dataset.track) return;
   track(el.dataset.track, {
     section: el.dataset.section,
-    module: document.documentElement.dataset.module,
     destination_type: el.getAttribute('href')?.startsWith('https://wa.me') ? 'whatsapp' : undefined,
   });
 });
