@@ -9,7 +9,6 @@ import { rich } from '../utils/rich';
 <section id="faq" aria-labelledby="faq-title" class="py-20 lg:py-28">
   <div class="shell grid gap-10 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:gap-16">
     <div data-reveal class="flex flex-col gap-5 lg:sticky lg:top-28 lg:self-start">
-      <p class="eyebrow text-tomato">{intro.eyebrow}</p>
       <h2 id="faq-title" class="text-[clamp(2.1rem,1.3rem+2.6vw,3.25rem)]">{intro.title}</h2>
       <p class="text-ink-soft sm:text-lg">{intro.text}</p>
       <a
@@ -31,11 +30,11 @@ import { rich } from '../utils/rich';
           <details
             data-reveal-item
             style={`--i:${i}`}
-            class="faq group rounded-[20px] border-2 border-ink bg-paper transition-[background-color,box-shadow] duration-300 open:bg-sun-tint open:shadow-[5px_5px_0_var(--color-ink)]"
+            class="faq group card rounded-[20px] transition-shadow duration-300"
           >
-            <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 font-display text-lg leading-snug font-bold sm:text-xl">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 font-display text-lg leading-snug font-bold text-ink sm:text-xl">
               <span set:html={rich(item.question)} />
-              <span class="faq-icon icon-dot size-9 bg-paper transition-[rotate,background-color] duration-300">
+              <span class="faq-icon icon-tile size-9 rounded-full bg-brand-tint text-brand transition-[rotate,background-color,color] duration-300">
                 <Icon name="plus" size={16} />
               </span>
             </summary>

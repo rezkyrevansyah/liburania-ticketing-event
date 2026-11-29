@@ -7,14 +7,13 @@ import { tenantSpotlight as s } from '../data/spotlights';
 import { rich } from '../utils/rich';
 
 const tenant = featureById('tenant');
-const flowColors = ['bg-cobalt-tint', 'bg-sun-tint', 'bg-fuchsia-tint', 'bg-sun'];
+const flowTones = ['bg-brand-tint text-brand', 'bg-orange-tint text-orange', 'bg-rose-tint text-rose', 'bg-teal-tint text-teal'];
 ---
 
-<section id="tenant" aria-labelledby="tenant-title" class="border-t-2 border-ink bg-sun-tint py-20 lg:py-28">
+<section id="tenant" aria-labelledby="tenant-title" class="bg-gradient-to-b from-[#fff8ef] to-white py-20 lg:py-28">
   <div class="shell flex flex-col gap-12 lg:gap-14">
     <div data-reveal class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:items-end lg:gap-16">
       <div class="flex flex-col gap-4">
-        <p class="eyebrow text-tomato">{s.eyebrow}</p>
         <h2 id="tenant-title" class="max-w-[18ch] text-[clamp(2.1rem,1.3rem+2.6vw,3.25rem)]">{s.title}</h2>
       </div>
       <p class="text-ink-soft sm:text-lg">{s.text}</p>
@@ -26,15 +25,15 @@ const flowColors = ['bg-cobalt-tint', 'bg-sun-tint', 'bg-fuchsia-tint', 'bg-sun'
           <li
             data-reveal-item
             style={`--i:${i}`}
-            class:list={['lift sticker relative flex flex-col gap-3 rounded-[22px] p-5 sm:p-6', flowColors[i]]}
+            class="lift card relative flex flex-col gap-3 rounded-[22px] p-5 font-bold sm:p-6"
           >
-            <span class="icon-dot wiggle size-12 bg-white text-ink">
+            <span class:list={['icon-tile wiggle size-12', flowTones[i]]}>
               <Icon name={step.icon} size={22} />
             </span>
-            <span class="font-display text-lg leading-tight font-bold sm:text-xl" set:html={rich(step.label)} />
+            <span class="font-display text-lg leading-tight font-bold text-ink sm:text-xl" set:html={rich(step.label)} />
             {i < s.flow.length - 1 && (
               <span
-                class="absolute top-1/2 -right-[14px] z-10 hidden size-6 -translate-y-1/2 place-items-center rounded-full border-2 border-ink bg-paper lg:grid"
+                class="absolute top-1/2 -right-[14px] z-10 hidden size-6 -translate-y-1/2 place-items-center rounded-full border border-line bg-paper text-brand shadow-sm lg:grid"
                 aria-hidden="true"
               >
                 <Icon name="plus" size={12} />
@@ -45,18 +44,18 @@ const flowColors = ['bg-cobalt-tint', 'bg-sun-tint', 'bg-fuchsia-tint', 'bg-sun'
       }
     </ol>
 
-    <div data-reveal class="sticker grid gap-8 rounded-[28px] p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] lg:p-10">
+    <div data-reveal class="card grid gap-8 rounded-[28px] p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] lg:p-10">
       <div class="flex flex-col gap-5">
         <h3 class="text-2xl sm:text-[1.75rem]">Yang bisa Anda kelola</h3>
         <ul class="grid gap-x-6 gap-y-3 sm:grid-cols-2 xl:grid-cols-3">
           {
             tenant.items.map((item) => (
-              <li class="bullet-check bullet-tomato text-[0.9375rem] font-medium" set:html={rich(item)} />
+              <li class="bullet-check bullet-orange text-[0.9375rem] font-medium text-ink" set:html={rich(item)} />
             ))
           }
         </ul>
       </div>
-      <div class="flex flex-col justify-between gap-6 rounded-[20px] border-2 border-dashed border-ink p-5">
+      <div class="flex flex-col justify-between gap-6 rounded-[20px] bg-mist p-5">
         <p class="text-[0.9375rem] text-ink-soft">{s.scope}</p>
         <a
           href={consultUrlFor(s.contact)}

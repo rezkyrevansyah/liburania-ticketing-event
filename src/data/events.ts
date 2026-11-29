@@ -8,7 +8,6 @@ import largeImage from '../assets/images/event-large.webp';
 import venueImage from '../assets/images/event-indoor-outdoor.webp';
 
 export const eventsIntro = {
-  eyebrow: 'Event management untuk semua skala',
   title: 'Dari event kecil hingga festival besar, kelola tiket dan pengunjung dengan lebih mudah.',
   text: 'Liburania tidak hanya untuk destinasi wisata. Sistem juga dapat dipakai untuk penyelenggaraan event dan pengelolaan _venue_, baik indoor maupun outdoor.',
 };

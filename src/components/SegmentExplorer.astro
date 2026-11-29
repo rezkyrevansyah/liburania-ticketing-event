@@ -14,7 +14,7 @@ interface Props {
   segments: Segment[];
   /** Tampilkan indikator tingkat (untuk skala event yang bertambah). */
   scale?: boolean;
-  /** Warna latar panel/tab aktif, ditulis utuh agar terbaca Tailwind. */
+  /** Kelas latar + warna ikon kategori (mis. "bg-brand-tint text-brand"), ditulis utuh agar terbaca Tailwind. */
   tint: string;
   /** Label tombol CTA per kategori. */
   ctaLabel: (segment: Segment) => string;
@@ -42,9 +42,9 @@ const { group, prefix, label, segments, scale = false, tint, ctaLabel } = Astro.
           aria-selected={i === 0 ? 'true' : 'false'}
           tabindex={i === 0 ? 0 : -1}
           data-tab={s.id}
-          class="group flex shrink-0 snap-start items-center gap-3 rounded-[18px] border-2 border-ink bg-paper p-2.5 pr-5 text-left shadow-[3px_3px_0_var(--color-ink)] transition-[background-color,translate,box-shadow] duration-300 hover:-translate-y-0.5 aria-selected:-translate-y-1 aria-selected:bg-ink aria-selected:text-white aria-selected:shadow-[5px_5px_0_var(--color-tomato-pop)]"
+          class="group card flex shrink-0 snap-start items-center gap-3 rounded-[24px] p-2.5 pr-5 text-left font-bold text-ink transition-[background-color,translate,box-shadow,color] duration-300 hover:-translate-y-0.5 aria-selected:-translate-y-0.5 aria-selected:bg-gradient-to-r aria-selected:from-brand aria-selected:to-brand-deep aria-selected:text-white aria-selected:shadow-[0_16px_32px_-16px_rgb(21_112_239/0.7)]"
         >
-          <span class:list={['icon-dot size-11 text-ink group-aria-selected:border-white', tint]}>
+          <span class:list={['icon-tile size-11 group-aria-selected:bg-white/20 group-aria-selected:text-white', tint]}>
             <Icon name={s.icon} size={20} />
           </span>
           <span class="flex flex-col">
@@ -64,31 +64,31 @@ const { group, prefix, label, segments, scale = false, tint, ctaLabel } = Astro.
         aria-labelledby={`tab-${prefix}-${s.id}`}
         data-tab-panel
         data-inactive={i === 0 ? undefined : ''}
-        class="sticker grid scroll-mt-28 overflow-hidden rounded-[28px] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+        class="card grid scroll-mt-28 overflow-hidden rounded-[28px] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
       >
         <div
           class:list={[
-            'relative flex min-h-[240px] flex-col justify-between gap-8 border-b-2 border-ink p-5 sm:p-8 lg:min-h-full lg:border-r-2 lg:border-b-0',
+            'relative flex min-h-[240px] flex-col justify-between gap-8 p-5 sm:p-8 lg:min-h-full',
             tint,
           ]}
         >
           {s.image && (
             <ImageSlot image={s.image} tint={tint} sizes="(min-width: 1024px) 40vw, 100vw" class="absolute inset-0" />
           )}
-          <span class="icon-dot relative size-14 bg-white text-ink sm:size-16">
+          <span class="icon-tile relative size-14 bg-white font-bold text-brand shadow-[0_10px_24px_-12px_rgb(15_31_61/0.35)] sm:size-16">
             <Icon name={s.icon} size={26} />
           </span>
           {scale && (
             <span
-              class="relative flex flex-col gap-2 rounded-2xl border-2 border-ink bg-paper/95 p-3 shadow-[3px_3px_0_var(--color-ink)]"
+              class="card relative flex flex-col gap-2 rounded-2xl bg-paper/95 p-3 backdrop-blur"
               aria-label={`Skala ${i + 1} dari ${segments.length}`}
             >
               <span class="flex gap-1.5" aria-hidden="true">
                 {segments.map((_, j) => (
-                  <span class:list={['h-3 flex-1 rounded-full border-2 border-ink', j <= i ? 'bg-tomato' : 'bg-white']} />
+                  <span class:list={['h-2 flex-1 rounded-full', j <= i ? 'bg-gradient-to-r from-brand to-teal' : 'bg-line']} />
                 ))}
               </span>
-              <span class="text-sm font-bold" aria-hidden="true">
+              <span class="text-sm font-bold text-ink" aria-hidden="true">
                 Skala {i + 1} dari {segments.length}
               </span>
             </span>
@@ -105,16 +105,16 @@ const { group, prefix, label, segments, scale = false, tint, ctaLabel } = Astro.
             <p class="eyebrow text-ink-soft">Contoh</p>
             <ul class="flex flex-wrap gap-2">
               {s.examples.map((ex) => (
-                <li class="rounded-full border-2 border-ink bg-paper px-3 py-1 text-sm font-semibold" set:html={rich(ex)} />
+                <li class="rounded-full border border-line bg-mist px-3.5 py-2 text-sm leading-none font-semibold text-ink" set:html={rich(ex)} />
               ))}
             </ul>
           </div>
 
           <div class="flex flex-col gap-3">
-            <p class="eyebrow text-tomato">Kebutuhan yang kami siapkan</p>
+            <p class="eyebrow text-teal">Kebutuhan yang kami siapkan</p>
             <ul class="grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
               {s.needs.map((need) => (
-                <li class="bullet-check text-[0.9375rem] font-medium" set:html={rich(need)} />
+                <li class="bullet-check bullet-teal text-[0.9375rem] font-medium text-ink" set:html={rich(need)} />
               ))}
             </ul>
           </div>

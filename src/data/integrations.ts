@@ -3,7 +3,6 @@
 import type { Integration, IntegrationStatus } from './types';
 
 export const integrationsIntro = {
-  eyebrow: 'Integrasi sistem',
   title: 'Satu inti ticketing, terhubung ke seluruh operasional.',
   text: 'Ticketing menjadi pusat data. Perangkat di lapangan, tenant, keuangan, dan SDM tersambung ke sumber yang sama sehingga laporan tidak perlu direkap ulang.',
   core: {

@@ -50,13 +50,13 @@ const columns: { title: string; links: FooterLink[] }[] = [
         {
           columns.map((col) => (
             <div class="flex flex-col gap-3.5">
-              <p class="eyebrow text-sun">{col.title}</p>
+              <p class="eyebrow text-sky-tint">{col.title}</p>
               <ul class="flex flex-col gap-3 text-[0.9375rem]">
                 {col.links.map((link) => (
                   <li>
                     <a
                       href={link.href}
-                      class="underline-offset-4 transition-colors hover:text-sun hover:underline"
+                      class="text-line underline-offset-4 transition-colors hover:text-white hover:underline"
                       target={link.external ? '_blank' : undefined}
                       rel={link.external ? 'noopener' : undefined}
                       data-track={link.track}

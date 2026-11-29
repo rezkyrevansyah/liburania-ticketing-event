@@ -12,7 +12,7 @@ Dokumen ini menetapkan stack untuk satu landing page promosi modul **Ticketing**
 | Interaksi | TypeScript ringan tanpa framework: tab (fitur, destinasi, event), navigasi mobile, animasi muncul saat scroll |
 | Animasi | CSS transition dan Intersection Observer; hormati `prefers-reduced-motion` |
 | Gambar | Aset lokal, dioptimalkan lewat `astro:assets` (lihat bagian Gambar) |
-| Font | Judul: Bricolage Grotesque (`@fontsource-variable/bricolage-grotesque`); isi: Plus Jakarta Sans (`@fontsource-variable/plus-jakarta-sans`). Keduanya self-hosted |
+| Font | Plus Jakarta Sans (`@fontsource-variable/plus-jakarta-sans`) untuk judul (ExtraBold) dan isi, self-hosted, subset latin di-*preload* |
 | Package manager | npm; commit `package-lock.json` |
 | Hosting | Vercel |
 | Backend, database, autentikasi | Tidak diperlukan untuk cakupan ini |
@@ -21,7 +21,9 @@ Versi mengikuti proyek POS agar kompatibel: Astro `^7.4.13`, Tailwind & `@tailwi
 
 ## Konsep halaman (instruksi klien, wajib)
 
-Revisi 28 Nov 2026: produk menjadi **Liburania Ticketing System** (*Integrated Ticketing & Destination Management Platform*), satu produk. Sistem dua modul bertab (Ticketing/Event) dihapus; event menjadi salah satu kemampuan. Desain visual "karcis festival" dipertahankan, isi dielaborasi dari master prompt klien (`Rencana_Revisi_Ticketing_System.md`).
+Revisi 28 Nov 2026: produk menjadi **Liburania Ticketing System** (*Integrated Ticketing & Destination Management Platform*), satu produk. Sistem dua modul bertab (Ticketing/Event) dihapus; event menjadi salah satu kemampuan. Isi dielaborasi dari master prompt klien (`Rencana_Revisi_Ticketing_System.md`).
+
+Revisi visual 29 Nov 2026 (feedback klien: gaya lama terkesan jadul dan galak): konsep **cerah, ceria, profesional**. Latar putih dengan gradasi biru/teal lembut, tombol biru bergradasi dengan bayangan halus, teal untuk sorotan judul, ikon dalam kotak pastel (biru, teal, hijau, oranye, ungu, merah muda), kartu putih ber-*border* tipis. Tanpa *border* hitam tebal, bayangan keras, atau merah. Token warna dan kelas komponen (`btn`, `card`, `icon-tile`, `eyebrow`, `bullet-check`) ada di `src/styles/global.css`.
 
 | Wajib | Diwujudkan lewat |
 | --- | --- |

@@ -18,11 +18,15 @@ export const consultUrlFor = (context?: string) =>
 
 export const consultUrl = consultUrlFor();
 export const demoUrl = whatsappUrl(`Halo, saya ingin menjadwalkan demo ${productName}.`);
+export const consultDemoUrl = whatsappUrl(
+  `Halo, saya ingin konsultasi gratis dan menjadwalkan demo ${productName}.`,
+);
 export const pricingUrl = whatsappUrl(`Halo, saya ingin konsultasi paket ${productName} yang sesuai kebutuhan saya.`);
 
 export const cta = {
   demo: 'Jadwalkan Demo',
   consult: 'Konsultasi Gratis',
+  consultDemo: 'Konsultasi Gratis & Jadwalkan Demo',
   needs: 'Konsultasikan Kebutuhan Anda',
   features: 'Lihat Fitur Ticketing',
   pricing: 'Konsultasikan Paket',

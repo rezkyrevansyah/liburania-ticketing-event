@@ -6,7 +6,6 @@ import waterparkImage from '../assets/images/destination-waterpark.webp';
 import integratedImage from '../assets/images/destination-integrated.webp';
 
 export const destinationsIntro = {
-  eyebrow: 'Solusi untuk semua jenis destinasi',
   title: 'Apa pun jenis wisata Anda, Liburania bisa menyesuaikan.',
   text: 'Dari wisata alam, wisata indoor, wisata buatan, hingga destinasi terintegrasi berskala besar. Solusi ticketing dan operasional disesuaikan dengan karakter setiap destinasi.',
   closing: 'Tidak ada batasan harus menjadi destinasi besar untuk menggunakan sistem profesional.',

@@ -11,12 +11,11 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
 <section
   id="ticketing-system"
   aria-labelledby="fitur-title"
-  class="scroll-mt-16 border-y-2 border-ink bg-cobalt-tint py-20 lg:py-28"
+  class="scroll-mt-16 bg-mist py-20 lg:py-28"
 >
   <div class="shell flex flex-col gap-10 lg:gap-14">
     <div data-reveal class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
       <div class="flex max-w-[44rem] flex-col gap-4">
-        <p class="eyebrow text-cobalt">{featuresIntro.eyebrow}</p>
         <h2 id="fitur-title" class="text-[clamp(2.1rem,1.3rem+2.6vw,3.25rem)]">{featuresIntro.title}</h2>
       </div>
       <p class="max-w-[28rem] text-ink-soft sm:text-lg">{featuresIntro.text}</p>
@@ -39,9 +38,9 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
               aria-selected={i === 0 ? 'true' : 'false'}
               tabindex={i === 0 ? 0 : -1}
               data-tab={f.id}
-              class="group flex shrink-0 snap-start items-center gap-3 rounded-full border-2 border-ink bg-paper py-1.5 pr-4 pl-1.5 text-left transition-[background-color,translate,box-shadow] duration-300 hover:bg-sun-tint aria-selected:bg-ink aria-selected:text-white aria-selected:shadow-[4px_4px_0_var(--color-tomato-pop)] lg:rounded-2xl lg:py-2.5 lg:pl-2.5 lg:aria-selected:translate-x-2"
+              class="group flex shrink-0 snap-start items-center gap-3 rounded-full border border-line font-bold bg-paper py-1.5 pr-4 pl-1.5 text-left text-ink transition-[background-color,translate,box-shadow,color] duration-300 hover:border-brand/30 hover:bg-brand-tint aria-selected:border-transparent aria-selected:bg-gradient-to-r aria-selected:from-brand aria-selected:to-brand-deep aria-selected:text-white aria-selected:shadow-[0_14px_28px_-14px_rgb(21_112_239/0.7)] lg:rounded-[24px] lg:py-2.5 lg:pl-2.5 lg:aria-selected:translate-x-1.5"
             >
-              <span class="icon-dot size-9 bg-white text-ink group-aria-selected:border-white group-aria-selected:bg-sun lg:size-10">
+              <span class="icon-tile size-9 rounded-full bg-brand-tint text-brand group-aria-selected:bg-white/20 group-aria-selected:text-white lg:size-10 lg:rounded-[14px]">
                 <Icon name={f.icon} size={17} />
               </span>
               <span class="flex items-baseline gap-2 font-bold whitespace-nowrap">
@@ -62,10 +61,10 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
               aria-labelledby={`tab-fitur-${f.id}`}
               data-tab-panel
               data-inactive={i === 0 ? undefined : ''}
-              class="sticker mb-6 overflow-hidden rounded-[28px] last:mb-0 [--notch:var(--color-cobalt-tint)]"
+              class="card mb-6 overflow-hidden rounded-[28px] last:mb-0 [--notch:var(--color-mist)]"
             >
               <header class="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:gap-6 sm:p-8">
-                <span class="font-display text-[3.5rem] leading-none font-extrabold text-tomato tabular-nums sm:text-[4.5rem]">
+                <span class="font-display text-brand text-[3.5rem] leading-none font-extrabold tabular-nums sm:text-[4.5rem]">
                   {number(i)}
                 </span>
                 <div class="flex flex-col gap-1.5">
@@ -81,12 +80,12 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
                   ))}
                 </ul>
                 <div class="flex flex-col gap-4">
-                  <div class="rounded-[20px] border-2 border-ink bg-sun-tint p-5">
-                    <p class="eyebrow mb-2 text-tomato">Manfaat</p>
+                  <div class="rounded-[20px] bg-teal-tint p-5">
+                    <p class="eyebrow mb-2.5 bg-white text-teal">Manfaat</p>
                     <p class="font-semibold">{f.benefit}</p>
                   </div>
                   {f.note && (
-                    <p class="flex gap-2.5 rounded-[16px] border-2 border-dashed border-ink-soft p-4 text-sm text-ink-soft">
+                    <p class="flex gap-2.5 text-sm text-ink-soft">
                       <Icon name="alert" size={16} class="mt-0.5 shrink-0" />
                       <span set:html={rich(f.note)} />
                     </p>
@@ -95,7 +94,7 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
                     href={consultUrlFor(`tertarik dengan fitur ${plain(f.title)}`)}
                     target="_blank"
                     rel="noopener"
-                    class="group inline-flex w-fit items-center gap-2 font-bold text-tomato underline decoration-2 underline-offset-4"
+                    class="group inline-flex w-fit items-center gap-2 font-bold text-brand"
                     data-track="sales_click"
                     data-section={`fitur_${f.id}`}
                   >

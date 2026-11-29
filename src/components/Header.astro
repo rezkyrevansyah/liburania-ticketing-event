@@ -4,7 +4,7 @@ import Icon from './Icon.astro';
 import { consultUrl, cta, demoUrl, nav } from '../data/site';
 ---
 
-<header data-header class="sticky top-0 z-50 border-b-2 border-ink bg-paper">
+<header data-header class="sticky top-0 z-50 border-b border-line bg-paper/85 backdrop-blur-md">
   <div class="shell flex h-[68px] items-center justify-between gap-6 lg:h-[76px]">
     <a href="#beranda" aria-label="Liburania Business, kembali ke atas" class="shrink-0 rounded-lg">
       <Logo />
@@ -38,7 +38,7 @@ import { consultUrl, cta, demoUrl, nav } from '../data/site';
       </a>
       <button
         type="button"
-        class="icon-dot size-11 bg-sun text-ink transition-transform active:scale-90 xl:hidden"
+        class="icon-tile size-11 bg-brand-tint font-bold text-brand transition-transform active:scale-90 xl:hidden"
         aria-expanded="false"
         aria-controls="menu-ponsel"
         aria-label="Buka menu"
@@ -50,19 +50,19 @@ import { consultUrl, cta, demoUrl, nav } from '../data/site';
     </div>
   </div>
 
-  <div class="scroll-progress pointer-events-none absolute inset-x-0 -bottom-[2px] h-[3px] bg-tomato" aria-hidden="true"></div>
+  <div class="scroll-progress pointer-events-none absolute inset-x-0 -bottom-px h-[3px] bg-gradient-to-r from-brand to-teal" aria-hidden="true"></div>
 
   <div
     id="menu-ponsel"
     data-menu-panel
-    class="absolute inset-x-0 top-full max-h-[calc(100dvh-68px)] overflow-y-auto border-b-2 border-ink bg-paper shadow-[0_18px_30px_-18px_rgb(26_20_51/0.35)] xl:hidden"
+    class="absolute inset-x-0 top-full max-h-[calc(100dvh-68px)] overflow-y-auto overscroll-contain border-b border-line bg-paper shadow-[0_24px_40px_-24px_rgb(15_31_61/0.25)] xl:hidden"
   >
     <nav aria-label="Navigasi ponsel" class="shell grid gap-1 py-4 md:grid-cols-2 md:gap-x-6">
       {
         nav.map((item) => (
           <a
             href={item.href}
-            class="flex items-center justify-between rounded-2xl px-3 py-3 font-display text-lg font-bold hover:bg-sun-tint"
+            class="flex items-center justify-between rounded-2xl px-3 py-3 font-display text-lg font-bold text-ink transition-colors hover:bg-brand-tint hover:text-brand-deep"
             data-menu-link
           >
             {item.label}

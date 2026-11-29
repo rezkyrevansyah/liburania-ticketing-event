@@ -32,17 +32,12 @@
     translate: 0 -8px;
   }
 }
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
 @keyframes wiggle {
   30% {
-    rotate: -12deg;
+    rotate: -6deg;
   }
   60% {
-    rotate: 8deg;
+    rotate: 4deg;
   }
 }
 @keyframes settle {
@@ -67,11 +62,11 @@
 @keyframes stamp {
   0% {
     opacity: 0;
-    scale: 1.9;
+    scale: 0.7;
   }
-  60% {
+  70% {
     opacity: 1;
-    scale: 0.94;
+    scale: 1.04;
   }
 }
 @keyframes draw-line {
@@ -111,11 +106,11 @@
     animation: unveil 1000ms var(--ease-out-soft) 180ms both;
   }
   .hero-grow {
-    animation: grow 900ms var(--ease-spring) 120ms both;
+    animation: grow 900ms var(--ease-out-soft) 120ms both;
   }
   .hero-pop {
     animation:
-      pop-in 700ms var(--ease-spring) both,
+      pop-in 700ms var(--ease-out-soft) both,
       float 6s ease-in-out infinite;
     animation-delay: calc(650ms + var(--i, 0) * 160ms), calc(1600ms + var(--i, 0) * 700ms);
   }
@@ -124,13 +119,6 @@
     animation-delay: calc(var(--i, 0) * 900ms);
   }
 
-  /* Pita jenis usaha berjalan pelan; berhenti saat disentuh/di-hover. */
-  .marquee-track {
-    animation: marquee 48s linear infinite;
-  }
-  .marquee:hover .marquee-track {
-    animation-play-state: paused;
-  }
 
   /* Pergantian tab. */
   [data-tab-panel].is-entering {
@@ -172,7 +160,7 @@
     animation-duration: 760ms;
   }
   .js .is-visible [data-stamp] {
-    animation: stamp 620ms var(--ease-spring) 420ms both;
+    animation: stamp 620ms var(--ease-out-soft) 420ms both;
   }
   .js .is-visible [data-draw] {
     transform-origin: left;
@@ -222,8 +210,5 @@
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
-  }
-  .marquee {
-    overflow-x: auto;
   }
 }

@@ -5,11 +5,10 @@ import { eventTiers, eventsIntro as intro } from '../data/events';
 import { rich } from '../utils/rich';
 ---
 
-<section id="event" aria-labelledby="event-title" class="border-y-2 border-ink bg-fuchsia-tint py-20 lg:py-28">
+<section id="event" aria-labelledby="event-title" class="bg-gradient-to-b from-grape-tint/70 to-white py-20 lg:py-28">
   <div class="shell flex flex-col gap-10 lg:gap-14">
     <div data-reveal class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
       <div class="flex max-w-[48rem] flex-col gap-4">
-        <p class="eyebrow text-fuchsia">{intro.eyebrow}</p>
         <h2 id="event-title" class="text-[clamp(2rem,1.25rem+2.4vw,3.125rem)]">{intro.title}</h2>
       </div>
       <p class="max-w-[28rem] text-ink-soft sm:text-lg" set:html={rich(intro.text)} />
@@ -22,7 +21,7 @@ import { rich } from '../utils/rich';
         label="Pilih skala event"
         segments={eventTiers}
         scale
-        tint="bg-fuchsia-tint"
+        tint="bg-grape-tint text-grape"
         ctaLabel={(s) => (s.id === 'venue' ? 'Konsultasi event indoor & outdoor' : `Konsultasi event skala ${s.label.toLowerCase()}`)}
       />
     </div>

@@ -1,8 +1,16 @@
 ---
-// Problem: sistem kasir biasa tidak dirancang untuk bisnis wisata. Perbandingan dua kolom.
+// Problem: POS F&B atau kasir biasa tidak dirancang untuk bisnis wisata. Perbandingan dua kolom,
+// disamakan dengan iklan ticketing klien.
 import Icon from './Icon.astro';
 import ImageSlot from './ImageSlot.astro';
-import { cashierSystem, comparisonConclusion, comparisonIntro, liburaniaSystem } from '../data/comparison';
+import {
+  cashierSystem,
+  comparisonConclusion,
+  comparisonIntro,
+  comparisonPromise,
+  liburaniaSystem,
+} from '../data/comparison';
+import { brandMessage, consultDemoUrl, cta } from '../data/site';
 import { rich } from '../utils/rich';
 import salesChannels from '../assets/images/ticketing-challenge-sales-channels.webp';
 
@@ -18,7 +26,6 @@ const cashierImage = {
   <div class="shell flex flex-col gap-12 lg:gap-16">
     <div data-reveal class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:items-end lg:gap-16">
       <div class="flex flex-col gap-4">
-        <p class="eyebrow text-tomato">{comparisonIntro.eyebrow}</p>
         <h2 id="mengapa-title" class="max-w-[20ch] text-[clamp(2.1rem,1.3rem+2.6vw,3.25rem)]">{comparisonIntro.title}</h2>
       </div>
       <div class="flex flex-col gap-3 text-ink-soft sm:text-lg">
@@ -27,16 +34,24 @@ const cashierImage = {
     </div>
 
     <div data-reveal="stagger" class="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-8">
-      <div data-reveal-item class="flex flex-col overflow-hidden rounded-[24px] border-2 border-ink bg-line/50">
-        <ImageSlot
-          image={cashierImage}
-          compact
-          sizes="(min-width: 1024px) 40vw, 100vw"
-          class="h-[180px] border-b-2 border-ink grayscale-[60%] lg:h-[200px]"
-        />
-        <div class="flex flex-col gap-5 p-6 sm:p-8">
+      <div data-reveal-item class="flex flex-col overflow-hidden rounded-[24px] border border-line bg-[#f7f8fb]">
+        <div class="relative">
+          <ImageSlot
+            image={cashierImage}
+            compact
+            sizes="(min-width: 1024px) 40vw, 100vw"
+            class="h-[180px] grayscale-[55%] lg:h-[200px]"
+          />
+          <p
+            class="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-paper/95 py-1.5 pr-3.5 pl-1.5 text-sm font-bold text-ink shadow-[0_8px_20px_-10px_rgb(15_31_61/0.45)] backdrop-blur"
+          >
+            <span class="grid size-6 place-items-center rounded-full bg-rose-tint text-rose"><Icon name="close" size={13} /></span>
+            {cashierSystem.verdict}
+          </p>
+        </div>
+        <div class="flex flex-1 flex-col gap-5 p-6 sm:p-8">
           <h3 class="flex items-center gap-3 text-2xl text-ink-soft">
-            <span class="icon-dot size-10 bg-white text-ink-soft"><Icon name="close" size={18} /></span>
+            <span class="icon-tile size-10 bg-white text-[#8a94a8]"><Icon name="close" size={18} /></span>
             {cashierSystem.title}
           </h3>
           <ul class="flex flex-col gap-3">
@@ -46,23 +61,29 @@ const cashierImage = {
               ))
             }
           </ul>
+          <div class="mt-auto flex flex-col items-start gap-2.5 border-t border-line pt-5">
+            <p class="rounded-2xl bg-sun px-4 py-2 font-display text-[1.375rem] leading-snug font-extrabold text-ink sm:text-2xl">
+              {brandMessage.lines[0]}
+            </p>
+            <p class="text-[0.9375rem] font-medium text-ink">{comparisonPromise}</p>
+          </div>
         </div>
       </div>
 
-      <div data-reveal-item style="--i:1" class="sticker relative flex flex-col gap-6 rounded-[24px] bg-cobalt-tint p-6 sm:p-8 lg:p-10">
+      <div data-reveal-item style="--i:1" class="card relative flex flex-col gap-6 rounded-[24px] bg-gradient-to-br [--ring:rgb(21_112_239/0.2)] from-white via-white to-brand-tint p-6 shadow-[0_30px_60px_-30px_rgb(21_112_239/0.35)] sm:p-8 lg:p-10">
         <span
-          class="absolute -top-4 right-6 -rotate-3 rounded-full border-2 border-ink bg-sun px-4 py-1.5 text-xs font-extrabold tracking-[0.08em] uppercase shadow-[3px_3px_0_var(--color-ink)]"
+          class="absolute -top-3.5 right-6 rounded-full bg-gradient-to-r from-brand to-teal px-4 py-1.5 text-xs font-bold tracking-[0.06em] text-white uppercase shadow-[0_8px_18px_-8px_rgb(21_112_239/0.6)]"
         >
-          Dirancang untuk wisata
+          {liburaniaSystem.verdict}
         </span>
         <h3 class="flex items-center gap-3 text-2xl sm:text-[1.75rem]">
-          <span class="icon-dot size-11 bg-cobalt text-white"><Icon name="check" size={20} /></span>
+          <span class="icon-tile size-11 bg-brand text-white"><Icon name="check" size={20} /></span>
           {liburaniaSystem.title}
         </h3>
         <ul class="grid gap-x-6 gap-y-3.5 sm:grid-cols-2">
           {
             liburaniaSystem.points.map((point) => (
-              <li class="bullet-check bullet-outline font-semibold" set:html={rich(point)} />
+              <li class="bullet-check font-semibold text-ink" set:html={rich(point)} />
             ))
           }
         </ul>
@@ -70,17 +91,26 @@ const cashierImage = {
     </div>
 
     <div data-reveal class="flex flex-col items-center gap-6 text-center">
-      <p class="max-w-[40ch] font-display text-[clamp(1.5rem,1.1rem+1.4vw,2.25rem)] leading-tight font-bold">
+      <p class="max-w-[40ch] font-display text-[clamp(1.375rem,1rem+1.3vw,2rem)] leading-snug font-bold text-ink">
         “{comparisonConclusion}”
       </p>
-      <a
-        href="#ticketing-system"
-        class="group inline-flex items-center gap-2.5 rounded-full bg-ink px-5 py-3 text-[0.9375rem] font-bold text-white transition-transform duration-300 hover:-translate-y-0.5"
-      >
-        <Icon name="qr" size={18} class="text-sun" />
-        Lihat fitur yang menyelesaikannya
-        <Icon name="arrow-down" size={16} class="transition-transform duration-300 group-hover:translate-y-0.5" />
-      </a>
+      <div class="flex flex-col items-center gap-3 sm:flex-row sm:gap-4">
+        <a
+          href={consultDemoUrl}
+          target="_blank"
+          rel="noopener"
+          class="btn btn-primary"
+          data-track="demo_click"
+          data-section="perbandingan"
+        >
+          <Icon name="whatsapp" size={18} />
+          {cta.consultDemo}
+        </a>
+        <a href="#ticketing-system" class="group btn btn-outline">
+          Lihat fitur yang menyelesaikannya
+          <Icon name="arrow-down" size={16} class="transition-transform duration-300 group-hover:translate-y-0.5" />
+        </a>
+      </div>
     </div>
   </div>
 </section>

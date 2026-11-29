@@ -23,6 +23,8 @@ export interface Feature {
 
 export interface ComparisonColumn {
   title: string;
+  /** Vonis singkat di label kolom, disamakan dengan materi iklan. */
+  verdict: string;
   points: string[];
 }
 

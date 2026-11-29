@@ -5,7 +5,6 @@ import dashboardImage from '../assets/images/dashboard-visitor-sales.webp';
 import type { ImageSlot } from './types';
 
 export const gateSpotlight = {
-  eyebrow: 'QR validation & gate',
   title: 'Dari tiket digital ke gerbang masuk, tanpa pemeriksaan manual.',
   text: 'Pengunjung membeli tiket di loket, _online_, atau _kiosk_. Satu QR dipindai, sistem memvalidasi, _turnstile_ terbuka, dan setiap akses tercatat per _gate_.',
   steps: ['Beli tiket', 'Pindai QR', 'Validasi otomatis', 'Masuk & tercatat'],
@@ -21,7 +20,6 @@ export const gateSpotlight = {
 };
 
 export const visitorSpotlight = {
-  eyebrow: 'Visitor management & dasbor',
   title: 'Kenali pengunjung Anda, lalu ambil keputusan dari data.',
   text: 'Jumlah pengunjung, kapasitas, riwayat kunjungan, penjualan per kanal, dan aktivitas _gate_ tersaji dalam satu dasbor untuk evaluasi operasional dan strategi bisnis.',
   points: [
@@ -47,7 +45,6 @@ export const visitorSpotlight = {
 };
 
 export const tenantSpotlight = {
-  eyebrow: 'Tenant management',
   title: 'Pendapatan destinasi tidak berhenti di tiket masuk.',
   text: 'Food court, kafe, dan toko suvenir di area wisata adalah sumber pendapatan. Dengan POS tenant yang terhubung ke ticketing, Anda melihat transaksi, rekap, dan bagi hasil setiap tenant tanpa menunggu laporan manual.',
   scope:

@@ -4,7 +4,6 @@ import { price } from './site';
 import type { FaqItem } from './types';
 
 export const faqIntro = {
-  eyebrow: 'FAQ',
   title: 'Pertanyaan yang sering kami terima.',
   text: 'Belum menemukan jawabannya? Tanyakan langsung lewat WhatsApp, konsultasinya gratis.',
 };

@@ -28,8 +28,9 @@ const { name, size = 20, class: className } = Astro.props;
       stroke-linejoin="round"
       class={className}
     >
+      {/* non-scaling-stroke: --icon-stroke (global.css, mengikuti berat teks) menjadi tebal garis di layar. */}
       {strokeIcons[name].map((d) => (
-        <path d={d} />
+        <path d={d} vector-effect="non-scaling-stroke" />
       ))}
     </svg>
   )

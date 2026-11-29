@@ -2,7 +2,6 @@
 import type { Feature } from './types';
 
 export const featuresIntro = {
-  eyebrow: 'Fitur utama Ticketing System',
   title: 'Semua kebutuhan ticketing wisata dalam satu sistem.',
   text: 'Delapan modul yang saling terhubung, dari tiket pertama yang terjual sampai laporan pendapatan tenant. Pakai yang Anda butuhkan sekarang, tambah saat bisnis tumbuh.',
 };

@@ -9,14 +9,11 @@ import ctaImage from '../assets/images/cta-destination-ticket.webp';
   <div class="shell">
     <div
       data-reveal
-      class="on-dark relative flex flex-col overflow-hidden rounded-[28px] border-2 border-ink bg-tomato text-white shadow-[8px_8px_0_var(--color-ink)] lg:flex-row lg:rounded-[36px] lg:shadow-[10px_10px_0_var(--color-ink)]"
+      class="on-dark relative flex flex-col overflow-hidden rounded-[28px] bg-gradient-to-br from-brand to-teal text-white shadow-[0_40px_80px_-40px_rgb(21_112_239/0.75)] lg:flex-row lg:rounded-[36px]"
     >
-      <div class="dots pointer-events-none absolute inset-0 opacity-20 [--dot:white]" aria-hidden="true"></div>
+      <div class="dots pointer-events-none absolute inset-0 opacity-15 [--dot:white]" aria-hidden="true"></div>
 
       <div class="relative flex flex-1 flex-col gap-6 p-6 sm:p-10 lg:py-16 lg:pr-12 lg:pl-16">
-        <p class="w-fit rounded-full border-2 border-ink bg-sun px-3.5 py-1.5 text-xs font-bold tracking-[0.08em] text-ink uppercase sm:text-[0.8125rem]">
-          Konsultasi gratis, tanpa komitmen
-        </p>
         <h2 id="kontak-title" class="max-w-[16ch] text-[clamp(2.25rem,1.4rem+3vw,3.75rem)] tracking-[-0.03em]">
           Dari wisata kecil hingga destinasi besar.
         </h2>
@@ -33,9 +30,9 @@ import ctaImage from '../assets/images/cta-destination-ticket.webp';
             data-track="demo_click"
             data-section="penutup"
           >
-            <Icon name="whatsapp" size={20} class="text-tomato" />
+            <Icon name="whatsapp" size={20} class="text-leaf" />
             {cta.demo}
-            <span class="btn-dot bg-ink text-white"><Icon name="arrow-right" size={18} /></span>
+            <span class="btn-dot"><Icon name="arrow-right" size={18} /></span>
           </a>
           <a
             href={consultUrl}
@@ -49,7 +46,7 @@ import ctaImage from '../assets/images/cta-destination-ticket.webp';
             {cta.consult}
           </a>
         </div>
-        <p class="text-sm">Pesan WhatsApp sudah terisi otomatis, Anda tinggal menekan kirim.</p>
+        <p class="text-sm text-white/90">Konsultasi gratis tanpa komitmen. Pesan WhatsApp sudah terisi otomatis, Anda tinggal menekan kirim.</p>
       </div>
 
       <div class="relative mx-6 h-0.5 bg-[repeating-linear-gradient(90deg,white_0_10px,transparent_10px_20px)] lg:mx-0 lg:my-7 lg:h-auto lg:w-0.5 lg:bg-[repeating-linear-gradient(180deg,white_0_10px,transparent_10px_20px)]" aria-hidden="true">
@@ -65,8 +62,8 @@ import ctaImage from '../assets/images/cta-destination-ticket.webp';
           }}
           sizes="(min-width: 1024px) 360px, 90vw"
           position="object-[50%_38%]"
-          tint="bg-sun"
-          class="h-[220px] rotate-2 rounded-[22px] border-2 border-ink transition-transform duration-500 hover:rotate-0 lg:h-full lg:min-h-[340px]"
+          tint="bg-white/30"
+          class="h-[220px] rounded-[24px] ring-4 ring-white/25 lg:h-full lg:min-h-[340px]"
         />
       </div>
     </div>

@@ -23,7 +23,7 @@ interface Props {
 const {
   image: slot,
   class: className,
-  tint = 'bg-cobalt-tint',
+  tint = 'bg-brand-tint',
   compact = false,
   sizes,
   priority = false,
@@ -46,7 +46,7 @@ const hasPosition = /(^|\s)(absolute|fixed|sticky|relative)(\s|$)/.test(classNam
         sizes={sizes}
         loading={priority ? 'eager' : 'lazy'}
         fetchpriority={priority ? 'high' : undefined}
-        class:list={['absolute inset-0 size-full object-cover', position]}
+        class:list={['absolute inset-0 size-full object-cover outline -outline-offset-1 outline-black/10', position]}
       />
     </div>
   ) : (
@@ -56,7 +56,7 @@ const hasPosition = /(^|\s)(absolute|fixed|sticky|relative)(\s|$)/.test(classNam
       class:list={['stripes grid place-items-center overflow-hidden', tint, className]}
     >
       <div class:list={['flex flex-col items-center gap-2 text-center', compact ? 'px-3' : 'px-8']}>
-        <span class:list={['icon-dot bg-white text-ink', compact ? 'size-9' : 'size-12']}>
+        <span class:list={['icon-tile bg-white text-brand', compact ? 'size-9' : 'size-12']}>
           <Icon name="image" size={compact ? 16 : 20} />
         </span>
         <span class="text-xs font-extrabold tracking-[0.08em] text-ink">{slot.code}</span>
