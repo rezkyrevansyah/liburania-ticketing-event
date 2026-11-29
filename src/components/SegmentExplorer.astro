@@ -28,7 +28,7 @@ const { group, prefix, label, segments, scale = false, tint, ctaLabel } = Astro.
     role="tablist"
     aria-label={label}
     class:list={[
-      '-mx-4 flex snap-x gap-2.5 overflow-x-auto px-4 pt-1 pb-3 [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:overflow-visible lg:px-0',
+      'scroll-fade lg:[mask-image:none] -mx-4 flex snap-x gap-2.5 overflow-x-auto px-4 pt-1 pb-3 [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:overflow-visible lg:px-0',
       segments.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3',
     ]}
   >
@@ -42,7 +42,7 @@ const { group, prefix, label, segments, scale = false, tint, ctaLabel } = Astro.
           aria-selected={i === 0 ? 'true' : 'false'}
           tabindex={i === 0 ? 0 : -1}
           data-tab={s.id}
-          class="group card flex shrink-0 snap-start items-center gap-3 rounded-[24px] p-2.5 pr-5 text-left font-bold text-ink transition-[background-color,translate,box-shadow,color] duration-300 hover:-translate-y-0.5 aria-selected:-translate-y-0.5 aria-selected:bg-gradient-to-r aria-selected:from-brand aria-selected:to-brand-deep aria-selected:text-white aria-selected:shadow-[0_16px_32px_-16px_rgb(21_112_239/0.7)]"
+          class="group card flex shrink-0 snap-start items-center gap-3 rounded-[24px] p-2.5 pr-5 text-left font-bold text-ink transition-[background-color,translate,box-shadow,color] duration-300 hover:-translate-y-0.5 aria-selected:-translate-y-0.5 aria-selected:bg-gradient-to-r aria-selected:from-brand aria-selected:to-brand-deep aria-selected:text-white aria-selected:shadow-[0_16px_32px_-16px_rgb(15_104_227/0.7)]"
         >
           <span class:list={['icon-tile size-11 group-aria-selected:bg-white/20 group-aria-selected:text-white', tint]}>
             <Icon name={s.icon} size={20} />
@@ -85,7 +85,7 @@ const { group, prefix, label, segments, scale = false, tint, ctaLabel } = Astro.
             >
               <span class="flex gap-1.5" aria-hidden="true">
                 {segments.map((_, j) => (
-                  <span class:list={['h-2 flex-1 rounded-full', j <= i ? 'bg-gradient-to-r from-brand to-teal' : 'bg-line']} />
+                  <span class:list={['h-2 flex-1 rounded-full', j <= i ? 'bg-brand' : 'bg-line']} />
                 ))}
               </span>
               <span class="text-sm font-bold text-ink" aria-hidden="true">
@@ -123,15 +123,12 @@ const { group, prefix, label, segments, scale = false, tint, ctaLabel } = Astro.
             href={consultUrlFor(s.contact)}
             target="_blank"
             rel="noopener"
-            class="btn btn-primary mt-auto w-full sm:w-fit"
+            class="btn btn-outline mt-auto w-full sm:w-fit"
             data-track="sales_click"
             data-section={`${prefix}_${s.id}`}
           >
             <Icon name="whatsapp" size={18} />
             {ctaLabel(s)}
-            <span class="btn-dot">
-              <Icon name="arrow-right" size={18} />
-            </span>
           </a>
         </div>
       </article>

@@ -1,16 +1,45 @@
 ---
-// Deretan contoh jenis usaha, statis agar pengunjung membaca dengan tempo sendiri (bukan pita berjalan).
+// Carousel satu baris berisi contoh jenis usaha. Daftar ditulis dua kali agar berjalan tanpa jeda;
+// salinan kedua disembunyikan dari pembaca layar. Berhenti saat di-hover, statis bila reduced-motion.
 import { useCases } from '../data/site';
+
+// Warna pastel bergantian, ditulis utuh agar terbaca Tailwind (teks lulus kontras AA di atas tint-nya).
+const tones = [
+  'bg-brand-tint text-brand',
+  'bg-teal-tint text-teal',
+  'bg-orange-tint text-orange',
+  'bg-grape-tint text-grape',
+  'bg-rose-tint text-rose',
+  'bg-leaf-tint text-leaf',
+  'bg-sky-tint text-sky',
+];
+const copies = [false, true];
 ---
 
-<div class="border-y border-line bg-mist py-5">
-  <ul class="shell flex flex-wrap justify-center gap-x-2.5 gap-y-2.5" aria-label="Contoh jenis usaha">
+<div
+  class="marquee overflow-hidden border-y border-line bg-paper py-4 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+>
+  <div class="marquee-track flex w-max">
     {
-      useCases.map((label) => (
-        <li class="rounded-full bg-paper px-4 py-2 text-[0.9375rem] leading-none font-semibold text-ink-soft shadow-[0_0_0_1px_oklch(0_0_0/0.06)]">
-          {label}
-        </li>
+      copies.map((hidden) => (
+        <ul
+          class="flex shrink-0 items-center gap-3 pr-3"
+          aria-hidden={hidden ? 'true' : undefined}
+          aria-label={hidden ? undefined : 'Contoh jenis usaha'}
+        >
+          {useCases.map((label, i) => (
+            <li
+              class:list={[
+                'inline-flex items-center gap-2 rounded-full px-4 py-2 text-[0.9375rem] font-semibold whitespace-nowrap',
+                tones[i % tones.length],
+              ]}
+            >
+              <span class="size-1.5 rounded-full bg-current" aria-hidden="true" />
+              {label}
+            </li>
+          ))}
+        </ul>
       ))
     }
-  </ul>
+  </div>
 </div>

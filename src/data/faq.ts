@@ -5,7 +5,7 @@ import type { FaqItem } from './types';
 
 export const faqIntro = {
   title: 'Pertanyaan yang sering kami terima.',
-  text: 'Belum menemukan jawabannya? Tanyakan langsung lewat WhatsApp, konsultasinya gratis.',
+  text: 'Belum menemukan jawabannya? Konsultasi gratis lewat WhatsApp.',
 };
 
 export const faqs: FaqItem[] = [

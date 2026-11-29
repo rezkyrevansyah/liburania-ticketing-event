@@ -19,7 +19,7 @@ const legend = Object.entries(statusLabel) as [IntegrationStatus, string][];
   <div class="shell flex flex-col gap-10 lg:gap-14">
     <div data-reveal class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
       <div class="flex max-w-[42rem] flex-col gap-4">
-        <h2 id="integrasi-title" class="text-[clamp(2.1rem,1.3rem+2.6vw,3.25rem)]">{intro.title}</h2>
+        <h2 id="integrasi-title" class="text-section">{intro.title}</h2>
       </div>
       <p class="max-w-[28rem] text-ink-soft sm:text-lg">{intro.text}</p>
     </div>
@@ -27,7 +27,7 @@ const legend = Object.entries(statusLabel) as [IntegrationStatus, string][];
     <div class="grid gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-8">
       <div
         data-reveal
-        class="on-dark relative flex flex-col justify-between gap-8 overflow-hidden rounded-[28px] bg-gradient-to-br from-brand to-teal p-7 text-white shadow-[0_30px_60px_-30px_rgb(21_112_239/0.7)] sm:p-8"
+        class="on-dark relative flex flex-col justify-between gap-8 overflow-hidden rounded-[28px] bg-gradient-to-br from-brand to-teal p-7 text-white shadow-[0_30px_60px_-30px_rgb(15_104_227/0.7)] sm:p-8"
       >
         <div class="dots pointer-events-none absolute inset-0 opacity-15 [--dot:white]" aria-hidden="true"></div>
         <div class="relative flex flex-col gap-4">
@@ -51,7 +51,7 @@ const legend = Object.entries(statusLabel) as [IntegrationStatus, string][];
           integrations.map((item, i) => (
             <li data-reveal-item style={`--i:${i}`} class="lift card flex flex-col gap-3 rounded-[22px] p-5">
               <div class="flex items-start justify-between gap-3">
-                <span class="icon-tile wiggle size-11 bg-brand-tint font-bold text-brand">
+                <span class="icon-tile size-11 bg-brand-tint font-bold text-brand">
                   <Icon name={item.icon} size={20} />
                 </span>
                 <span

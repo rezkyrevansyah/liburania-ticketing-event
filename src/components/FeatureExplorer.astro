@@ -16,7 +16,7 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
   <div class="shell flex flex-col gap-10 lg:gap-14">
     <div data-reveal class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
       <div class="flex max-w-[44rem] flex-col gap-4">
-        <h2 id="fitur-title" class="text-[clamp(2.1rem,1.3rem+2.6vw,3.25rem)]">{featuresIntro.title}</h2>
+        <h2 id="fitur-title" class="text-section">{featuresIntro.title}</h2>
       </div>
       <p class="max-w-[28rem] text-ink-soft sm:text-lg">{featuresIntro.text}</p>
     </div>
@@ -25,8 +25,7 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
       <div
         role="tablist"
         aria-label="Pilih fitur"
-        aria-orientation="vertical"
-        class="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0"
+        class="scroll-fade lg:[mask-image:none] -mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0"
       >
         {
           features.map((f, i) => (
@@ -38,7 +37,7 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
               aria-selected={i === 0 ? 'true' : 'false'}
               tabindex={i === 0 ? 0 : -1}
               data-tab={f.id}
-              class="group flex shrink-0 snap-start items-center gap-3 rounded-full border border-line font-bold bg-paper py-1.5 pr-4 pl-1.5 text-left text-ink transition-[background-color,translate,box-shadow,color] duration-300 hover:border-brand/30 hover:bg-brand-tint aria-selected:border-transparent aria-selected:bg-gradient-to-r aria-selected:from-brand aria-selected:to-brand-deep aria-selected:text-white aria-selected:shadow-[0_14px_28px_-14px_rgb(21_112_239/0.7)] lg:rounded-[24px] lg:py-2.5 lg:pl-2.5 lg:aria-selected:translate-x-1.5"
+              class="group flex shrink-0 snap-start items-center gap-3 rounded-full border border-line font-bold bg-paper py-1.5 pr-4 pl-1.5 text-left text-ink transition-[background-color,translate,box-shadow,color] duration-300 hover:border-brand/30 hover:bg-brand-tint aria-selected:border-transparent aria-selected:bg-gradient-to-r aria-selected:from-brand aria-selected:to-brand-deep aria-selected:text-white aria-selected:shadow-[0_14px_28px_-14px_rgb(15_104_227/0.7)] lg:rounded-[24px] lg:py-2.5 lg:pl-2.5 lg:aria-selected:translate-x-1.5"
             >
               <span class="icon-tile size-9 rounded-full bg-brand-tint text-brand group-aria-selected:bg-white/20 group-aria-selected:text-white lg:size-10 lg:rounded-[14px]">
                 <Icon name={f.icon} size={17} />

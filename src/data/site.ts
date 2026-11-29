@@ -44,8 +44,8 @@ export const motto = ['Jelas harganya', 'Jelas fiturnya', 'Jelas manfaatnya'] as
 
 export const brandMessage = {
   lines: ['Murah boleh, tapi jangan murahan.', 'Mahal percuma kalau fiturnya tidak terpakai.'],
-  text: 'Bisnis wisata membutuhkan sistem yang tepat, bukan sistem yang sekadar murah atau memiliki banyak fitur. Tidak semua destinasi membutuhkan sistem yang kompleks, dan tidak semua bisnis membutuhkan fitur yang sama.',
-  closing: 'Pilih sistem sesuai kebutuhan, skala, dan perkembangan bisnis Anda.',
+  text: 'Pilih sistem yang benar-benar sesuai kebutuhan, bukan sekadar murah atau memiliki banyak fitur.',
+  closing: 'Sesuaikan dengan skala dan perkembangan bisnis Anda.',
 } as const;
 
 export const seo = {

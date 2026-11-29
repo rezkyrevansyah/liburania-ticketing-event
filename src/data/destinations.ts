@@ -7,7 +7,7 @@ import integratedImage from '../assets/images/destination-integrated.webp';
 
 export const destinationsIntro = {
   title: 'Apa pun jenis wisata Anda, Liburania bisa menyesuaikan.',
-  text: 'Dari wisata alam, wisata indoor, wisata buatan, hingga destinasi terintegrasi berskala besar. Solusi ticketing dan operasional disesuaikan dengan karakter setiap destinasi.',
+  text: 'Solusi disesuaikan untuk wisata alam, indoor, buatan, dan destinasi terpadu.',
   closing: 'Tidak ada batasan harus menjadi destinasi besar untuk menggunakan sistem profesional.',
 };
 
@@ -15,7 +15,7 @@ export const destinations: Segment[] = [
   {
     id: 'alam',
     label: 'Wisata Alam',
-    title: '_Nature Attraction_: wisata alam',
+    title: 'Wisata alam (_Nature Attraction_)',
     text: 'Untuk destinasi yang mengandalkan keindahan dan aktivitas alam.',
     icon: 'mountain',
     examples: [
@@ -51,7 +51,7 @@ export const destinations: Segment[] = [
   {
     id: 'indoor',
     label: 'Wisata Indoor',
-    title: '_Indoor Attraction_: wisata dalam ruangan',
+    title: 'Wisata dalam ruangan (_Indoor Attraction_)',
     text: 'Untuk destinasi yang berada di dalam gedung atau area tertutup.',
     icon: 'home',
     examples: [
@@ -87,7 +87,7 @@ export const destinations: Segment[] = [
   {
     id: 'buatan',
     label: 'Wisata Buatan',
-    title: '_Man-Made Attraction_: wisata buatan',
+    title: 'Wisata buatan (_Man-Made Attraction_)',
     text: 'Untuk destinasi rekreasi yang dibangun sebagai tempat hiburan.',
     icon: 'star',
     examples: [
@@ -124,7 +124,7 @@ export const destinations: Segment[] = [
   {
     id: 'terpadu',
     label: 'Destinasi Besar',
-    title: '_Large & Integrated Destination_',
+    title: 'Destinasi besar dan terpadu (_Large & Integrated Destination_)',
     text: 'Untuk pengelola destinasi dengan banyak area, fasilitas, dan unit bisnis.',
     icon: 'globe',
     examples: [

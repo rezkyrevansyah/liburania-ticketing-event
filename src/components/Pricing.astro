@@ -7,12 +7,12 @@ const pillTones = ['text-brand', 'text-teal', 'text-orange'];
 ---
 
 <section id="harga" aria-labelledby="harga-title" class="relative overflow-hidden bg-gradient-to-br from-brand-tint via-white to-teal-tint py-16 lg:py-24">
-  <div class="dots pointer-events-none absolute inset-0 opacity-60 [--dot:rgb(21_112_239/0.12)] [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" aria-hidden="true"></div>
+  <div class="dots pointer-events-none absolute inset-0 opacity-60 [--dot:rgb(15_104_227/0.12)] [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" aria-hidden="true"></div>
 
   <div data-reveal="stagger" class="shell relative flex flex-col gap-12">
     <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-end lg:gap-16">
       <div class="flex flex-col gap-3">
-        <h2 id="harga-title" class="flex flex-col text-[clamp(2.1rem,1.2rem+3vw,3.5rem)] tracking-[-0.035em] text-ink">
+        <h2 id="harga-title" class="flex flex-col text-section tracking-[-0.035em] text-ink">
           <span data-reveal-item style="--i:1">{brandMessage.lines[0]}</span>
           <span data-reveal-item style="--i:2" class="text-brand">{brandMessage.lines[1]}</span>
         </h2>
@@ -27,7 +27,7 @@ const pillTones = ['text-brand', 'text-teal', 'text-orange'];
       <p class="font-display text-[1.25rem] font-bold text-ink-soft sm:text-[1.75rem]">Mulai dari</p>
       <p class="relative flex items-start font-display font-extrabold text-brand" aria-label={`${price.full} ${price.period}`}>
         <span class="mt-[0.35em] mr-1 text-[clamp(1.75rem,0.75rem+4vw,5.25rem)] leading-none tracking-[-0.03em] sm:mr-2.5">Rp</span>
-        <span class="text-[clamp(4.25rem,1rem+14vw,14rem)] leading-[0.95] tracking-[-0.055em] tabular-nums">{price.amount}</span>
+        <span class="text-[clamp(3.75rem,1rem+14vw,14rem)] leading-[0.95] tracking-[-0.055em] tabular-nums">{price.amount}</span>
         <span
           data-stamp
           class="absolute right-0 -bottom-10 rounded-full bg-orange px-4 py-2 text-lg text-white shadow-[0_14px_28px_-12px_rgb(249_115_22/0.6)] sm:-right-14 sm:-bottom-4 sm:px-6 sm:py-2.5 sm:text-2xl"
@@ -68,8 +68,5 @@ const pillTones = ['text-brand', 'text-teal', 'text-orange'];
         <span class="btn-dot"><Icon name="arrow-right" size={18} /></span>
       </a>
     </div>
-    <p data-reveal-item style="--i:6" class="-mt-6 text-center text-sm text-ink-soft lg:text-left">
-      Paket menyesuaikan modul, perangkat, dan integrasi yang Anda pilih. Bayar untuk fitur yang benar-benar terpakai.
-    </p>
   </div>
 </section>

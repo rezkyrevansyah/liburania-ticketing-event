@@ -4,8 +4,8 @@ import type { IconName } from './icons';
 export const hero = {
   eyebrow: 'Integrated Ticketing & Destination Management',
   title: ['Satu sistem ticketing', 'untuk berbagai jenis', 'destinasi dan event.'],
-  text: 'Dari wisata alam, indoor playground, waterpark, museum, dan theme park, hingga event dan festival berskala besar. Penjualan tiket, pengunjung, validasi akses, _gate_ otomatis, tenant, dan event dikelola dalam satu ekosistem.',
-  support: ['Dari wisata kecil hingga destinasi besar.', 'Dari event sederhana hingga festival berskala besar.'],
+  text: 'Kelola penjualan tiket, pengunjung, akses, tenant, dan event dalam satu sistem—dari wisata kecil hingga destinasi besar.',
+  support: ['Untuk berbagai jenis wisata.', 'Untuk event kecil hingga festival.'],
 };
 
 export interface EcosystemNode {

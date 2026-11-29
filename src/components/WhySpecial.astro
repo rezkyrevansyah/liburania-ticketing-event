@@ -26,7 +26,7 @@ const cashierImage = {
   <div class="shell flex flex-col gap-12 lg:gap-16">
     <div data-reveal class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:items-end lg:gap-16">
       <div class="flex flex-col gap-4">
-        <h2 id="mengapa-title" class="max-w-[20ch] text-[clamp(2.1rem,1.3rem+2.6vw,3.25rem)]">{comparisonIntro.title}</h2>
+        <h2 id="mengapa-title" class="max-w-[20ch] text-section">{comparisonIntro.title}</h2>
       </div>
       <div class="flex flex-col gap-3 text-ink-soft sm:text-lg">
         {comparisonIntro.text.map((t) => <p set:html={rich(t)} />)}
@@ -70,9 +70,9 @@ const cashierImage = {
         </div>
       </div>
 
-      <div data-reveal-item style="--i:1" class="card relative flex flex-col gap-6 rounded-[24px] bg-gradient-to-br [--ring:rgb(21_112_239/0.2)] from-white via-white to-brand-tint p-6 shadow-[0_30px_60px_-30px_rgb(21_112_239/0.35)] sm:p-8 lg:p-10">
+      <div data-reveal-item style="--i:1" class="card relative flex flex-col gap-6 rounded-[24px] bg-gradient-to-br [--ring:rgb(15_104_227/0.2)] from-white via-white to-brand-tint p-6 shadow-[0_30px_60px_-30px_rgb(15_104_227/0.35)] sm:p-8 lg:p-10">
         <span
-          class="absolute -top-3.5 right-6 rounded-full bg-gradient-to-r from-brand to-teal px-4 py-1.5 text-xs font-bold tracking-[0.06em] text-white uppercase shadow-[0_8px_18px_-8px_rgb(21_112_239/0.6)]"
+          class="absolute -top-3.5 right-6 rounded-full bg-brand px-4 py-1.5 text-xs font-bold tracking-[0.06em] text-white uppercase shadow-[0_8px_18px_-8px_rgb(15_104_227/0.6)]"
         >
           {liburaniaSystem.verdict}
         </span>

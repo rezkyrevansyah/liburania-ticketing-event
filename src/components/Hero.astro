@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import EcosystemMap from './EcosystemMap.astro';
-import { consultUrl, cta, demoUrl, price } from '../data/site';
+import { consultUrl, cta, demoUrl, price, whatsappDisplay } from '../data/site';
 import { audienceShortcuts, hero } from '../data/hero';
 import { rich } from '../utils/rich';
 
@@ -70,9 +70,13 @@ const shortcutTones = [
           <Icon name="arrow-right" size={16} class="transition-transform duration-300 group-hover:translate-x-1" />
         </a>
       </div>
+
+      <p class="hero-rise -mt-2 text-sm text-ink-soft" style="--i:6">
+        Langsung terhubung ke WhatsApp tim kami ({whatsappDisplay}). Konsultasi gratis, tanpa komitmen.
+      </p>
     </div>
 
-    <div class="hero-rise" style="--i:3">
+    <div class="hero-rise max-lg:order-last" style="--i:3">
       <EcosystemMap />
     </div>
 

@@ -2,11 +2,9 @@
 // Tenant management sebagai bagian ekosistem komersial destinasi (bukan produk F&B/ritel terpisah).
 import Icon from './Icon.astro';
 import { consultUrlFor } from '../data/site';
-import { featureById } from '../data/features';
 import { tenantSpotlight as s } from '../data/spotlights';
 import { rich } from '../utils/rich';
 
-const tenant = featureById('tenant');
 const flowTones = ['bg-brand-tint text-brand', 'bg-orange-tint text-orange', 'bg-rose-tint text-rose', 'bg-teal-tint text-teal'];
 ---
 
@@ -14,7 +12,7 @@ const flowTones = ['bg-brand-tint text-brand', 'bg-orange-tint text-orange', 'bg
   <div class="shell flex flex-col gap-12 lg:gap-14">
     <div data-reveal class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:items-end lg:gap-16">
       <div class="flex flex-col gap-4">
-        <h2 id="tenant-title" class="max-w-[18ch] text-[clamp(2.1rem,1.3rem+2.6vw,3.25rem)]">{s.title}</h2>
+        <h2 id="tenant-title" class="max-w-[18ch] text-section">{s.title}</h2>
       </div>
       <p class="text-ink-soft sm:text-lg">{s.text}</p>
     </div>
@@ -27,7 +25,7 @@ const flowTones = ['bg-brand-tint text-brand', 'bg-orange-tint text-orange', 'bg
             style={`--i:${i}`}
             class="lift card relative flex flex-col gap-3 rounded-[22px] p-5 font-bold sm:p-6"
           >
-            <span class:list={['icon-tile wiggle size-12', flowTones[i]]}>
+            <span class:list={['icon-tile size-12', flowTones[i]]}>
               <Icon name={step.icon} size={22} />
             </span>
             <span class="font-display text-lg leading-tight font-bold text-ink sm:text-xl" set:html={rich(step.label)} />
@@ -44,31 +42,22 @@ const flowTones = ['bg-brand-tint text-brand', 'bg-orange-tint text-orange', 'bg
       }
     </ol>
 
-    <div data-reveal class="card grid gap-8 rounded-[28px] p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] lg:p-10">
-      <div class="flex flex-col gap-5">
-        <h3 class="text-2xl sm:text-[1.75rem]">Yang bisa Anda kelola</h3>
-        <ul class="grid gap-x-6 gap-y-3 sm:grid-cols-2 xl:grid-cols-3">
-          {
-            tenant.items.map((item) => (
-              <li class="bullet-check bullet-orange text-[0.9375rem] font-medium text-ink" set:html={rich(item)} />
-            ))
-          }
-        </ul>
-      </div>
-      <div class="flex flex-col justify-between gap-6 rounded-[20px] bg-mist p-5">
-        <p class="text-[0.9375rem] text-ink-soft">{s.scope}</p>
-        <a
-          href={consultUrlFor(s.contact)}
-          target="_blank"
-          rel="noopener"
-          class="btn btn-primary w-full"
-          data-track="sales_click"
-          data-section="tenant"
-        >
-          <Icon name="whatsapp" size={18} />
-          {s.cta}
-        </a>
-      </div>
+    <div data-reveal class="flex flex-col gap-5 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
+      <p class="max-w-[52ch] text-[0.9375rem] text-ink-soft">
+        {s.scope}
+        <a href="#fitur-tenant" class="font-semibold text-brand underline-offset-4 hover:underline">Lihat rincian fitur tenant</a>.
+      </p>
+      <a
+        href={consultUrlFor(s.contact)}
+        target="_blank"
+        rel="noopener"
+        class="btn btn-outline w-full shrink-0 sm:w-fit"
+        data-track="sales_click"
+        data-section="tenant"
+      >
+        <Icon name="whatsapp" size={18} />
+        {s.cta}
+      </a>
     </div>
   </div>
 </section>

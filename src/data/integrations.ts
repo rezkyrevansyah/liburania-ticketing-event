@@ -4,12 +4,12 @@ import type { Integration, IntegrationStatus } from './types';
 
 export const integrationsIntro = {
   title: 'Satu inti ticketing, terhubung ke seluruh operasional.',
-  text: 'Ticketing menjadi pusat data. Perangkat di lapangan, tenant, keuangan, dan SDM tersambung ke sumber yang sama sehingga laporan tidak perlu direkap ulang.',
+  text: 'Hubungkan perangkat, tenant, keuangan, dan SDM ke satu pusat data.',
   core: {
     title: 'Ticketing System',
     text: 'Tiket, pengunjung, event, dan tenant dalam satu basis data.',
   },
-  note: 'Integrasi perangkat dan sistem pihak ketiga menyesuaikan kompatibilitas, konfigurasi, dan ruang lingkup implementasi. Kami jelaskan semuanya saat konsultasi, sebelum Anda memutuskan.',
+  note: 'Integrasi perangkat dan sistem lain menyesuaikan kompatibilitas serta konfigurasi implementasi.',
 };
 
 export const statusLabel: Record<IntegrationStatus, string> = {

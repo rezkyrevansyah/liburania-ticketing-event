@@ -5,8 +5,8 @@ import type { ComparisonColumn } from './types';
 export const comparisonIntro = {
   title: 'Masa kasir tiket wisata disuruh input nasi goreng?',
   text: [
-    'Sistem POS F&B memang bagus untuk restoran dan kafe, tetapi tidak tepat untuk mengelola tiket dan operasional wisata. Banyak pemilik destinasi tetap memakainya karena dianggap lebih murah dan sederhana.',
-    'Sistem wisata harus mampu mengelola kategori tiket, validasi akses, kapasitas pengunjung, _gate_, aktivitas wahana, event, hingga tenant di dalam area wisata.',
+    'POS F&B bagus untuk restoran dan kafe, tetapi tidak dirancang untuk tiket dan operasional destinasi wisata.',
+    'Sistem wisata perlu mengelola kategori tiket, akses, kapasitas, wahana, event, dan tenant dalam satu alur.',
   ],
 };
 
@@ -43,7 +43,7 @@ export const liburaniaSystem: ComparisonColumn = {
 };
 
 /** Kalimat penyambung di bawah tagline, dari iklan. */
-export const comparisonPromise = 'Cari sistem ticketing yang memang dirancang khusus untuk bisnis wisata dan event.';
+export const comparisonPromise = 'Pilih sistem yang memang dirancang untuk bisnis wisata dan event.';
 
 export const comparisonConclusion =
   'Sistem yang tepat bukan sistem yang paling banyak fiturnya, tetapi sistem yang benar-benar menyelesaikan kebutuhan bisnis Anda.';

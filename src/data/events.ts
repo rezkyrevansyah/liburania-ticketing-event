@@ -8,15 +8,15 @@ import largeImage from '../assets/images/event-large.webp';
 import venueImage from '../assets/images/event-indoor-outdoor.webp';
 
 export const eventsIntro = {
-  title: 'Dari event kecil hingga festival besar, kelola tiket dan pengunjung dengan lebih mudah.',
-  text: 'Liburania tidak hanya untuk destinasi wisata. Sistem juga dapat dipakai untuk penyelenggaraan event dan pengelolaan _venue_, baik indoor maupun outdoor.',
+  title: 'Kelola event dari skala kecil hingga festival.',
+  text: 'Dapat dipakai untuk penyelenggaraan event dan pengelolaan _venue_, baik indoor maupun outdoor.',
 };
 
 export const eventTiers: Segment[] = [
   {
     id: 'kecil',
     label: 'Kecil',
-    title: '_Small event_',
+    title: 'Event kecil (_Small event_)',
     text: 'Untuk kegiatan dengan jumlah peserta terbatas.',
     icon: 'users',
     examples: [
@@ -40,7 +40,7 @@ export const eventTiers: Segment[] = [
   {
     id: 'menengah',
     label: 'Menengah',
-    title: '_Medium event_',
+    title: 'Event menengah (_Medium event_)',
     text: 'Untuk event dengan kapasitas peserta menengah.',
     icon: 'music',
     examples: [
@@ -73,7 +73,7 @@ export const eventTiers: Segment[] = [
   {
     id: 'besar',
     label: 'Besar',
-    title: '_Large event_',
+    title: 'Event besar (_Large event_)',
     text: 'Untuk event dengan jumlah pengunjung besar.',
     icon: 'trending-up',
     examples: [
@@ -107,7 +107,7 @@ export const eventTiers: Segment[] = [
   {
     id: 'venue',
     label: 'Indoor & Outdoor',
-    title: '_Indoor & outdoor event_',
+    title: 'Event indoor dan outdoor',
     text: 'Untuk event di gedung, _hall_, maupun area terbuka, termasuk event di dalam destinasi wisata.',
     icon: 'sun',
     examples: ['Event di _hall_ dan gedung', 'Konser dan festival terbuka', 'Event spesial di destinasi wisata', 'Pameran indoor'],

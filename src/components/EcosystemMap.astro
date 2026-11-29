@@ -30,7 +30,7 @@ const description = `Ilustrasi ekosistem: ${ecosystem.map((n) => plain(n.label))
   >
   </div>
   <div
-    class="absolute -bottom-[8%] -left-[8%] aspect-square w-[50%] rounded-full bg-[radial-gradient(circle,rgb(21_112_239/0.16),transparent_68%)]"
+    class="absolute -bottom-[8%] -left-[8%] aspect-square w-[50%] rounded-full bg-[radial-gradient(circle,rgb(15_104_227/0.16),transparent_68%)]"
     aria-hidden="true"
   >
   </div>
@@ -46,20 +46,17 @@ const description = `Ilustrasi ekosistem: ${ecosystem.map((n) => plain(n.label))
           <span class:list={['icon-tile size-9 sm:size-12', tones[i]]}>
             <Icon name={node.icon} size={20} />
           </span>
-          <span class="text-[0.75rem] leading-tight font-bold text-ink sm:text-[0.9375rem]" set:html={rich(node.label)} />
+          <span class="text-[0.75rem] leading-snug font-bold text-ink sm:text-[0.9375rem]" set:html={rich(node.label)} />
         </div>
       ))
     }
 
     <div
-      class="hero-grow flex flex-col justify-between rounded-[20px] bg-gradient-to-br from-brand to-teal p-3 text-white shadow-[0_20px_40px_-18px_rgb(21_112_239/0.7)] sm:rounded-[24px] sm:p-4"
+      class="hero-grow flex flex-col justify-between rounded-[20px] bg-gradient-to-br from-brand to-teal p-3 text-white shadow-[0_20px_40px_-18px_rgb(15_104_227/0.7)] sm:rounded-[24px] sm:p-4"
       style="grid-area:2 / 2"
     >
       <span class="flex items-center gap-1.5 text-[0.625rem] font-bold tracking-[0.1em] uppercase sm:text-[0.75rem]">
-        <span class="relative flex size-2">
-          <span class="absolute inline-flex size-full animate-ping rounded-full bg-white opacity-70 motion-reduce:hidden"></span>
-          <span class="relative inline-flex size-2 rounded-full bg-white"></span>
-        </span>
+        <span class="size-2 rounded-full bg-white"></span>
         Dasbor
       </span>
       <span class="flex h-[42%] items-end gap-1 sm:gap-1.5" aria-hidden="true">

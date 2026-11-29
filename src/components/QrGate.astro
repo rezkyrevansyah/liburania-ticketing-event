@@ -24,21 +24,11 @@ const items = s.featureIds.map(featureById);
       >
         <ImageSlot image={s.image} tint="bg-teal-tint" sizes="(min-width: 1024px) 450px, 90vw" class="h-full w-full" />
       </div>
-      <div
-        class="float card absolute top-[12%] left-0 flex flex-col gap-1 rounded-2xl px-4 py-3"
-        aria-hidden="true"
-      >
-        <span class="text-[0.6875rem] font-bold tracking-[0.12em] text-ink-soft uppercase">Gate utama</span>
-        <span class="flex items-center gap-2 font-display text-base font-bold sm:text-lg">
-          <span class="size-2.5 rounded-full bg-leaf"></span>
-          Aktif dan terpantau
-        </span>
-      </div>
     </div>
 
     <div data-reveal class="flex flex-col gap-7">
       <div class="flex flex-col gap-4">
-        <h2 id="qr-gate-title" class="text-[clamp(2.1rem,1.3rem+2.6vw,3.25rem)]">{s.title}</h2>
+        <h2 id="qr-gate-title" class="text-section">{s.title}</h2>
         <p class="max-w-[36rem] text-ink-soft sm:text-lg" set:html={rich(s.text)} />
       </div>
 
@@ -60,7 +50,7 @@ const items = s.featureIds.map(featureById);
         {
           items.map((f) => (
             <li class="group lift card flex gap-4 rounded-2xl px-4 py-4">
-              <span class="icon-tile wiggle size-11 bg-teal-tint font-bold text-teal">
+              <span class="icon-tile size-11 bg-teal-tint font-bold text-teal">
                 <Icon name={f.icon} size={19} />
               </span>
               <span class="flex flex-col gap-1">

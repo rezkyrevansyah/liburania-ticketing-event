@@ -59,10 +59,20 @@
   background-size: 24px 24px;
 }
 
+/* Skala judul section: satu ukuran untuk semua h2 agar ritme halaman konsisten. */
+@utility text-section {
+  font-size: clamp(2rem, 1.3rem + 2.4vw, 3.125rem);
+}
+
+/* Petunjuk geser untuk deretan tab yang bisa digulir ke samping di layar kecil. */
+@utility scroll-fade {
+  mask-image: linear-gradient(to right, black calc(100% - 48px), transparent);
+}
+
 /* Latar section dengan gradasi biru dan teal yang sangat lembut. */
 @utility bg-aurora {
   background:
-    radial-gradient(55% 60% at 88% 8%, rgb(21 112 239 / 0.1), transparent 70%),
+    radial-gradient(55% 60% at 88% 8%, rgb(15 104 227 / 0.1), transparent 70%),
     radial-gradient(45% 50% at 4% 96%, rgb(14 165 160 / 0.1), transparent 70%),
     var(--color-paper);
 }
@@ -96,7 +106,7 @@
     text-wrap: pretty;
   }
   :focus-visible {
-    outline: 3px solid rgb(21 112 239 / 0.55);
+    outline: 3px solid rgb(15 104 227 / 0.55);
     outline-offset: 3px;
     border-radius: 10px;
   }
@@ -160,11 +170,11 @@
       transform: translateY(-2px);
     }
     .btn-primary:hover {
-      box-shadow: 0 16px 32px -12px rgb(21 112 239 / 0.7);
+      box-shadow: 0 16px 32px -12px rgb(15 104 227 / 0.7);
     }
     .btn-outline:hover {
       background: var(--color-brand-tint);
-      border-color: rgb(21 112 239 / 0.35);
+      border-color: rgb(15 104 227 / 0.35);
     }
     .btn-ghost-light:hover {
       background: rgb(255 255 255 / 0.14);
@@ -182,7 +192,7 @@
     margin-inline-end: -2px;
   }
   .btn:active {
-    transform: scale(0.98);
+    transform: scale(0.96);
     transition-duration: 90ms;
   }
   .btn-lg {
@@ -196,7 +206,7 @@
   .btn-primary {
     background: linear-gradient(135deg, var(--color-brand) 0%, var(--color-brand-deep) 100%);
     color: #fff;
-    box-shadow: 0 10px 24px -10px rgb(21 112 239 / 0.65);
+    box-shadow: 0 10px 24px -10px rgb(15 104 227 / 0.65);
   }
   .btn-outline {
     background: var(--color-paper);
@@ -253,10 +263,7 @@
       box-shadow:
         0 0 0 1px oklch(0 0 0 / 0.08),
         0 2px 4px rgb(15 31 61 / 0.04),
-        0 24px 44px -20px rgb(21 112 239 / 0.32);
-    }
-    .lift:hover .wiggle {
-      animation: wiggle 520ms var(--ease-out-soft);
+        0 24px 44px -20px rgb(15 104 227 / 0.32);
     }
   }
 
@@ -345,10 +352,10 @@
     position: absolute;
     inset: -1px;
     z-index: -1;
-    border: 1.5px solid rgb(21 112 239 / 0.45);
+    border: 1.5px solid rgb(15 104 227 / 0.45);
     border-radius: inherit;
     background: linear-gradient(160deg, #ffffff 0%, var(--color-brand-tint) 100%);
-    box-shadow: 0 18px 36px -16px rgb(21 112 239 / 0.45);
+    box-shadow: 0 18px 36px -16px rgb(15 104 227 / 0.45);
     opacity: 0;
   }
 
@@ -435,7 +442,7 @@ html:not(.js) [data-tabs] [role='tablist'] {
 }
 /* Saat animasi menutup berjalan, <details> masih [open]; tampilan tertutup diterapkan lebih awal. */
 .faq[open] {
-  --ring: rgb(21 112 239 / 0.3);
+  --ring: rgb(15 104 227 / 0.3);
 }
 .faq[data-closing] {
   --ring: oklch(0 0 0 / 0.06);
