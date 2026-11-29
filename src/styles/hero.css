@@ -1,0 +1,52 @@
+/* Hero foto penuh dan pita jenis wisata. Dipisah dari global.css agar berkas tetap ringkas. */
+
+@layer components {
+  /* Lapisan gelap di atas foto hero agar teks putih terbaca. Ponsel: gelap merata dari atas ke bawah;
+     desktop: gelap di kiri (area teks) dan bawah, foto tetap terang di kanan. Warna dari ink, bukan hitam. */
+  .hero-scrim {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-ink) 50%, transparent) 0%,
+      color-mix(in srgb, var(--color-ink) 82%, transparent) 100%
+    );
+  }
+  @media (width >= 64rem) {
+    .hero-scrim {
+      background:
+        linear-gradient(
+          90deg,
+          color-mix(in srgb, var(--color-ink) 82%, transparent) 0%,
+          color-mix(in srgb, var(--color-ink) 55%, transparent) 38%,
+          transparent 68%
+        ),
+        linear-gradient(0deg, color-mix(in srgb, var(--color-ink) 55%, transparent) 0%, transparent 34%);
+    }
+  }
+
+  /* Panel kaca di atas foto (bar fakta, ikon demo, kartu pindai). */
+  .glass {
+    border: 1px solid rgb(255 255 255 / 0.26);
+    background: rgb(255 255 255 / 0.14);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+  .glass-dark {
+    border: 1px solid rgb(255 255 255 / 0.28);
+    background: color-mix(in srgb, var(--color-ink) 35%, transparent);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 18px 40px -20px rgb(15 31 61 / 0.5);
+  }
+
+  /* Pita karcis miring di band jenis wisata: gradasi biru ke teal dengan tepi sobekan putus-putus. */
+  .ticket-ribbon {
+    border-block: 2px dashed rgb(255 255 255 / 0.45);
+    background: linear-gradient(90deg, var(--color-brand) 0%, var(--color-teal) 100%);
+    box-shadow: 0 18px 36px -18px rgb(15 104 227 / 0.55);
+  }
+
+  /* Tepi band memudar ke putih agar item muncul dan hilang dengan halus. */
+  .edge-fade {
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+}

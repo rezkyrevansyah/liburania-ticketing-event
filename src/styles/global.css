@@ -1,6 +1,7 @@
 @import '@fontsource-variable/plus-jakarta-sans';
 @import 'tailwindcss';
 @import './motion.css';
+@import './hero.css';
 
 /* Konsep "cerah dan profesional" (revisi klien 28 Nov 2026): latar putih dengan gradasi biru lembut,
    biru sebagai warna aksi, teal sebagai sorotan, dan warna pastel untuk ikon kategori. Tanpa border tebal
@@ -20,6 +21,8 @@
   --color-brand-tint: #eaf2ff;
   --color-teal: #0a7b77;
   --color-teal-tint: #e2f7f5;
+  /* Teal terang untuk sorotan di atas foto gelap (hero); teal biasa terlalu gelap di sana. */
+  --color-teal-glow: #7ee6dc;
   --color-sun: #ffc23d;
   --color-sun-tint: #fff6dd;
   --color-orange: #b94e05;
@@ -339,24 +342,6 @@
     --bullet-size: 1.375rem;
     --bullet-bg: var(--color-brand);
     --bullet-fg: #fff;
-  }
-
-  /* Node peta ekosistem hero. Sorotan adalah lapisan ::before yang dianimasikan lewat opacity (bersama
-     transform pada node), sehingga animasi tak berujung ini berjalan di compositor tanpa repaint. */
-  .journey-node {
-    position: relative;
-    isolation: isolate;
-  }
-  .journey-node::before {
-    content: '';
-    position: absolute;
-    inset: -1px;
-    z-index: -1;
-    border: 1.5px solid rgb(15 104 227 / 0.45);
-    border-radius: inherit;
-    background: linear-gradient(160deg, #ffffff 0%, var(--color-brand-tint) 100%);
-    box-shadow: 0 18px 36px -16px rgb(15 104 227 / 0.45);
-    opacity: 0;
   }
 
   /* Garis sobek karcis + coakan di kedua sisi. Warna coakan = warna latar section (--notch). */

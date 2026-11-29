@@ -1,45 +1,74 @@
 ---
-// Carousel satu baris berisi contoh jenis usaha. Daftar ditulis dua kali agar berjalan tanpa jeda;
-// salinan kedua disembunyikan dari pembaca layar. Berhenti saat di-hover, statis bila reduced-motion.
-import { useCases } from '../data/site';
+// Band jenis wisata: baris kata besar dengan foto kapsul dan pita karcis miring, berjalan berlawanan arah.
+// Tiap daftar ditulis dua kali agar berjalan tanpa jeda; salinan kedua disembunyikan dari pembaca layar.
+// Berhenti saat di-hover, menjadi baris yang bisa digeser manual bila reduced-motion (motion.css).
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { photoUseCases, ribbonUseCases, useCaseLabel } from '../data/use-cases';
 
-// Warna pastel bergantian, ditulis utuh agar terbaca Tailwind (teks lulus kontras AA di atas tint-nya).
-const tones = [
-  'bg-brand-tint text-brand',
-  'bg-teal-tint text-teal',
-  'bg-orange-tint text-orange',
-  'bg-grape-tint text-grape',
-  'bg-rose-tint text-rose',
-  'bg-leaf-tint text-leaf',
-  'bg-sky-tint text-sky',
-];
+// Warna kata bergantian, ditulis utuh agar terbaca Tailwind.
+const wordTones = ['text-ink', 'text-brand', 'text-ink', 'text-teal'];
 const copies = [false, true];
 ---
 
-<div
-  class="marquee overflow-hidden border-y border-line bg-paper py-4 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
->
-  <div class="marquee-track flex w-max">
-    {
-      copies.map((hidden) => (
-        <ul
-          class="flex shrink-0 items-center gap-3 pr-3"
-          aria-hidden={hidden ? 'true' : undefined}
-          aria-label={hidden ? undefined : 'Contoh jenis usaha'}
-        >
-          {useCases.map((label, i) => (
-            <li
-              class:list={[
-                'inline-flex items-center gap-2 rounded-full px-4 py-2 text-[0.9375rem] font-semibold whitespace-nowrap',
-                tones[i % tones.length],
-              ]}
-            >
-              <span class="size-1.5 rounded-full bg-current" aria-hidden="true" />
-              {label}
-            </li>
-          ))}
-        </ul>
-      ))
-    }
+<section aria-labelledby="use-case-label" class="overflow-hidden bg-paper pt-8 pb-10 lg:pt-10 lg:pb-12">
+  <p
+    id="use-case-label"
+    class="shell flex items-center justify-center gap-3 text-center text-xs font-extrabold tracking-[0.16em] text-teal uppercase sm:text-[0.8125rem]"
+  >
+    <span class="h-px w-10 shrink-0 bg-line" aria-hidden="true"></span>
+    {useCaseLabel}
+    <span class="h-px w-10 shrink-0 bg-line" aria-hidden="true"></span>
+  </p>
+
+  <div class="edge-fade marquee mt-6 overflow-hidden">
+    <div class="marquee-track flex w-max">
+      {
+        copies.map((hidden) => (
+          <ul class="flex shrink-0 items-center gap-4 pr-4 sm:gap-6 sm:pr-6" aria-hidden={hidden ? 'true' : undefined}>
+            {photoUseCases.map((item, i) => (
+              <li class="flex items-center gap-4 sm:gap-6">
+                <span
+                  class:list={[
+                    'text-[2.25rem] leading-none font-extrabold tracking-[-0.04em] whitespace-nowrap sm:text-5xl lg:text-[3.75rem]',
+                    wordTones[i % wordTones.length],
+                  ]}
+                >
+                  {item.label}
+                </span>
+                <Image
+                  src={item.image}
+                  alt=""
+                  widths={[160, 240]}
+                  sizes="(min-width: 1024px) 104px, 64px"
+                  class="h-10 w-16 shrink-0 rounded-full object-cover shadow-[0_0_0_4px_var(--color-paper),0_10px_24px_-12px_rgb(15_31_61/0.45)] sm:h-12 sm:w-20 lg:h-16 lg:w-[104px]"
+                />
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
   </div>
-</div>
+
+  <div class="edge-fade flex h-24 items-center lg:h-28">
+    <div class="ticket-ribbon marquee relative left-1/2 w-[120vw] shrink-0 -translate-x-1/2 -rotate-2 overflow-hidden">
+      <div class="marquee-track flex w-max" data-direction="reverse">
+        {
+          copies.map((hidden) => (
+            <ul class="flex shrink-0 items-center gap-6 py-3.5 pr-6 sm:gap-7 sm:pr-7" aria-hidden={hidden ? 'true' : undefined}>
+              {ribbonUseCases.map((label) => (
+                <li class="flex items-center gap-6 sm:gap-7">
+                  <span class="text-base font-bold whitespace-nowrap text-white sm:text-xl">{label}</span>
+                  <span class="grid size-7 shrink-0 place-items-center rounded-full bg-white/20 text-sun sm:size-[30px]">
+                    <Icon name="ticket" size={16} />
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

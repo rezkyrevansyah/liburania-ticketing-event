@@ -67,23 +67,6 @@ export const nav = [
   { label: 'FAQ', short: 'FAQ', href: '#faq' },
 ] as const;
 
-export const useCases = [
-  'Wisata alam',
-  'Indoor playground',
-  'Waterpark',
-  'Museum',
-  'Theme park',
-  'Agrowisata',
-  'Kebun binatang',
-  'Camping ground',
-  'Trampoline park',
-  'Kawasan wisata terpadu',
-  'Konser',
-  'Festival',
-  'Pameran',
-  'Seminar',
-];
-
 export const footerLinks = {
   liburania: 'https://liburania.com/business',
 };

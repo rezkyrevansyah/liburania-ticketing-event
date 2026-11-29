@@ -1,114 +1,111 @@
 ---
+import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import EcosystemMap from './EcosystemMap.astro';
-import { consultUrl, cta, demoUrl, price, whatsappDisplay } from '../data/site';
-import { audienceShortcuts, hero } from '../data/hero';
+import HeroAudience from './HeroAudience.astro';
+import { consultUrl, cta, demoUrl } from '../data/site';
+import { hero, heroFacts, heroImage, scanCard } from '../data/hero';
 import { rich } from '../utils/rich';
-
-// Warna pastel per pintasan, ditulis utuh agar terbaca Tailwind.
-const shortcutTones = [
-  { bg: 'bg-leaf-tint', icon: 'text-leaf' },
-  { bg: 'bg-grape-tint', icon: 'text-grape' },
-  { bg: 'bg-sky-tint', icon: 'text-sky' },
-  { bg: 'bg-orange-tint', icon: 'text-orange' },
-  { bg: 'bg-rose-tint', icon: 'text-rose' },
-];
 ---
 
-<section id="beranda" aria-labelledby="hero-title" class="bg-aurora relative overflow-hidden">
+<section id="beranda" aria-labelledby="hero-title" class="relative bg-paper px-2 pt-2 sm:px-4 sm:pt-4">
   <div
-    class="shell relative grid items-center gap-x-14 gap-y-14 pt-10 pb-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:pt-16 lg:pb-20 xl:grid-cols-[minmax(0,1fr)_minmax(0,560px)]"
+    class="relative isolate mx-auto flex max-w-[1600px] items-center overflow-hidden rounded-[24px] sm:rounded-[32px] lg:min-h-[780px]"
   >
-    <div class="flex flex-col gap-6 lg:gap-7">
-      <p class="hero-rise eyebrow text-teal">
-        <Icon name="qr" size={14} />
-        {hero.eyebrow}
-      </p>
+    <Image
+      src={heroImage.src}
+      alt={heroImage.alt}
+      widths={[640, 1024, 1600, 2048]}
+      sizes="(min-width: 1632px) 1600px, 100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="absolute inset-0 -z-20 size-full object-cover object-[50%_58%]"
+    />
+    <div class="hero-scrim absolute inset-0 -z-10" aria-hidden="true"></div>
 
-      <h1 id="hero-title" class="text-[clamp(2.3rem,1.3rem+4vw,4.125rem)] leading-[1.08] tracking-[-0.035em] text-ink">
-        <span class="hero-rise block" style="--i:1">{hero.title[0]}</span>
-        <span class="hero-rise block" style="--i:2">{hero.title[1]}</span>
-        <span class="hero-rise block text-teal" style="--i:3">{hero.title[2]}</span>
-      </h1>
+    <div class="glass-dark absolute top-8 right-8 hidden items-center gap-3.5 rounded-[20px] p-2.5 pr-4 lg:flex" aria-hidden="true">
+      <Image src={scanCard.image} alt="" widths={[128]} sizes="64px" class="size-16 rounded-[14px] object-cover" />
+      <span class="flex flex-col gap-0.5 whitespace-nowrap">
+        <span class="text-[0.9375rem] leading-snug font-bold text-white">{scanCard.title}</span>
+        <span class="text-[0.8125rem] leading-snug text-white/80">{scanCard.caption}</span>
+      </span>
+      <span class="grid size-8 place-items-center rounded-full bg-leaf text-white"><Icon name="check" size={18} /></span>
+    </div>
 
-      <p class="hero-rise max-w-[36rem] text-ink-soft sm:text-[1.125rem]" style="--i:4" set:html={rich(hero.text)} />
-
-      <div class="hero-rise flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4" style="--i:5">
-        <a
-          href={consultUrl}
-          target="_blank"
-          rel="noopener"
-          class="btn btn-primary btn-lg"
-          data-hero-cta
-          data-track="sales_click"
-          data-section="hero"
-        >
-          <Icon name="whatsapp" size={20} />
-          {cta.needs}
-          <span class="btn-dot"><Icon name="arrow-right" size={18} /></span>
-        </a>
-        <a href="#ticketing-system" class="btn btn-outline btn-lg">
-          {cta.features}
-          <Icon name="arrow-down" size={18} class="btn-arrow" />
-        </a>
-      </div>
-
-      <div class="hero-rise flex flex-wrap items-center gap-x-5 gap-y-3" style="--i:6">
-        <p class="inline-flex items-center gap-2 rounded-full bg-orange-tint py-2 pr-4 pl-2.5 text-[0.9375rem] text-ink-soft">
-          <span class="icon-tile size-7 rounded-full bg-white text-orange"><Icon name="tag" size={14} /></span>
-          Mulai <strong class="text-lg font-extrabold text-orange">{price.full}</strong>/bulan
+    <div class="shell relative pt-14 pb-24 sm:pt-20 lg:pt-16 lg:pb-[136px]">
+      <div class="flex max-w-[41rem] flex-col gap-6">
+        <p class="hero-rise flex items-center gap-2.5 text-xs font-extrabold tracking-[0.16em] text-white/90 uppercase sm:text-[0.8125rem]">
+          <span class="h-0.5 w-7 shrink-0 rounded-full bg-teal-glow" aria-hidden="true"></span>
+          {hero.eyebrow}
         </p>
-        <a
-          href={demoUrl}
-          target="_blank"
-          rel="noopener"
-          class="group inline-flex items-center gap-1.5 text-[0.9375rem] font-bold text-brand"
-          data-track="demo_click"
-          data-section="hero"
-        >
-          {cta.demo}
-          <Icon name="arrow-right" size={16} class="transition-transform duration-300 group-hover:translate-x-1" />
-        </a>
-      </div>
 
-      <p class="hero-rise -mt-2 text-sm text-ink-soft" style="--i:6">
-        Langsung terhubung ke WhatsApp tim kami ({whatsappDisplay}). Konsultasi gratis, tanpa komitmen.
-      </p>
-    </div>
+        <h1 id="hero-title" class="text-[clamp(2.3rem,1.3rem+4vw,4rem)] leading-[1.06] tracking-[-0.035em] text-white">
+          <span class="hero-rise block" style="--i:1">{hero.title[0]}</span>
+          <span class="hero-rise block" style="--i:2">{hero.title[1]}</span>
+          <span class="hero-rise block text-teal-glow" style="--i:3">{hero.title[2]}</span>
+        </h1>
 
-    <div class="hero-rise max-lg:order-last" style="--i:3">
-      <EcosystemMap />
-    </div>
+        <p class="hero-rise max-w-[33rem] text-white/90 sm:text-[1.125rem]" style="--i:4" set:html={rich(hero.text)} />
 
-    <div
-      class="hero-rise card flex flex-col gap-4 rounded-[32px] p-4 sm:rounded-[36px] sm:p-5 lg:col-span-2 lg:flex-row lg:items-center lg:gap-6"
-      style="--i:7"
-    >
-      <p class="shrink-0 text-[0.9375rem] leading-snug font-bold text-ink lg:max-w-[14rem] lg:border-r lg:border-line lg:pr-6">
-        {hero.support[0]} <span class="font-semibold text-ink-soft">{hero.support[1]}</span>
-      </p>
-      <nav aria-label="Pilih jenis usaha Anda" class="flex-1">
-        <ul class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
+        <div class="hero-rise flex flex-col gap-4 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5" style="--i:5">
+          <a
+            href={consultUrl}
+            target="_blank"
+            rel="noopener"
+            class="btn btn-primary btn-lg"
+            data-hero-cta
+            data-track="sales_click"
+            data-section="hero"
+          >
+            <Icon name="whatsapp" size={20} />
+            {cta.needs}
+            <span class="btn-dot"><Icon name="arrow-right" size={18} /></span>
+          </a>
+          <a
+            href={demoUrl}
+            target="_blank"
+            rel="noopener"
+            class="group flex w-fit items-center gap-3 rounded-full text-white"
+            data-track="demo_click"
+            data-section="hero"
+          >
+            <span class="glass grid size-12 shrink-0 place-items-center rounded-full transition-colors duration-300 group-hover:bg-white/25">
+              <Icon name="calendar" size={20} />
+            </span>
+            <span class="flex flex-col">
+              <span class="leading-snug font-bold">{cta.demo}</span>
+              <span class="text-[0.8125rem] leading-snug text-white/80">{hero.demoCaption}</span>
+            </span>
+          </a>
+        </div>
+
+        <ul class="hero-rise glass mt-2 flex w-fit flex-col rounded-[20px] px-2 py-1 sm:flex-row sm:items-center sm:py-0" style="--i:6">
           {
-            audienceShortcuts.map((s, i) => (
-              <li>
-                <a
-                  href={s.href}
-                  class:list={[
-                    'group flex h-full items-center gap-3 rounded-2xl px-3 py-2.5 text-[0.9375rem] font-semibold text-ink transition-[translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_-14px_rgb(15_31_61/0.3)]',
-                    shortcutTones[i].bg,
-                  ]}
-                >
-                  <span class:list={['icon-tile size-9 bg-white', shortcutTones[i].icon]}>
-                    <Icon name={s.icon} size={18} />
-                  </span>
-                  {s.label}
-                </a>
+            heroFacts.map((fact) => (
+              <li class="flex items-center gap-3 border-white/25 px-3 py-3 not-first:max-sm:border-t sm:h-[76px] sm:px-5 sm:not-first:border-l">
+                <span class="grid size-9 shrink-0 place-items-center rounded-full bg-white/15 text-teal-glow">
+                  <Icon name={fact.icon} size={17} />
+                </span>
+                <span class="flex flex-col">
+                  <span class="leading-tight font-extrabold text-white">{fact.value}</span>
+                  <span class="text-[0.8125rem] leading-snug text-white/80">{fact.label}</span>
+                </span>
               </li>
             ))
           }
         </ul>
-      </nav>
+      </div>
     </div>
+
+    <a
+      href="#ticketing-system"
+      class="absolute right-10 bottom-[124px] hidden flex-col items-center gap-2 text-[0.8125rem] font-semibold text-white lg:flex"
+    >
+      <span class="grid size-11 place-items-center rounded-full border border-white/55 transition-colors duration-300 hover:bg-white/15">
+        <Icon name="arrow-down" size={18} />
+      </span>
+      {hero.scrollCue}
+    </a>
   </div>
+
+  <HeroAudience />
 </section>

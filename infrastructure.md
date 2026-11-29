@@ -29,11 +29,11 @@ Revisi visual 29 Nov 2026 (feedback klien: gaya lama terkesan jadul dan galak): 
 | --- | --- |
 | **Problem** | Section "Jangan sampai salah memilih sistem": kasir biasa vs Liburania |
 | **Solusi** | 8 fitur (penjelajah tab), pendalaman QR & Gate, Visitor, Tenant, Integrasi |
-| **Ditujukan ke siapa** | Pintasan di hero, 4 kategori destinasi, 4 skala event |
+| **Ditujukan ke siapa** | Kartu pintasan di bawah foto hero, 4 kategori destinasi, 4 skala event |
 | **CTA ke WhatsApp** | Semua CTA `wa.me` lewat `src/data/site.ts`; pesan menyebut konteks (kategori, fitur, section) |
 | **Jadwalkan Demo** | Hero, menu ponsel, CTA penutup, bar ponsel, footer. Header memakai "Konsultasi Gratis" (permintaan klien) |
 
-- Urutan section: hero, pita jenis wisata, mengapa sistem khusus, fitur, QR & gate, visitor, tenant, solusi destinasi, event, integrasi, harga + pesan merek, FAQ, CTA penutup.
+- Urutan section: hero (foto penuh + kartu pintasan), band jenis wisata (kata besar berfoto + pita karcis), mengapa sistem khusus, fitur, QR & gate, visitor, tenant, solusi destinasi, event, integrasi, harga + pesan merek, FAQ, CTA penutup.
 - Navigasi 9 item (label lengkap di menu ponsel, label pendek di header desktop mulai `xl`).
 - Harga dari klien: **mulai Rp299.000 per bulan**. Pesan merek: "Murah boleh, tapi jangan murahan. Mahal percuma kalau fiturnya tidak terpakai." Motto "Jelas harganya. Jelas fiturnya. Jelas manfaatnya."
 - Tab (fitur, destinasi, event) memakai `src/scripts/tabs.ts`; semua panel ada di HTML dan tampil berurutan bila JS mati. Tautan `#solusi-alam`, `#event-besar`, `#fitur-tenant`, dst. membuka tab terkait.
@@ -101,7 +101,7 @@ Pengerjaan gambar menyusul. Hal yang sudah ditetapkan:
 
 | Kode | Letak | Isi gambar |
 | --- | --- | --- |
-| (tanpa gambar) | Hero | Peta ekosistem dibuat dengan kode (`EcosystemMap.astro`) |
+| HERO-01 | Hero (foto latar penuh) | Sementara `destination-integrated.webp`; idealnya foto landscape khusus hero (sisi kiri lapang untuk teks) |
 | WHY-01 | Perbandingan, kolom kasir biasa | Sudah ada: `ticketing-challenge-sales-channels.webp` |
 | GATE-01 | QR & Gate | Sudah ada: `hero-qr-entry.webp` |
 | DSB-01 | Visitor management | Terpasang: `dashboard-visitor-sales.webp` (ilustrasi konsep tanpa merek, data contoh; ganti dengan screenshot asli bila ada) |
@@ -117,7 +117,7 @@ Semua gambar tersimpan sebagai WebP di `src/assets/images/`.
 - Cache: `/_astro/*` immutable satu tahun; aset statis di root satu minggu dengan `stale-while-revalidate`.
 - `assetsInlineLimit: 0` di Vite agar tidak ada inline script/data-URI yang melanggar CSP.
 - Bila nanti memasang analytics (GTM/GA4), CSP harus diperlonggar secara sengaja untuk domain itu saja. Event `demo_click`, `sales_click`, `pricing_click`, dan `tab_select` dikirim ke `window.dataLayer` bila tersedia.
-- Praktik performa yang sudah diterapkan: hero tanpa gambar (LCP berupa teks), font subset latin di-*preload*, semua gambar lewat `astro:assets` dengan `srcset`/`sizes` dan *lazy-load*, gambar di panel tab tersembunyi baru diunduh saat tabnya dibuka, bullet daftar memakai CSS (bukan ikon SVG per butir) agar DOM ramping, animasi tak berujung hanya memakai `transform`/`opacity`, dan JavaScript klien sekitar 5 KB.
+- Praktik performa yang sudah diterapkan: foto hero dimuat *eager* dengan `fetchpriority="high"` (LCP), foto lain *lazy-load*, font subset latin di-*preload*, semua gambar lewat `astro:assets` dengan `srcset`/`sizes` dan *lazy-load*, gambar di panel tab tersembunyi baru diunduh saat tabnya dibuka, bullet daftar memakai CSS (bukan ikon SVG per butir) agar DOM ramping, animasi tak berujung hanya memakai `transform`/`opacity`, dan JavaScript klien sekitar 5 KB.
 - Gambar baru: konversi ke WebP lalu simpan di `src/assets/images/` dengan nama huruf kecil bertanda hubung; jangan simpan PNG mentah di repo.
 - Sasaran: LCP ≤ 2,5 detik, CLS ≤ 0,1, JavaScript klien sekecil mungkin (Astro mengirim nol JS kecuali yang kita tulis di `src/scripts/`).
 
