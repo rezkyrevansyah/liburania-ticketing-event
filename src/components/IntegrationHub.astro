@@ -2,17 +2,8 @@
 // Integrasi sistem: ticketing sebagai pusat, setiap sambungan diberi status yang jujur.
 import Icon from './Icon.astro';
 import { consultUrlFor } from '../data/site';
-import { integrations, integrationsIntro as intro, statusLabel } from '../data/integrations';
-import type { IntegrationStatus } from '../data/types';
+import { integrations, integrationsIntro as intro } from '../data/integrations';
 import { rich } from '../utils/rich';
-
-const statusTone: Record<IntegrationStatus, string> = {
-  core: 'bg-brand-tint text-brand',
-  device: 'bg-orange-tint text-orange',
-  addon: 'bg-grape-tint text-grape',
-  custom: 'bg-teal-tint text-teal',
-};
-const legend = Object.entries(statusLabel) as [IntegrationStatus, string][];
 ---
 
 <section id="integrasi" aria-labelledby="integrasi-title" class="py-20 lg:py-28">
@@ -35,36 +26,17 @@ const legend = Object.entries(statusLabel) as [IntegrationStatus, string][];
           <h3 class="text-[1.75rem]">{intro.core.title}</h3>
           <p class="text-white/85">{intro.core.text}</p>
         </div>
-        <ul class="relative flex flex-col gap-2 text-sm" aria-label="Keterangan status">
-          {
-            legend.map(([status, text]) => (
-              <li class="flex items-center gap-2.5">
-                <span class:list={['rounded-full px-2.5 py-0.5 text-xs font-bold', statusTone[status]]}>{text}</span>
-              </li>
-            ))
-          }
-        </ul>
       </div>
 
       <ul data-reveal="stagger" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {
           integrations.map((item, i) => (
             <li data-reveal-item style={`--i:${i}`} class="lift card flex flex-col gap-3 rounded-[22px] p-5">
-              <div class="flex items-start justify-between gap-3">
-                <span class="icon-tile size-11 bg-brand-tint font-bold text-brand">
-                  <Icon name={item.icon} size={20} />
-                </span>
-                <span
-                  class:list={[
-                    'rounded-full px-2.5 py-0.5 text-[0.6875rem] font-bold whitespace-nowrap',
-                    statusTone[item.status],
-                  ]}
-                >
-                  {statusLabel[item.status]}
-                </span>
-              </div>
+              <span class="icon-tile size-11 bg-brand-tint font-bold text-brand">
+                <Icon name={item.icon} size={20} />
+              </span>
               <h3 class="text-lg leading-snug font-bold text-ink" set:html={rich(item.title)} />
-              <p class="text-sm text-ink-soft">{item.text}</p>
+              <p class="text-sm text-ink-soft" set:html={rich(item.text)} />
             </li>
           ))
         }

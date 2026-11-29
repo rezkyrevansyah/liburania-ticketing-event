@@ -42,13 +42,10 @@ export interface Segment {
   image?: ImageSlot;
 }
 
-export type IntegrationStatus = 'core' | 'device' | 'addon' | 'custom';
-
 export interface Integration {
   title: string;
   text: string;
   icon: IconName;
-  status: IntegrationStatus;
 }
 
 export interface FaqItem {

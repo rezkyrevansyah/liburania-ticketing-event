@@ -7,7 +7,6 @@ import destinationImage from '../assets/images/destination-integrated.webp';
 import scanImage from '../assets/images/hero-qr-entry.webp';
 
 export const hero = {
-  eyebrow: 'Integrated Ticketing & Destination Management',
   title: ['Satu sistem ticketing', 'untuk berbagai jenis', 'destinasi dan event.'],
   text: 'Kelola penjualan tiket, pengunjung, akses, tenant, dan event dalam satu sistem—dari wisata kecil hingga destinasi besar.',
   demoCaption: 'Lewat WhatsApp, tanpa komitmen',
