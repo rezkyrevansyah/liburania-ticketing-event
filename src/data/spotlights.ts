@@ -32,14 +32,14 @@ export const visitorSpotlight = {
     'Statistik pemindaian _gate_',
     'Indikasi anomali transaksi',
   ],
-  // Konsep sementara (bukan screenshot aplikasi asli); ganti dengan screenshot asli bila sudah ada.
+  // Gambar dasbor dari klien (angka di dalamnya contoh); ganti dengan tangkapan layar aplikasi bila sudah ada.
   image: {
     code: 'DSB-01',
-    brief: 'Ilustrasi konsep dasbor pengunjung dan penjualan',
+    brief: 'Tampilan dasbor: pendapatan, pesanan, tiket terjual dan terpakai, pengunjung per hari',
     src: dashboardImage,
-    alt: 'Ilustrasi konsep dasbor pengunjung, kapasitas, tiket, dan penjualan per kanal dengan data contoh.',
+    alt: 'Contoh tampilan dasbor Liburania: pendapatan, pesanan, tiket terjual dan terpakai, serta grafik tiket dipesan dibandingkan pengunjung yang datang per tanggal.',
   } satisfies ImageSlot,
-  caption: 'Ilustrasi tampilan dasbor, data contoh',
+  caption: 'Contoh tampilan dasbor, angka hanya ilustrasi',
   cta: 'Minta contoh dasbor',
   contact: 'ingin melihat contoh dasbor visitor management',
 };

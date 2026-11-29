@@ -34,8 +34,15 @@ export interface HeroFact {
   label: string;
 }
 
+/** Kartu harga di hero: lebih besar dan terang agar menonjol dari fakta lain. */
+export const heroPrice = {
+  lead: 'Mulai dari',
+  value: price.full,
+  period: `/${price.period.replace('per ', '')}`,
+  icon: 'tag',
+} as const satisfies { lead: string; value: string; period: string; icon: IconName };
+
 export const heroFacts: HeroFact[] = [
-  { icon: 'tag', value: price.full, label: `Mulai ${price.period}` },
   { icon: 'grid', value: 'Satu sistem', label: 'Tiket, akses, tenant, event' },
   { icon: 'map-pin', value: 'Wisata & event', label: 'Kecil hingga festival' },
 ];

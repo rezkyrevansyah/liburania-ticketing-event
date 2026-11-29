@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import HeroAudience from './HeroAudience.astro';
 import { consultUrl, cta, demoUrl } from '../data/site';
-import { hero, heroFacts, heroImage, scanCard } from '../data/hero';
+import { hero, heroFacts, heroImage, heroPrice, scanCard } from '../data/hero';
 import { rich } from '../utils/rich';
 ---
 
@@ -33,11 +33,6 @@ import { rich } from '../utils/rich';
 
     <div class="shell relative pt-14 pb-24 sm:pt-20 lg:pt-16 lg:pb-[136px]">
       <div class="flex max-w-[41rem] flex-col gap-6">
-        <p class="hero-rise flex items-center gap-2.5 text-xs font-extrabold tracking-[0.16em] text-white/90 uppercase sm:text-[0.8125rem]">
-          <span class="h-0.5 w-7 shrink-0 rounded-full bg-teal-glow" aria-hidden="true"></span>
-          {hero.eyebrow}
-        </p>
-
         <h1 id="hero-title" class="text-[clamp(2.3rem,1.3rem+4vw,4rem)] leading-[1.06] tracking-[-0.035em] text-white">
           <span class="hero-rise block" style="--i:1">{hero.title[0]}</span>
           <span class="hero-rise block" style="--i:2">{hero.title[1]}</span>
@@ -78,10 +73,29 @@ import { rich } from '../utils/rich';
           </a>
         </div>
 
-        <ul class="hero-rise glass mt-2 flex w-fit flex-col rounded-[20px] px-2 py-1 sm:flex-row sm:items-center sm:py-0" style="--i:6">
+        <div class="hero-rise mt-2 flex flex-wrap items-stretch gap-3 lg:w-[54rem] lg:max-w-[calc(100vw-8rem)]" style="--i:6">
+          <p
+            class="flex shrink-0 items-center gap-3 rounded-[20px] border border-transparent bg-paper p-2.5 pr-5 shadow-[0_0_0_1px_oklch(0_0_0/0.06),0_24px_44px_-20px_rgb(15_31_61/0.6)]"
+            aria-label={`${heroPrice.lead} ${heroPrice.value} ${heroPrice.period}`}
+          >
+            <span class="icon-tile size-12 rounded-[12px] bg-orange-tint font-bold text-orange" aria-hidden="true">
+              <Icon name={heroPrice.icon} size={24} />
+            </span>
+            <span class="flex flex-col gap-1.5" aria-hidden="true">
+              <span class="text-[0.8125rem] leading-none font-semibold text-ink-soft">{heroPrice.lead}</span>
+              <span class="flex items-baseline gap-1 leading-none">
+                <strong class="font-display text-[1.875rem] font-extrabold tracking-[-0.035em] text-orange tabular-nums sm:text-[2.25rem]">
+                  {heroPrice.value}
+                </strong>
+                <span class="text-[0.9375rem] font-semibold text-ink-soft">{heroPrice.period}</span>
+              </span>
+            </span>
+          </p>
+
+          <ul class="glass flex max-w-full flex-col rounded-[20px] px-2 py-1 sm:flex-row sm:items-center sm:py-0">
           {
             heroFacts.map((fact) => (
-              <li class="flex items-center gap-3 border-white/25 px-3 py-3 not-first:max-sm:border-t sm:h-[76px] sm:px-5 sm:not-first:border-l">
+              <li class="flex items-center gap-3 border-white/25 px-3 py-3 whitespace-nowrap not-first:max-sm:border-t sm:min-h-[76px] sm:px-4 sm:not-first:border-l">
                 <span class="grid size-9 shrink-0 place-items-center rounded-full bg-white/15 text-teal-glow">
                   <Icon name={fact.icon} size={17} />
                 </span>
@@ -92,7 +106,8 @@ import { rich } from '../utils/rich';
               </li>
             ))
           }
-        </ul>
+          </ul>
+        </div>
       </div>
     </div>
 

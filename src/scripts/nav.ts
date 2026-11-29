@@ -24,10 +24,18 @@ window.matchMedia('(width >= 80rem)').addEventListener('change', () => setMenu(f
 /* Scrollspy: menu section aktif saat section-nya melewati 40% tinggi layar. */
 const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]')];
 const targets = links.map((a) => document.querySelector<HTMLElement>(a.hash));
+const desktopNav = window.matchMedia('(width >= 80rem)');
 let active = -1;
 let ticking = false;
 
-function update() {
+function setActive(next: number) {
+  if (next === active) return;
+  active = next;
+  document.documentElement.toggleAttribute('data-spy', next !== -1);
+  links.forEach((a, i) => (i === next ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+}
+
+function updateFallback() {
   ticking = false;
   const line = window.innerHeight * 0.4;
   let next = -1;
@@ -36,21 +44,54 @@ function update() {
     const box = el.getBoundingClientRect();
     if (box.top <= line && box.bottom > line) next = i;
   });
-  if (next === active) return;
-  active = next;
-  document.documentElement.toggleAttribute('data-spy', next !== -1);
-  links.forEach((a, i) => (i === next ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+  setActive(next);
 }
 
-window.addEventListener(
-  'scroll',
-  () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(update);
-  },
-  { passive: true },
-);
-update();
+function scheduleFallback() {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(updateFallback);
+}
+
+let observer: IntersectionObserver | undefined;
+const visibleTargets = new Set<number>();
+
+function observeActiveSection() {
+  observer?.disconnect();
+  observer = undefined;
+  visibleTargets.clear();
+  window.removeEventListener('scroll', scheduleFallback);
+
+  if (!desktopNav.matches) {
+    setActive(-1);
+    return;
+  }
+
+  if (typeof IntersectionObserver === 'undefined') {
+    updateFallback();
+    window.addEventListener('scroll', scheduleFallback, { passive: true });
+    return;
+  }
+
+  const line = Math.floor(window.innerHeight * 0.4);
+  const bottom = Math.max(0, window.innerHeight - line - 1);
+  observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const index = targets.findIndex((target) => target === entry.target);
+        if (index === -1) return;
+        if (entry.isIntersecting) visibleTargets.add(index);
+        else visibleTargets.delete(index);
+      });
+      setActive(Math.max(-1, ...visibleTargets));
+    },
+    { rootMargin: `-${line}px 0px -${bottom}px 0px`, threshold: 0 },
+  );
+  targets.forEach((target) => target && observer?.observe(target));
+}
+
+desktopNav.addEventListener('change', observeActiveSection);
+window.addEventListener('resize', observeActiveSection, { passive: true });
+observeActiveSection();
 
 export {};

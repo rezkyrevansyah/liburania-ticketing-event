@@ -21,7 +21,7 @@ const copies = [false, true];
     <span class="h-px w-10 shrink-0 bg-line" aria-hidden="true"></span>
   </p>
 
-  <div class="edge-fade marquee mt-6 overflow-hidden">
+  <div class="edge-fade marquee mt-6 overflow-hidden" data-marquee>
     <div class="marquee-track flex w-max">
       {
         copies.map((hidden) => (
@@ -52,7 +52,7 @@ const copies = [false, true];
   </div>
 
   <div class="edge-fade flex h-24 items-center lg:h-28">
-    <div class="ticket-ribbon marquee relative left-1/2 w-[120vw] shrink-0 -translate-x-1/2 -rotate-2 overflow-hidden">
+    <div class="ticket-ribbon marquee relative left-1/2 w-[120vw] shrink-0 -translate-x-1/2 -rotate-2 overflow-hidden" data-marquee>
       <div class="marquee-track flex w-max" data-direction="reverse">
         {
           copies.map((hidden) => (
