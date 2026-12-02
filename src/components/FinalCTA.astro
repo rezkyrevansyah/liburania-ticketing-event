@@ -20,29 +20,29 @@ import ctaImage from '../assets/images/cta-destination-ticket.webp';
         <p class="max-w-[35rem] sm:text-lg">
           Untuk event sederhana hingga festival berskala besar. Tim kami bantu memilih fitur {productName} yang benar-benar Anda butuhkan.
         </p>
-        <div class="flex flex-col gap-3 sm:flex-row sm:gap-4">
-          <a
-            href={demoUrl}
-            target="_blank"
-            rel="noopener"
-            class="btn btn-light btn-lg"
-            data-track="demo_click"
-            data-section="penutup"
-          >
-            <Icon name="whatsapp" size={20} class="text-leaf" />
-            {cta.demo}
-            <span class="btn-dot"><Icon name="arrow-right" size={18} /></span>
-          </a>
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
           <a
             href={consultUrl}
             target="_blank"
             rel="noopener"
-            class="btn btn-ghost-light btn-lg"
+            class="btn btn-light btn-xl"
             data-track="sales_click"
             data-section="penutup"
           >
-            <Icon name="message" size={18} />
-            {cta.consult}
+            <Icon name="whatsapp" size={24} class="text-leaf" />
+            {cta.needs}
+            <span class="btn-dot"><Icon name="arrow-right" size={18} /></span>
+          </a>
+          <a
+            href={demoUrl}
+            target="_blank"
+            rel="noopener"
+            class="btn btn-ghost-light btn-lg"
+            data-track="demo_click"
+            data-section="penutup"
+          >
+            <Icon name="calendar" size={18} />
+            {cta.demo}
           </a>
         </div>
       </div>

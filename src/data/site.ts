@@ -13,21 +13,21 @@ export const consultUrlFor = (context?: string) =>
   whatsappUrl(
     context
       ? `Halo, saya ${context} dan ingin konsultasi ${productName}.`
-      : `Halo, saya ingin konsultasi gratis tentang ${productName}.`,
+      : `Halo Liburania, saya tertarik menggunakan ${productName} untuk bisnis wisata saya.`,
   );
 
 export const consultUrl = consultUrlFor();
 export const demoUrl = whatsappUrl(`Halo, saya ingin menjadwalkan demo ${productName}.`);
 export const consultDemoUrl = whatsappUrl(
-  `Halo, saya ingin konsultasi gratis dan menjadwalkan demo ${productName}.`,
+  `Halo Liburania, saya tertarik dengan ${productName} dan ingin menjadwalkan demo.`,
 );
 export const pricingUrl = whatsappUrl(`Halo, saya ingin konsultasi paket ${productName} yang sesuai kebutuhan saya.`);
 
 export const cta = {
   demo: 'Jadwalkan Demo',
-  consult: 'Konsultasi Gratis',
-  consultDemo: 'Konsultasi Gratis & Jadwalkan Demo',
-  needs: 'Konsultasikan Kebutuhan Anda',
+  consult: 'Hubungi Kami',
+  consultDemo: 'Hubungi Kami & Jadwalkan Demo',
+  needs: 'Hubungi Kami via WhatsApp',
   features: 'Lihat Fitur Ticketing',
   pricing: 'Konsultasikan Paket',
 } as const;
